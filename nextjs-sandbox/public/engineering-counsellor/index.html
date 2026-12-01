@@ -56,6 +56,10 @@
     table.data-table thead th { position:sticky; top:0; background:var(--navy); color:var(--teal); z-index:5; }
     table.data-table tbody tr:hover { background:#F1FBFA; }
     table.data-table td, table.data-table th { border-bottom:1px solid #EDF3F3; }
+    .sort-btn { background:none; border:0; padding:0; font:inherit; color:inherit; cursor:pointer; text-transform:inherit; letter-spacing:inherit; }
+    tr.home-row { background:#fffbeb; box-shadow: inset 3px 0 0 #f59e0b; }
+    .home-tag { margin-left:6px; font-size:10px; font-weight:800; color:#92400e; background:#fef3c7; border:1px solid #fcd34d; border-radius:999px; padding:1px 7px; white-space:nowrap; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body>
@@ -124,7 +128,7 @@
                   </div>
                 </div>
                 <div class="mt-4">
-                  <input id="manualRank" type="number" placeholder="Enter CRL rank manually" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-[#00C8B4]/60">
+                  <input id="manualRank" type="number" placeholder="Enter JEE Main CRL rank" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-[#00C8B4]/60">
                 </div>
                 <div class="mt-4 grid grid-cols-4 gap-2">
                   <div class="rounded-2xl bg-white/8 border border-white/10 p-3"><p id="count-safe" class="text-lg font-bold text-[#86efac]">0</p><p class="text-[9px] text-white/50 font-bold uppercase">Safe</p></div>
@@ -160,7 +164,7 @@
                 <div class="flex flex-wrap gap-2" id="pwd-chips"></div>
               </div>
               <div class="ml-auto">
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Chance-basis round</p>
+                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Chance based on round</p>
                 <select id="roundSelect" class="px-3 py-2 rounded-xl border border-gray-200 text-sm font-bold text-[#0a1628] focus:outline-none"></select>
               </div>
             </div>
@@ -179,19 +183,56 @@
                 <div id="branchOptionList" class="max-h-64 overflow-y-auto space-y-1"></div>
               </div>
             </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">State of institute</p>
+                <select id="stateFilter" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm font-bold text-[#0a1628] focus:outline-none"></select>
+              </div>
+              <div id="home-state-block">
+                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Student's home state</p>
+                <select id="homeState" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm font-bold text-[#0a1628] focus:outline-none"></select>
+              </div>
+              <div class="flex flex-col justify-end gap-2 text-xs font-semibold text-gray-600">
+                <label id="open-label" class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="showOpen"> Show opening ranks</label>
+                <label id="compare-label" class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="compare2025"> Compare with 2025 closing ranks</label>
+              </div>
+            </div>
+            <p id="home-note" class="text-xs text-gray-500 hidden"></p>
+            <details id="home-rules" class="text-xs text-gray-500">
+              <summary class="cursor-pointer font-bold">How Home State and Other State seats work</summary>
+              <ul class="mt-2 ml-4 list-disc space-y-1 leading-relaxed">
+                <li>At NITs, IIEST Shibpur and PEC Chandigarh, Home State seats are only for candidates from the state the institute is in; Other State seats are for everyone else. A Maharashtra candidate uses Home State seats at the Maharashtra NITs and Other State seats at the other NITs.</li>
+                <li>Ghani Khan Choudhary Institute, Malda: its Home State seats are for candidates from Arunachal Pradesh, Assam, Nagaland, Manipur, Meghalaya, Mizoram, Sikkim and Tripura.</li>
+                <li>Assam University Silchar, BIT and Puducherry Technological University have Home State and All India seats only. Every other institute has All India seats only.</li>
+                <li>NIT Goa: 80% of Home State seats for Goa, 20% shared by Daman &amp; Diu, Dadra &amp; Nagar Haveli and Lakshadweep. NIT Srinagar: 90% for J&amp;K, 10% for Ladakh.</li>
+                <li>Home NIT for states and UTs without one: Andaman &amp; Nicobar: NIT Puducherry. Lakshadweep, Daman &amp; Diu, Dadra &amp; Nagar Haveli: NIT Goa. Chandigarh: NIT Delhi. Ladakh: NIT Srinagar.</li>
+              </ul>
+            </details>
+          </section>
+
+          <!-- More ranks -->
+          <section id="ranks-section" class="bg-white rounded-3xl border border-gray-100 custom-shadow p-6 space-y-3">
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Student ranks (JoSAA: IITs use the JEE Advanced rank, NITs / IIITs / GFTIs the JEE Main rank; reserved categories use the category rank)</p>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <label class="text-xs font-semibold text-gray-600">JEE Main category rank<input id="rkMainCat" type="number" min="1" class="rk mt-1 w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="e.g. 4500"></label>
+              <label class="text-xs font-semibold text-gray-600 jo-only">JEE Advanced CRL rank (IITs)<input id="rkAdvCrl" type="number" min="1" class="rk mt-1 w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="e.g. 4000"></label>
+              <label class="text-xs font-semibold text-gray-600 jo-only">JEE Advanced category rank<input id="rkAdvCat" type="number" min="1" class="rk mt-1 w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="e.g. 1200"></label>
+            </div>
+            <div class="pt-2 border-t border-dashed border-gray-200">
+              <label class="flex items-center gap-2 text-xs font-bold text-[#0a1628] cursor-pointer"><input type="checkbox" id="includeArch"> Include Architecture (B.Arch) outside the IITs</label>
+              <p class="text-[11px] text-gray-400 mt-1 ml-6">These seats use the JEE Main <b>Paper 2</b> rank, not the Paper 1 rank. IIT architecture programs use the JEE Advanced rank and always show.</p>
+              <div id="p2-boxes" class="hidden grid grid-cols-2 lg:grid-cols-4 gap-3 mt-2">
+                <label class="text-xs font-semibold text-gray-600">JEE Main Paper 2 CRL rank<input id="rkP2Crl" type="number" min="1" class="rk mt-1 w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="e.g. 3000"></label>
+                <label class="text-xs font-semibold text-gray-600">JEE Main Paper 2 category rank<input id="rkP2Cat" type="number" min="1" class="rk mt-1 w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="e.g. 900"></label>
+              </div>
+            </div>
           </section>
 
           <!-- Table -->
           <section class="bg-white rounded-3xl border border-gray-100 custom-shadow overflow-hidden">
             <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
               <p class="text-sm font-bold text-gray-700"><span id="rowCount">0</span> programs</p>
-              <div class="flex items-center gap-2 text-xs text-gray-400 font-semibold">Sort by
-                <select id="sortSelect" class="px-2 py-1 rounded-lg border border-gray-200 text-xs font-bold text-[#0a1628]">
-                  <option value="rank_asc">Closing rank (best first)</option>
-                  <option value="rank_desc">Closing rank (worst first)</option>
-                  <option value="name">Institute name</option>
-                </select>
-              </div>
+              <p id="hidden-arch" class="text-xs text-gray-400"></p>
             </div>
             <div style="max-height:60vh; overflow:auto;">
               <table class="data-table w-full text-sm" id="dataTable">
@@ -228,10 +269,14 @@
   </div>
 
 <script src="/staff-auth.js"></script>
+<script src="/eng-cutoff-rules.js"></script>
 <script>
   const YEAR = 2026;
+  const E = window.EngRules;
+  const STATES = ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];
 
   const JOSAA_QUOTAS = [
+    { key: 'combined',    label: 'All seats for this student' },
     { key: 'all-india',   label: 'All India' },
     { key: 'home-state',  label: 'Home State' },
     { key: 'other-state', label: 'Other State' },
@@ -259,7 +304,7 @@
   ];
 
   // CSAB Special round (after JoSAA): NITs, IIITs and GFTIs only, adds the two DASA quotas. Every rank is an All India CRL rank.
-  const CSAB_QUOTAS = JOSAA_QUOTAS.concat([
+  const CSAB_QUOTAS = JOSAA_QUOTAS.filter(q => q.key !== 'combined').concat([
     { key: 'dasa-ciwg',     label: 'DASA (CIWG)' },
     { key: 'dasa-non-ciwg', label: 'DASA (Non-CIWG)' },
   ]);
@@ -272,12 +317,12 @@
       title: 'JoSAA — Joint Seat Allocation Authority',
       sub: 'IITs · NITs · IIITs · GFTIs · B.Tech / B.Arch programs',
       header: 'JoSAA 2026 · round-wise opening/closing rank and chances — build a ranked preference list for the student.',
-      rankLabel: 'JEE RANK',
-      rankPlaceholder: 'Enter CRL rank manually',
-      rankHint: 'Pre-loaded from student token. Per-round chances shown below.',
+      rankLabel: 'JEE MAIN CRL',
+      rankPlaceholder: 'Enter JEE Main CRL rank',
+      rankHint: 'Pre-loaded from the student record. Per-round chances shown below.',
       rounds: ['Round 1','Round 2','Round 3','Round 4','Round 5'],
       defaultRound: 'Round 5',
-      defaults: { quota: 'all-india', category: 'OPEN' },
+      defaults: { quota: 'combined', category: 'OPEN' },
     },
     CSAB: {
       year: 2026,
@@ -286,7 +331,7 @@
       sub: 'NITs · IIITs · GFTIs · seats left after JoSAA · DASA quotas',
       header: 'CSAB Special 2026 · round-wise opening/closing rank and chances — build a ranked preference list for the student.',
       rankLabel: 'JEE CRL RANK',
-      rankPlaceholder: 'Enter CRL rank manually',
+      rankPlaceholder: 'Enter JEE Main CRL rank',
       rankHint: 'CSAB ranks are All India CRL ranks for every category (including OBC-NCL, EWS, SC, ST). Per-round chances shown below.',
       rounds: ['Round 1','Round 2'],
       defaultRound: 'Round 2',
@@ -310,32 +355,48 @@
 
   let state = {
     counselling: 'JOSAA',
-    quota: 'all-india',
+    quota: 'combined',
     category: 'OPEN',
     gender: 'all',
     itype: 'ALL',
     pwd: false,
     round: 'Round 5',
-    sort: 'rank_asc',
+    sort: { key: 'close', dir: 'asc' },   // click a column header to sort; again to flip
     search: '',
     branches: [],
+    stateFilter: 'ALL',
+    showOpen: false,
+    compare: false,
+    includeArch: false,
   };
-  let RANK = null;
-  const RANKS = { JOSAA: null, CSAB: null, MH: null };
+  let R = { mainCrl: null, mainCat: null, advCrl: null, advCat: null, p2Crl: null, p2Cat: null };   // JEE ranks (JoSAA / CSAB)
+  let MHM = null;                 // MHT-CET merit number (Maharashtra CAP)
+  let HOME_STATE = '';
   let TOKEN_RANK_SYNCED = false;
   let MH_MANIFEST = null;
   let MH_INTAKE = {};
   let PAGE_TOKEN = null;
+  let STATE_IDX = {};
   let currentColleges = [];
+  let prevMap = {};
+  let prevExtra = [];
   let preferenceList = [];
   let branchOptions = [];
   let branchSearch = '';
+  let loadSeq = 0;
 
   const isMH = () => state.counselling === 'MH';
   const cfg = () => COUNSELLINGS[state.counselling];
+  const num = v => { const n = parseInt(String(v == null ? '' : v).replace(/[^0-9]/g, ''), 10); return n > 0 ? n : null; };
+  const isReserved = () => state.counselling === 'JOSAA' && state.category !== 'OPEN';
+  const stateOf = c => isMH() ? 'Maharashtra' : (STATE_IDX[E.normName(c.name)] || '');
+  const shortRound = r => String(r).replace(/^Round\s*/i, 'R');
 
   function quotaList() {
-    return isMH() ? MH_MANIFEST.quotas.map(q => ({ key: q.key, label: q.label })) : (state.counselling === 'CSAB' ? CSAB_QUOTAS : JOSAA_QUOTAS);
+    if (isMH()) return MH_MANIFEST.quotas.map(q => ({ key: q.key, label: q.label }));
+    const all = state.counselling === 'CSAB' ? CSAB_QUOTAS : JOSAA_QUOTAS;
+    const ok = E.quotasForType(state.counselling, state.itype);   // IIT => only All India, and so on
+    return ok ? all.filter(q => ok.indexOf(q.key) >= 0) : all;
   }
   function categoryList() {
     if (!isMH()) return JOSAA_CATEGORIES;
@@ -349,9 +410,13 @@
     return [{ key: 'all', label: 'General (G)' }, { key: 'female-only', label: 'Ladies (L)' }].filter(g => avail.includes(g.key));
   }
   function itypeList() {
-    if (!isMH()) return state.counselling === 'CSAB' ? CSAB_ITYPES : JOSAA_ITYPES;
-    return [{ key: 'ALL', label: 'All' }].concat(MH_MANIFEST.instituteTypes.map(t => ({ key: t, label: t })));
+    if (isMH()) return [{ key: 'ALL', label: 'All' }].concat(MH_MANIFEST.instituteTypes.map(t => ({ key: t, label: t })));
+    const all = state.counselling === 'CSAB' ? CSAB_ITYPES : JOSAA_ITYPES;
+    const ok = E.typesForQuota(state.counselling, state.quota);
+    // With "All" chosen the list follows the quota; once a type is chosen the full list stays so the counsellor can switch type.
+    return (ok && state.itype === 'ALL') ? all.filter(t => t.key === 'ALL' || ok.indexOf(t.key) >= 0) : all;
   }
+  function genderLabel() { const g = genderList().find(x => x.key === state.gender); return g ? g.label : state.gender; }
 
   function ensureValidSelection() {
     if (!isMH()) return;
@@ -377,15 +442,34 @@
     });
   }
 
+  function onQuotaPick(k) {
+    state.quota = k;
+    const t = isMH() ? null : E.typesForQuota(state.counselling, k);
+    if (t && state.itype !== 'ALL' && t.indexOf(state.itype) < 0) state.itype = 'ALL';
+    ensureValidSelection(); loadData(); renderAllChips();
+  }
+  function onItypePick(k) {
+    state.itype = k;
+    const q = isMH() ? null : E.quotasForType(state.counselling, k);
+    if (q && q.indexOf(state.quota) < 0) { state.quota = q.indexOf('other-state') >= 0 ? 'other-state' : q[0]; ensureValidSelection(); renderAllChips(); loadData(); return; }
+    renderTable(); renderAllChips();
+  }
+
   function renderAllChips() {
-    renderChips('quota-chips', quotaList(), state.quota, k => { state.quota = k; ensureValidSelection(); loadData(); renderAllChips(); });
+    renderChips('quota-chips', quotaList(), state.quota, onQuotaPick);
     renderChips('category-chips', categoryList(), state.category, k => { state.category = k; ensureValidSelection(); loadData(); renderAllChips(); });
     const genders = genderList();
     document.getElementById('gender-block').classList.toggle('hidden', isMH() && genders.length < 2);
     renderChips('gender-chips', genders, state.gender, k => { state.gender = k; loadData(); renderAllChips(); });
-    renderChips('itype-chips', itypeList(), state.itype, k => { state.itype = k; renderTable(); renderAllChips(); });
+    renderChips('itype-chips', itypeList(), state.itype, onItypePick);
     document.getElementById('pwd-block').classList.toggle('hidden', isMH());
     renderChips('pwd-chips', [{key:'no',label:'No'},{key:'yes',label:'Yes'}], state.pwd ? 'yes' : 'no', k => { state.pwd = (k === 'yes'); renderTable(); renderAllChips(); });
+    document.getElementById('home-state-block').classList.toggle('hidden', isMH());
+    document.getElementById('open-label').classList.toggle('hidden', isMH());
+    document.getElementById('compare-label').classList.toggle('hidden', state.counselling !== 'JOSAA');
+    document.getElementById('ranks-section').classList.toggle('hidden', isMH());
+    document.querySelectorAll('.jo-only').forEach(el => el.classList.toggle('hidden', state.counselling === 'CSAB'));
+    document.getElementById('home-rules').classList.toggle('hidden', isMH());
   }
 
   function populateRoundSelect() {
@@ -393,23 +477,19 @@
     sel.innerHTML = cfg().rounds.map(r => `<option value="${r}" ${r === state.round ? 'selected' : ''}>${r}</option>`).join('');
   }
 
-  function renderTableHead() {
-    const th = (cls, t, title) => `<th class="px-4 py-3 ${cls} text-xs font-bold uppercase"${title ? ` title="${title}"` : ''}>${t}</th>`;
-    const cols = isMH()
-      ? [th('text-left','Institute'), th('text-left','Type'), th('text-left','Program'), th('text-right','Closing merit'),
-         th('text-right','Closing %ile','MHT-CET percentile (All India quota: JEE score or MHT-CET percentile)'),
-         th('text-right','Vacant seats','Vacant seats for the selected quota, category and gender in the selected round (from the CET Cell seat matrix)'),
-         th('text-center','Chance'), th('text-center','')]
-      : [th('text-left','Institute'), th('text-left','Type'), th('text-left','Program'), th('text-right','Opening'),
-         th('text-right','Closing'), th('text-center','Chance'), th('text-center','')];
-    document.getElementById('tableHeadRow').innerHTML = cols.join('');
-  }
-
   function setCounsellingButtons() {
     document.querySelectorAll('.counselling-btn').forEach(b => {
       const on = b.dataset.c === state.counselling;
       b.className = 'counselling-btn px-3 py-2 rounded-xl text-sm font-bold whitespace-nowrap ' + (on ? 'bg-[#0a1628] text-[#00C8B4]' : 'text-gray-400 hover:text-[#0a1628]');
     });
+  }
+
+  function mainRankValue() { return isMH() ? MHM : R.mainCrl; }
+  function refreshRankCard() {
+    const v = mainRankValue();
+    document.getElementById('rank-value').textContent = v ? `#${v.toLocaleString('en-IN')}` : '—';
+    document.getElementById('rank-sync-badge').classList.toggle('hidden', !(!isMH() && v != null && TOKEN_RANK_SYNCED));
+    document.getElementById('manualRank').value = v != null ? v : '';
   }
 
   async function switchCounselling(key) {
@@ -430,17 +510,17 @@
         return;
       }
     }
-    RANKS[state.counselling] = RANK;
     state.counselling = key;
     const c = cfg();
     state.quota = c.defaults.quota;
-    state.category = c.defaults.category;
+    state.category = STUDENT_CATEGORY && key !== 'MH' ? STUDENT_CATEGORY : c.defaults.category;
     state.gender = 'all';
     state.itype = 'ALL';
-    state.pwd = false;
+    state.pwd = STUDENT_PWD && key !== 'MH';
     state.round = c.defaultRound;
     state.branches = [];
-    RANK = RANKS[key] != null ? RANKS[key] : (key !== 'MH' ? RANKS.JOSAA : null);   // JoSAA and CSAB both use the JEE CRL rank
+    state.stateFilter = 'ALL';
+    state.sort = { key: 'close', dir: 'asc' };
 
     document.getElementById('header-sub').textContent = c.header;
     document.getElementById('counselling-title').textContent = c.title;
@@ -449,17 +529,13 @@
     document.getElementById('year-prev').textContent = c.year - 1;
     document.getElementById('rank-label').textContent = c.rankLabel;
     document.getElementById('rank-hint').textContent = c.rankHint;
-    const mr = document.getElementById('manualRank');
-    mr.placeholder = c.rankPlaceholder;
-    mr.value = RANK != null ? RANK : '';
-    document.getElementById('rank-value').textContent = RANK ? `#${RANK.toLocaleString('en-IN')}` : '—';
-    document.getElementById('rank-sync-badge').classList.toggle('hidden', !(key !== 'MH' && RANK != null && TOKEN_RANK_SYNCED));
+    document.getElementById('manualRank').placeholder = c.rankPlaceholder;
+    refreshRankCard();
 
     setCounsellingButtons();
     ensureValidSelection();
     renderAllChips();
     populateRoundSelect();
-    renderTableHead();
     await loadData();
   }
 
@@ -517,17 +593,27 @@
     });
   }
 
+  async function fetchParts(base, parts) {
+    const lists = await Promise.all(parts.map(q => fetch(`${base}/${q}/${state.category}/${state.gender}.json`)
+      .then(r => { if (r.status === 404) return { colleges: [] }; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(j => (j.colleges || []).map(c => Object.assign({}, c, { _quota: q })))));
+    return [].concat(...lists);
+  }
+
+  // Loads the selection (and 2025's when "Compare" is ticked). Late answers from an older selection are ignored.
   async function loadData() {
-    const url = `${cfg().base}/${state.quota}/${state.category}/${state.gender}.json`;
+    const id = ++loadSeq;
+    const parts = isMH() ? [state.quota] : E.partsFor(state.counselling, state.quota, state.counselling === 'JOSAA' && !!HOME_STATE);
+    let list = [], prev = [];
     try {
-      const res = await fetch(url);
-      if (!res.ok) { currentColleges = []; updateBranchOptions(); renderTable(); return; }
-      const json = await res.json();
-      currentColleges = json.colleges || [];
-    } catch (e) {
-      console.warn('Failed to load cutoff data', url, e);
-      currentColleges = [];
-    }
+      list = await fetchParts(cfg().base, parts);
+      if (state.compare && state.counselling === 'JOSAA') prev = await fetchParts(cfg().base.replace(/\/\d{4}$/, '/2025'), parts).catch(() => []);
+    } catch (e) { console.warn('Failed to load cutoff data', e); list = []; }
+    if (id !== loadSeq) return;
+    currentColleges = list;
+    prevMap = {}; prev.forEach(c => { prevMap[`${c._quota}|${c.name}|${c.program}`] = c.rounds || {}; });
+    prevExtra = [];
+    if (prev.length) { const seen = new Set(cfg().rounds); Object.values(prevMap).forEach(r => Object.keys(r).forEach(k => { if (!seen.has(k)) { seen.add(k); prevExtra.push(k); } })); prevExtra.sort(); }
     updateBranchOptions();
     renderTable();
   }
@@ -540,77 +626,139 @@
     return { open: r[openKey] ?? null, close: r[closeKey] ?? null, prep: !!r.prep, pct: r.pct ?? null, seats: r.seats ?? null };
   }
 
-  function getChance(closingRank) {
-    if (RANK == null || closingRank == null) return null;
-    if (RANK <= closingRank * 0.88) return { key: 'safe', label: 'Safe' };
-    if (RANK <= closingRank)        return { key: 'likely', label: 'Likely' };
-    if (RANK <= closingRank * 1.12) return { key: 'borderline', label: 'Borderline' };
-    return { key: 'out_of_reach', label: 'Out of Reach' };
+  const rankFor = c => isMH() ? MHM : E.pickRank(state.counselling, c.type, isReserved(), R, c.program);
+  const archShown = c => !E.isArchitecture(c.program) || c.type === 'IIT' || isMH() || (state.includeArch && rankFor(c) != null);
+  function basisOf(c) {
+    if (isMH()) return 'MHT-CET merit number';
+    if (E.isArchitecture(c.program) && c.type !== 'IIT') return isReserved() ? 'JEE Main Paper 2 category rank' : 'JEE Main Paper 2 CRL rank';
+    if (state.counselling === 'CSAB') return 'JEE Main CRL rank';
+    if (c.type === 'IIT') return isReserved() ? 'JEE Advanced category rank' : 'JEE Advanced CRL rank';
+    return isReserved() ? 'JEE Main category rank' : 'JEE Main CRL rank';
+  }
+  function quotaLabelOf(c) {
+    const k = c._quota || state.quota;
+    const f = quotaList().concat(isMH() ? [] : JOSAA_QUOTAS, isMH() ? [] : CSAB_QUOTAS).find(x => x.key === k);
+    return f ? f.label : k;
+  }
+  const seatText = c => `${quotaLabelOf(c)} · ${categoryLabelNow()} · ${genderLabel()}${!isMH() && state.pwd ? ' · PwD' : ''}`;
+
+  let lastRows = [];
+  function renderTableHead(rounds) {
+    const sortTh = (k, label, align, sub) => {
+      const on = state.sort.key === k;
+      return `<th class="px-4 py-3 text-${align || 'left'} text-xs font-bold uppercase whitespace-nowrap" aria-sort="${on ? (state.sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}">
+        <button type="button" class="sort-btn" data-sort="${k}" title="Sort by ${label}">${label}<span style="margin-left:4px;font-size:10px;opacity:${on ? 1 : .35}">${on ? (state.sort.dir === 'asc' ? '▲' : '▼') : '↕'}</span></button>${sub ? `<div class="text-[10px] font-normal opacity-70 normal-case">${sub}</div>` : ''}</th>`;
+    };
+    const plain = (t, align, sub) => `<th class="px-4 py-3 text-${align || 'left'} text-xs font-bold uppercase whitespace-nowrap">${t}${sub ? `<div class="text-[10px] font-normal opacity-70 normal-case">${sub}</div>` : ''}</th>`;
+    const cols = [sortTh('name', 'Institute'), sortTh('type', 'Type'), sortTh('program', isMH() ? 'Program' : 'Branch'), sortTh('state', 'State'),
+                  sortTh('seat', 'Seat', 'left', isMH() ? 'quota · category · seat for' : 'quota · category · seat for, and the rank used')];
+    rounds.forEach(r => cols.push(sortTh('r:' + r, shortRound(r) + ' closing', 'right', isMH() ? 'merit (percentile)' : (state.showOpen ? 'with opening' : ''))));
+    prevExtra.forEach(r => cols.push(plain('2025 ' + shortRound(r), 'right', 'closing')));
+    if (isMH()) cols.push(plain('Vacant', 'right'));
+    cols.push(sortTh('chance', 'Chance', 'center')); cols.push(plain('', 'center'));
+    document.getElementById('tableHeadRow').innerHTML = cols.join('');
+    document.querySelectorAll('#tableHeadRow .sort-btn').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.sort;
+      state.sort = state.sort.key === k ? { key: k, dir: state.sort.dir === 'asc' ? 'desc' : 'asc' } : { key: k, dir: 'asc' };
+      renderTable();
+    }));
   }
 
   function renderTable() {
-    let rows = currentColleges.filter(c => state.itype === 'ALL' || c.type === state.itype);
-    if (state.branches.length > 0) rows = rows.filter(c => state.branches.includes(c.program));
+    const rounds = cfg().rounds;
+    const fmt = v => v != null ? v.toLocaleString('en-IN') : '—';
+    const records = isMH() ? currentColleges : E.applyHomeState(currentColleges, HOME_STATE, stateOf);
 
+    // state filter options (from what is on offer), keeping the current choice if still valid
+    const states = [...new Set(records.map(stateOf).filter(Boolean))].sort();
+    if (state.stateFilter !== 'ALL' && states.indexOf(state.stateFilter) < 0) state.stateFilter = 'ALL';
+    document.getElementById('stateFilter').innerHTML = '<option value="ALL">All states</option>' + states.map(x => `<option value="${esc(x)}" ${x === state.stateFilter ? 'selected' : ''}>${esc(x)}</option>`).join('');
+
+    let hiddenArch = 0;
+    let rows = records.filter(c => state.itype === 'ALL' || c.type === state.itype);
+    if (state.branches.length > 0) rows = rows.filter(c => state.branches.includes(c.program));
+    if (state.stateFilter !== 'ALL') rows = rows.filter(c => stateOf(c) === state.stateFilter);
     const q = state.search.trim().toLowerCase();
-    if (q) {
-      rows = rows.filter(c =>
-        c.name.toLowerCase().includes(q) || c.program.toLowerCase().includes(q)
-      );
-    }
+    if (q) rows = rows.filter(c => c.name.toLowerCase().includes(q) || c.program.toLowerCase().includes(q));
+    rows = rows.filter(c => { if (archShown(c)) return true; hiddenArch++; return false; });
 
     rows = rows.map(c => {
-      const { open, close, prep, pct, seats } = getRankForRound(c, state.round);
-      return { c, open, close, prep, pct, seats, chance: getChance(close) };
+      const per = {}; rounds.forEach(r => { per[r] = getRankForRound(c, r); });
+      const v = per[state.round] || { open: null, close: null, prep: false, pct: null, seats: null };
+      const chance = E.chanceFor(rankFor(c), v.close);
+      return { c, per, open: v.open, close: v.close, prep: v.prep, pct: v.pct, seats: v.seats, chance, home: !!c._home, state: stateOf(c), prev: prevMap[`${c._quota}|${c.name}|${c.program}`] || null };
+    }).filter(r => rounds.some(x => r.per[x] && r.per[x].close != null));
+
+    const chanceOrder = { safe: 0, likely: 1, borderline: 2, out_of_reach: 3 };
+    const valueOf = (r, key) => {
+      if (key === 'name') return r.c.name.toLowerCase(); if (key === 'program') return r.c.program.toLowerCase();
+      if (key === 'state') return (r.state || '').toLowerCase(); if (key === 'type') return r.c.type;
+      if (key === 'seat') return quotaLabelOf(r.c).toLowerCase(); if (key === 'chance') return r.chance ? chanceOrder[r.chance.key] : null;
+      if (key === 'close') return r.close; if (key.indexOf('r:') === 0) { const x = r.per[key.slice(2)]; return x ? x.close : null; }
+      return null;
+    };
+    const dir = state.sort.dir === 'desc' ? -1 : 1;
+    rows.sort((a, b) => {
+      if (a.home !== b.home) return a.home ? -1 : 1;     // the student's own home-state seats come first, whatever the ranks
+      const x = valueOf(a, state.sort.key), y = valueOf(b, state.sort.key);
+      if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;   // empty cells always last
+      return (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir;
     });
-    if (isMH()) rows = rows.filter(r => r.close != null);
+    lastRows = rows;
 
-    if (state.sort === 'rank_asc') rows.sort((a,b) => (a.close ?? Infinity) - (b.close ?? Infinity));
-    else if (state.sort === 'rank_desc') rows.sort((a,b) => (b.close ?? -Infinity) - (a.close ?? -Infinity));
-    else rows.sort((a,b) => a.c.name.localeCompare(b.c.name));
-
+    renderTableHead(rounds);
     const counts = { safe:0, likely:0, borderline:0, out_of_reach:0 };
     rows.forEach(r => { if (r.chance) counts[r.chance.key]++; });
     document.getElementById('count-safe').textContent = counts.safe;
     document.getElementById('count-likely').textContent = counts.likely;
     document.getElementById('count-border').textContent = counts.borderline;
     document.getElementById('count-out').textContent = counts.out_of_reach;
-
+    const homeN = rows.filter(r => r.home).length;
     document.getElementById('rowCount').textContent = rows.length;
+    document.getElementById('hidden-arch').textContent = [
+      !isMH() && HOME_STATE && homeN ? `${homeN} Home State (${HOME_STATE}) shown first` : '',
+      hiddenArch ? `${hiddenArch} architecture programs hidden: tick "Include Architecture" and enter the Paper 2 rank` : ''].filter(Boolean).join(' · ');
+
+    // notes about the home-state rules for what is on screen
+    const note = document.getElementById('home-note'); let t = '';
+    if (!isMH() && HOME_STATE) {
+      if (['home-state', 'goa', 'jk', 'ladakh'].indexOf(state.quota) >= 0) t = `${quotaLabelOf({ _quota: state.quota })} quota: only the seats a candidate from ${HOME_STATE} can use are shown (JoSAA home-state rules).`;
+      else if (state.quota === 'other-state') t = 'Other State quota: institutes where this student has Home State seats are left out, because Other State seats are for candidates from every other state.';
+      const sup = E.SUPERNUMERARY_UTS[E.normState(HOME_STATE)];
+      if (sup) t += ` Candidates from ${HOME_STATE} also get supernumerary seats at ${sup}. These are allotted after JoSAA and CSAB Special, the rules are announced later by CSAB, and they are not in this table.`;
+    }
+    note.textContent = t.trim(); note.classList.toggle('hidden', !t.trim());
 
     const tbody = document.getElementById('tableBody');
+    const ncols = document.querySelectorAll('#tableHeadRow th').length;
     if (rows.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-10 text-center text-gray-400 text-sm">No programs found for this combination in the ${isMH() ? 'Maharashtra CAP 2026' : state.counselling === 'CSAB' ? '2026 CSAB Special' : '2026 JoSAA'} data.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="${ncols}" class="px-4 py-10 text-center text-gray-400 text-sm">No programs found for this combination in the ${isMH() ? 'Maharashtra CAP 2026' : state.counselling === 'CSAB' ? '2026 CSAB Special' : '2026 JoSAA'} data. Try another quota, category or branch.</td></tr>`;
       return;
     }
 
-    tbody.innerHTML = rows.map(({c, open, close, prep, pct, seats, chance}) => {
-      const id = prefId(c);
-      const added = preferenceList.some(p => p.id === id);
-      const fmt = v => v != null ? v.toLocaleString('en-IN') : '—';
-      const chanceCell = chance ? `<span class="chance-pill badge-${chance.key}">${chance.label}</span>` : '<span class="text-gray-300 text-xs">—</span>';
+    tbody.innerHTML = rows.map(r => {
+      const c = r.c, id = prefId(c), added = preferenceList.some(p => p.id === id);
+      const chanceCell = r.chance ? `<span class="chance-pill badge-${r.chance.key}">${r.chance.label}</span>` : '<span class="text-gray-300 text-xs">—</span>';
       const addBtn = `<button class="add-btn ${added ? 'added' : ''}" data-id="${esc(id)}">${added ? '✓ Added' : '+ Add'}</button>`;
-      if (isMH()) {
-        const sub = [c.status, c.homeUniversity && c.homeUniversity !== 'Autonomous Institute' ? 'Home Univ: ' + c.homeUniversity : null, c.exam ? 'Merit exam: ' + c.exam : null].filter(Boolean).join(' · ');
-        return `
-        <tr class="${added ? 'added-row' : ''}">
-          <td class="px-4 py-3 font-semibold text-gray-800">${esc(c.name)}${sub ? `<div class="text-[11px] font-normal text-gray-400 mt-0.5">${esc(sub)}</div>` : ''}</td>
-          <td class="px-4 py-3 text-gray-500">${esc(c.type)}</td>
-          <td class="px-4 py-3 text-gray-600">${esc(c.program)}${intakeLine(c)}</td>
-          <td class="px-4 py-3 text-right font-bold text-gray-800">${fmt(close)}</td>
-          <td class="px-4 py-3 text-right text-gray-500">${pct != null ? pct.toFixed(4) : '—'}</td>
-          <td class="px-4 py-3 text-right text-gray-700 font-semibold">${seats != null ? seats : '—'}</td>
-          <td class="px-4 py-3 text-center">${chanceCell}</td>
-          <td class="px-4 py-3 text-center">${addBtn}</td>
-        </tr>`;
-      }
+      const homeTag = r.home ? ' <span class="home-tag">Home State</span>' : '';
+      const sub = isMH() ? [c.status, c.homeUniversity && c.homeUniversity !== 'Autonomous Institute' ? 'Home Univ: ' + c.homeUniversity : null, c.exam ? 'Merit exam: ' + c.exam : null].filter(Boolean).join(' · ') : '';
+      const cells = rounds.map(x => {
+        const v = r.per[x] || {}; const pv = r.prev && r.prev[x] ? (state.pwd ? r.prev[x].AIR_PWD : r.prev[x].AIR) : null;
+        return `<td class="px-4 py-3 text-right tabular-nums ${x === state.round ? 'font-extrabold bg-[#F1FBFA]' : 'font-semibold'} text-gray-800">${fmt(v.close)}` +
+          (isMH() && v.pct != null ? `<div class="text-[10.5px] font-normal text-gray-400">(${v.pct.toFixed(2)})</div>` : '') +
+          (!isMH() && state.showOpen ? `<div class="text-[10.5px] font-normal text-gray-400">Open ${fmt(v.open)}</div>` : '') +
+          (state.compare && state.counselling === 'JOSAA' ? `<div class="text-[10.5px] font-normal text-gray-400">2025: ${fmt(pv == null ? null : pv)}</div>` : '') + '</td>';
+      }).join('');
+      const extra = prevExtra.map(x => { const pv = r.prev && r.prev[x] ? (state.pwd ? r.prev[x].AIR_PWD : r.prev[x].AIR) : null; return `<td class="px-4 py-3 text-right text-gray-400 tabular-nums">${fmt(pv == null ? null : pv)}</td>`; }).join('');
+      const vac = isMH() ? `<td class="px-4 py-3 text-right text-gray-700 font-semibold">${r.seats != null ? r.seats : '—'}</td>` : '';
       return `
-        <tr class="${added ? 'added-row' : ''}">
-          <td class="px-4 py-3 font-semibold text-gray-800">${c.name}</td>
-          <td class="px-4 py-3 text-gray-500">${c.type}</td>
-          <td class="px-4 py-3 text-gray-600">${c.program}${prep ? ' <span class="text-[10px] text-amber-600 font-bold">(Prep)</span>' : ''}</td>
-          <td class="px-4 py-3 text-right text-gray-500">${fmt(open)}</td>
-          <td class="px-4 py-3 text-right font-bold text-gray-800">${fmt(close)}</td>
+        <tr class="${added ? 'added-row' : ''} ${r.home ? 'home-row' : ''}">
+          <td class="px-4 py-3 font-semibold text-gray-800">${esc(c.name)}${homeTag}${sub ? `<div class="text-[11px] font-normal text-gray-400 mt-0.5">${esc(sub)}</div>` : ''}</td>
+          <td class="px-4 py-3 text-gray-500">${esc(c.type)}</td>
+          <td class="px-4 py-3 text-gray-600">${esc(c.program)}${r.prep ? ' <span class="text-[10px] text-amber-600 font-bold">(Prep)</span>' : ''}${isMH() ? intakeLine(c) : ''}</td>
+          <td class="px-4 py-3 text-gray-600 whitespace-nowrap">${esc(r.state || '—')}</td>
+          <td class="px-4 py-3 text-xs text-gray-600" style="min-width:170px">${esc(seatText(c))}<div class="text-[10.5px] text-gray-400">Ranks are ${esc(basisOf(c))}</div></td>
+          ${cells}${extra}${vac}
           <td class="px-4 py-3 text-center">${chanceCell}</td>
           <td class="px-4 py-3 text-center">${addBtn}</td>
         </tr>`;
@@ -632,7 +780,8 @@
 
   function esc(s) { return String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
 
-  function prefId(c) { return c.choiceCode ? `MH__${c.choiceCode}__${c.exam || ''}__${c.seat || ''}__${c.variantNo || ''}` : `${c.name}__${c.program}`; }
+  // Same institute and programme can be on offer under two quotas (e.g. NIT Goa: Goa and Home State), so the quota is part of the id.
+  function prefId(c) { return c.choiceCode ? `MH__${c.choiceCode}__${c.exam || ''}__${c.seat || ''}__${c.variantNo || ''}` : `${c.name}__${c.program}${c._quota ? '__' + c._quota : ''}`; }
 
   function categoryLabelNow() {
     const k = state.category;
@@ -661,9 +810,10 @@
           counselling: isMH() ? 'Maharashtra CAP' : state.counselling === 'CSAB' ? 'CSAB Special' : 'JoSAA',
           year: cfg().year,
           round: state.round,
-          quota: quotaLabelNow(),
+          quota: isMH() ? quotaLabelNow() : quotaLabelOf(found.c),
           category: categoryLabelNow(),
           pct: found.pct,
+          state: found.state || '',
         });
       }
     }
@@ -691,13 +841,13 @@
       return;
     }
     el.innerHTML = preferenceList.map((p, i) => `
-      <div class="pref-item" data-id="${p.id}">
+      <div class="pref-item" data-id="${esc(p.id)}">
         <div class="rank-badge">${i+1}</div>
         <div class="flex-1">
-          <div class="pref-name">${p.name}</div>
-          <div class="pref-sub">${p.program} &middot; ${p.type} &middot; ${p.counselling === 'Maharashtra CAP' ? 'MH ' : ''}Closing ${p.close != null ? p.close.toLocaleString('en-IN') : '—'} &middot; ${p.chance}</div>
+          <div class="pref-name">${esc(p.name)}</div>
+          <div class="pref-sub">${esc(p.program)} &middot; ${esc(p.type)} &middot; ${p.counselling === 'Maharashtra CAP' ? 'MH ' : ''}Closing ${p.close != null ? p.close.toLocaleString('en-IN') : '—'} &middot; ${esc(p.chance)}</div>
         </div>
-        <iconify-icon icon="lucide:x" class="pref-remove" data-id="${p.id}"></iconify-icon>
+        <iconify-icon icon="lucide:x" class="pref-remove" data-id="${esc(p.id)}"></iconify-icon>
       </div>
     `).join('');
     el.querySelectorAll('.pref-remove').forEach(x => {
@@ -715,6 +865,7 @@
       'Pref No.': i + 1,
       'Counselling': `${p.counselling || 'JoSAA'} ${p.year || 2026}`,
       'Institute': p.name,
+      'State': p.state || '',
       'Type': p.type,
       'Program': p.program,
       'Quota': p.quota || '',
@@ -743,36 +894,67 @@
     }
   }
 
+  // The student's own category (General / OBC ...) as a JoSAA file category.
+  const CAT_MAP = { General: 'OPEN', OBC: 'OBC-NCL', 'OBC-NCL': 'OBC-NCL', EWS: 'EWS', SC: 'SC', ST: 'ST' };
+  let STUDENT_CATEGORY = '', STUDENT_PWD = false;
+
+  function bindRank(id, key) {
+    const el = document.getElementById(id); if (!el) return;
+    el.addEventListener('input', () => { R[key] = num(el.value); renderTable(); });
+  }
+  function setRankBoxes() {
+    [['rkMainCat', 'mainCat'], ['rkAdvCrl', 'advCrl'], ['rkAdvCat', 'advCat'], ['rkP2Crl', 'p2Crl'], ['rkP2Cat', 'p2Cat']].forEach(([id, k]) => { document.getElementById(id).value = R[k] != null ? R[k] : ''; });
+  }
+
   async function initUI() {
     await StaffAuth.start({ kind: 'engineering' });   // staff Google sign-in; nothing below runs until a listed staff email has signed in
     const params = new URLSearchParams(window.location.search);
     PAGE_TOKEN = params.get('token');
 
+    // institute -> state (small static files)
+    try {
+      const [cj, nm] = await Promise.all([fetch('/data/engineering-colleges.json').then(r => r.json()), fetch('/eng-college-name-map.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))]);
+      STATE_IDX = E.buildStateIndex(cj, nm);
+    } catch (e) { console.warn('State list failed', e); }
+    const hs = document.getElementById('homeState');
+    hs.innerHTML = '<option value="">Not set</option>' + STATES.map(x => `<option value="${x}">${x}</option>`).join('');
+
     if (PAGE_TOKEN) {
       try {
         const json = await StaffAuth.call('staffGetStudent', { token: PAGE_TOKEN });
         if (json.success && json.data) {
-          const rawRank = json.data.rank || json.data.jee_rank || json.data.crl_rank || json.data.jee_main_crl_rank;
-          if (rawRank && rawRank !== 0) {
-            RANK = parseInt(rawRank, 10);
-            TOKEN_RANK_SYNCED = true;
-            document.getElementById('rank-value').textContent = `#${RANK.toLocaleString('en-IN')}`;
-            document.getElementById('rank-sync-badge').classList.remove('hidden');
-            document.getElementById('manualRank').value = RANK;
-          }
+          const d = json.data;
+          R.mainCrl = num(d.jee_main_crl_rank || d.rank || d.jee_rank || d.crl_rank); R.mainCat = num(d.category_rank);
+          R.advCrl = num(d.jee_adv_rank); R.advCat = num(d.jee_adv_category_rank);
+          TOKEN_RANK_SYNCED = R.mainCrl != null;
+          if (d.home_state) { HOME_STATE = String(d.home_state); }
+          STUDENT_CATEGORY = CAT_MAP[d.category] || '';
+          STUDENT_PWD = d.pwd === 'Yes';
+          if (STUDENT_PWD) state.pwd = true;
+          if (STUDENT_CATEGORY) state.category = STUDENT_CATEGORY;
         }
-      } catch (e) { console.warn('Rank fetch failed:', e); }
+      } catch (e) { console.warn('Student fetch failed', e); }
     }
+    hs.value = HOME_STATE && STATES.indexOf(HOME_STATE) >= 0 ? HOME_STATE : '';
+    if (hs.value === '') HOME_STATE = '';
+    refreshRankCard(); setRankBoxes();
 
     document.getElementById('manualRank').addEventListener('input', (e) => {
-      const v = parseInt(e.target.value, 10);
-      RANK = isNaN(v) ? null : v;
-      document.getElementById('rank-value').textContent = RANK ? `#${RANK.toLocaleString('en-IN')}` : '—';
+      const v = num(e.target.value);
+      if (isMH()) MHM = v; else R.mainCrl = v;
+      TOKEN_RANK_SYNCED = false;
+      document.getElementById('rank-value').textContent = v ? `#${v.toLocaleString('en-IN')}` : '—';
+      document.getElementById('rank-sync-badge').classList.add('hidden');
       renderTable();
     });
+    [['rkMainCat', 'mainCat'], ['rkAdvCrl', 'advCrl'], ['rkAdvCat', 'advCat'], ['rkP2Crl', 'p2Crl'], ['rkP2Cat', 'p2Cat']].forEach(([id, k]) => bindRank(id, k));
+    hs.addEventListener('change', () => { HOME_STATE = hs.value; loadData(); });
+    document.getElementById('stateFilter').addEventListener('change', (e) => { state.stateFilter = e.target.value; renderTable(); });
+    document.getElementById('showOpen').addEventListener('change', (e) => { state.showOpen = e.target.checked; renderTable(); });
+    document.getElementById('compare2025').addEventListener('change', (e) => { state.compare = e.target.checked; loadData(); });
+    document.getElementById('includeArch').addEventListener('change', (e) => { state.includeArch = e.target.checked; document.getElementById('p2-boxes').classList.toggle('hidden', !e.target.checked); renderTable(); });
 
     document.getElementById('collegeSearch').addEventListener('input', (e) => { state.search = e.target.value; renderTable(); });
-    document.getElementById('sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; renderTable(); });
     document.getElementById('exportBtn').addEventListener('click', exportExcel);
     document.getElementById('saveBtn').addEventListener('click', saveToStudent);
 
