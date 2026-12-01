@@ -49,7 +49,7 @@ export const cfgFor = (counselling) => (counselling === 'MH' ? MH : counselling 
 // JoSAA "combined" loads All India + Other State together (and Home State too when opts.withHome is set, so the student's own
 // home-state NIT seats can be shown). A missing file (404) is an empty list. opts.year loads another year's files (2025 for the compare box).
 export async function fetchCutoffRecords(counselling, quota, category, gender, opts = {}) {
-  const parts = (counselling === 'JOSAA' && quota === 'combined') ? (opts.withHome ? [...COMBINED_PARTS, 'home-state'] : COMBINED_PARTS) : [quota];
+  const parts = (counselling === 'JOSAA' && quota === 'combined') ? (opts.withHome ? [...COMBINED_PARTS, 'home-state', 'goa', 'jk', 'ladakh'] : COMBINED_PARTS) : [quota];
   const base = opts.year ? cfgFor(counselling).base.replace(/\/\d{4}$/, '/' + opts.year) : cfgFor(counselling).base;
   const lists = await Promise.all(parts.map(q => fetch(`${base}/${q}/${category}/${gender}.json`)
     .then(r => { if (r.status === 404) return { colleges: [] }; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
@@ -190,14 +190,44 @@ export function branchFamilyOf(program, families) {
   return f ? f.id : 'others';
 }
 
-// Seats on offer in one JoSAA home-state view: a student's own-state NIT/GFTI seats are the Home State quota; the Other State seats of
-// an institute in the student's own state are NOT open to them, so they are dropped.
+// ── Home State rules (JoSAA 2026 Information Bulletin, sections 11-13) ──────────────────────────────────
+// NITs (and IIEST Shibpur, PEC Chandigarh) split seats into Home State and Other States quota. Home State is ONLY for candidates whose
+// home state/UT equals the institute's; Other States is everyone else. So a Maharashtra student has Home State seats at the Maharashtra
+// NITs and Other State seats at every other NIT: both quotas, at different institutes, never both at one institute.
+// Special cases from the bulletin:
+//  - Ghani Khan Choudhary Institute (Malda): Home State = Arunachal Pradesh, Assam, Nagaland, Manipur, Meghalaya, Mizoram, Sikkim, Tripura.
+//  - States/UTs without an NIT use another NIT as home: A&N -> NIT Puducherry; Lakshadweep, Daman & Diu, Dadra & Nagar Haveli -> NIT Goa;
+//    Chandigarh -> NIT Delhi; Ladakh -> NIT Srinagar.
+//  - NIT Goa: 80% of Home State seats for Goa, 20% shared by those three UTs. NIT Srinagar: 90% J&K, 10% Ladakh (the Goa / J&K / Ladakh quota files).
+//  - Assam University Silchar, BIT, Puducherry Technological University: Home State + All India only (no Other State). Every other
+//    institute: All India only. (Those two facts need no code: the data files already hold only those quotas.)
+const MALDA_HOME = ['arunachal pradesh', 'assam', 'nagaland', 'manipur', 'meghalaya', 'mizoram', 'sikkim', 'tripura'];
+const UT_HOME_NIT = {   // normalised UT -> the NIT (name fragment) that serves as its Home State NIT
+  'andaman and nicobar islands': 'technology puducherry', lakshadweep: 'technology goa', 'daman and diu': 'technology goa',
+  'dadra and nagar haveli': 'technology goa', 'dadra and nagar haveli and daman and diu': 'technology goa', chandigarh: 'technology delhi', ladakh: 'technology srinagar',
+};
+export const SUPERNUMERARY_UTS = {   // bulletin section 13: allotted after JoSAA and CSAB Special, rules announced later by CSAB; not in the cutoff files
+  'andaman and nicobar islands': 'NIT Durgapur', lakshadweep: 'NIT Calicut', 'daman and diu': 'SVNIT Surat', 'dadra and nagar haveli': 'SVNIT Surat', 'dadra and nagar haveli and daman and diu': 'SVNIT Surat',
+};
+// Is this institute's Home State quota open to a candidate from `hs` (normalised)?
+export function isHomeCandidate(c, hs, stateOf) {
+  const nm = normName(c.name);
+  if (nm.includes('ghani khan')) return MALDA_HOME.includes(hs);
+  if (normState(stateOf(c)) === hs) return true;
+  const frag = UT_HOME_NIT[hs];
+  return !!frag && c.type === 'NIT' && nm.includes(frag);
+}
+// Seats this candidate may use. All India (and DASA) seats are open to everyone; Home State seats only to home candidates; Other State
+// seats only to everyone else; the Goa / J&K / Ladakh seats only to candidates of that state or UT. Records the student may use as a home
+// candidate are tagged _home so the table can put them first.
 export function applyHomeState(records, homeState, stateOf) {
   const hs = normState(homeState); if (!hs) return records;
+  const own = { goa: 'goa', jk: 'jammu and kashmir', ladakh: 'ladakh' };
   return records.filter(c => {
-    const own = normState(stateOf(c)) === hs;
-    if (c._quota === 'home-state') return own;
-    if (c._quota === 'other-state') return !own;
+    const q = c._quota;
+    if (q === 'home-state') return isHomeCandidate(c, hs, stateOf);
+    if (q === 'other-state') return !isHomeCandidate(c, hs, stateOf);
+    if (own[q]) return hs === own[q];
     return true;
-  }).map(c => (c._quota === 'home-state' ? { ...c, _home: true } : c));
+  }).map(c => ((c._quota === 'home-state' || c._quota === 'goa' || c._quota === 'jk' || c._quota === 'ladakh') ? { ...c, _home: true } : c));
 }

@@ -78,4 +78,52 @@ t('Y1 2025 JoSAA closing ranks line up with 2026 rows (same quota, institute, pr
   for (const q of ['all-india', 'other-state']) { const prev = new Set(load('JOSAA', 2025, q, 'OPEN').map(c => `${c.name}|${c.program}`)); load('JOSAA', 2026, q, 'OPEN').forEach(c => { tot++; if (prev.has(`${c.name}|${c.program}`)) hit++; }); }
   assert.ok(hit / tot > 0.8, hit + '/' + tot); return `${hit}/${tot} matched`;
 });
+
+// ── JoSAA 2026 bulletin sections 11-13 (home state rules) ──
+const idx = E.buildStateIndex(colleges, nameMap), stateOf = c => idx.get(E.normName(c.name)) || '';
+const allQuotas = (cat = 'OPEN') => ['all-india', 'other-state', 'home-state', 'goa', 'jk', 'ladakh'].flatMap(q => load('JOSAA', 2026, q, cat));
+const forState = (hs) => E.applyHomeState(allQuotas(), hs, stateOf);
+const at = (recs, frag, q) => recs.filter(c => E.normName(c.name).includes(frag) && (!q || c._quota === q));
+t('H2 a Maharashtra student has Home State seats at Maharashtra NITs AND Other State seats at other NITs, never both at one NIT', () => {
+  const r = forState('Maharashtra');
+  const homeNits = new Set(r.filter(c => c._quota === 'home-state' && c.type === 'NIT').map(c => c.name)), otherNits = new Set(r.filter(c => c._quota === 'other-state' && c.type === 'NIT').map(c => c.name));
+  assert.ok(homeNits.size >= 1 && otherNits.size > 20, homeNits.size + ' home / ' + otherNits.size + ' other');
+  assert.ok([...homeNits].every(n => !otherNits.has(n)), 'an NIT in both quotas'); assert.ok([...homeNits].every(n => E.normState(stateOf({ name: n })) === 'maharashtra'));
+  return `${homeNits.size} home NIT(s), ${otherNits.size} other-state NITs`;
+});
+t('H3 Ghani Khan Malda: Home State for the 8 north-eastern states, Other State for everyone else (as the bulletin says)', () => {
+  for (const st of ['Assam', 'Sikkim', 'Tripura', 'Arunachal Pradesh', 'Nagaland', 'Manipur', 'Meghalaya', 'Mizoram']) {
+    const r = forState(st); assert.ok(at(r, 'ghani khan', 'home-state').length > 0, st + ' no home seats'); assert.equal(at(r, 'ghani khan', 'other-state').length, 0, st + ' still sees other-state');
+  }
+  for (const st of ['Maharashtra', 'Bihar']) { const r = forState(st); assert.equal(at(r, 'ghani khan', 'home-state').length, 0, st); assert.ok(at(r, 'ghani khan', 'other-state').length > 0, st); }
+  return 'ok';
+});
+t('H4 states/UTs without an NIT use the named NIT as home (A&N, Lakshadweep, Daman & Diu, D&NH, Chandigarh, Ladakh)', () => {
+  const cases = [['Andaman and Nicobar Islands', 'technology puducherry'], ['Lakshadweep', 'technology goa'], ['Dadra and Nagar Haveli and Daman and Diu', 'technology goa'], ['Chandigarh', 'technology delhi'], ['Ladakh', 'technology srinagar']];
+  for (const [st, frag] of cases) {
+    const r = forState(st), home = at(r, frag).filter(c => c._home);
+    assert.ok(home.length > 0, st + ' has no home seats at ' + frag);
+    assert.equal(at(r, frag, 'other-state').length, 0, st + ' still sees other-state at ' + frag);
+  }
+  return 'ok';
+});
+t('H5 NIT Goa / NIT Srinagar sub-quotas: Goa seats only for Goa; J&K seats only for J&K; Ladakh seats only for Ladakh', () => {
+  const goa = forState('Goa'), mh = forState('Maharashtra'), jk = forState('Jammu and Kashmir'), ld = forState('Ladakh'), ut = forState('Lakshadweep');
+  assert.ok(goa.some(c => c._quota === 'goa') && !mh.some(c => c._quota === 'goa') && !ut.some(c => c._quota === 'goa'));
+  assert.ok(jk.some(c => c._quota === 'jk') && !jk.some(c => c._quota === 'ladakh') && !mh.some(c => c._quota === 'jk'));
+  assert.ok(ld.some(c => c._quota === 'ladakh') && !ld.some(c => c._quota === 'jk'));
+  assert.equal(at(jk, 'technology srinagar', 'other-state').length, 0, 'J&K student must not see Other State at NIT Srinagar');
+  assert.ok(at(mh, 'technology srinagar', 'other-state').length > 0, 'a Maharashtra student keeps Other State at NIT Srinagar');
+  return 'ok';
+});
+t('H6 Assam University, BIT Deoghar and Puducherry Tech University: home candidates get Home State + All India; others get All India only', () => {
+  for (const frag of ['assam university', 'birla institute of technology deoghar', 'puducherry technological']) {
+    const m = forState('Maharashtra'); assert.equal(at(m, frag, 'home-state').length, 0, frag + ' home seats leaked'); assert.ok(at(m, frag, 'all-india').length > 0, frag + ' lost its All India seats');
+  }
+  assert.ok(at(forState('Assam'), 'assam university', 'home-state').length > 0); assert.ok(at(forState('Puducherry'), 'puducherry technological', 'home-state').length > 0);
+  assert.ok(at(forState('Jharkhand'), 'birla institute of technology deoghar', 'home-state').length > 0); return 'ok';
+});
+t('H7 every UT supernumerary note names the NIT from section 13', () => {
+  assert.equal(E.SUPERNUMERARY_UTS['lakshadweep'], 'NIT Calicut'); assert.equal(E.SUPERNUMERARY_UTS['andaman and nicobar islands'], 'NIT Durgapur'); assert.equal(E.SUPERNUMERARY_UTS['daman and diu'], 'SVNIT Surat'); return 'ok';
+});
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

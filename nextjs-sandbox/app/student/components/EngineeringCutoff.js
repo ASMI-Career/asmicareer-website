@@ -1,4 +1,4 @@
-import { JOSAA, MH, CSAB, cfgFor, pickRank, quotaLabelOf, chanceFor, roundValues, fmtNum, parseRank, isReservedJosaa, isArchitecture, typesForQuota, quotasForType, genderLabelOf, normName, normState, applyHomeState, branchFamilyOf } from '../lib/engCutoff';
+import { JOSAA, MH, CSAB, cfgFor, pickRank, quotaLabelOf, chanceFor, roundValues, fmtNum, parseRank, isReservedJosaa, isArchitecture, typesForQuota, quotasForType, genderLabelOf, normName, normState, applyHomeState, branchFamilyOf, SUPERNUMERARY_UTS } from '../lib/engCutoff';
 
 // Engineering Cutoff Explorer (student view). Same data as the counsellor tool; every filter is a plain dropdown,
 // last year's closing ranks are shown per round, and a student who enters their rank sees Safe / Likely / Borderline / Out of reach.
@@ -215,8 +215,21 @@ export default function EngineeringCutoff(props) {
         {!ecData.loading && hiddenArch > 0 && <span> · {hiddenArch} architecture programs hidden: tick &ldquo;Include Architecture&rdquo; and enter your Paper 2 rank to see them</span>}
         {ecCompare && ecCanCompare && ecPrev.loading && <span> · loading 2025…</span>}
       </div>
-      {!isMH && ecHomeState && ecQuota === 'other-state' && <p style={{ ...small, marginBottom: 8 }}>Other State quota: institutes in {ecHomeState} are left out, because for you those seats are Home State seats.</p>}
-      {!isMH && ecHomeState && ecQuota === 'home-state' && <p style={{ ...small, marginBottom: 8 }}>Home State quota: showing only the institutes in {ecHomeState} (your home state, from your profile).</p>}
+      {!isMH && ecHomeState && ['home-state', 'goa', 'jk', 'ladakh'].includes(ecQuota) && <p style={{ ...small, marginBottom: 8 }}>{quotaLabelOf(cs, ecQuota, ecManifest)} quota: only the seats a candidate from {ecHomeState} can use are shown (JoSAA home-state rules, from your profile).</p>}
+      {!isMH && ecHomeState && ecQuota === 'other-state' && <p style={{ ...small, marginBottom: 8 }}>Other State quota: institutes where you have Home State seats are left out, because Other State seats are for candidates from every other state.</p>}
+      {!isMH && SUPERNUMERARY_UTS[normState(ecHomeState)] && <p style={{ ...small, marginBottom: 8 }}>Candidates from {ecHomeState} also get supernumerary seats at {SUPERNUMERARY_UTS[normState(ecHomeState)]}. These are allotted after JoSAA and CSAB Special, the rules are announced later by CSAB, and they are not in this table.</p>}
+      {!isMH && (
+        <details style={{ ...small, marginBottom: 10 }}>
+          <summary style={{ cursor: 'pointer', fontWeight: 700 }}>How Home State and Other State seats work</summary>
+          <ul style={{ margin: '6px 0 0 18px', padding: 0, lineHeight: 1.5 }}>
+            <li>At NITs, IIEST Shibpur and PEC Chandigarh, Home State seats are only for candidates from the state the institute is in; Other State seats are for everyone else. A Maharashtra candidate uses Home State seats at the Maharashtra NITs and Other State seats at the other NITs.</li>
+            <li>Ghani Khan Choudhary Institute, Malda: its Home State seats are for candidates from Arunachal Pradesh, Assam, Nagaland, Manipur, Meghalaya, Mizoram, Sikkim and Tripura.</li>
+            <li>Assam University Silchar, BIT and Puducherry Technological University have Home State and All India seats only. Every other institute has All India seats only.</li>
+            <li>NIT Goa: 80% of Home State seats for Goa, 20% shared by Daman &amp; Diu, Dadra &amp; Nagar Haveli and Lakshadweep. NIT Srinagar: 90% for J&amp;K, 10% for Ladakh.</li>
+            <li>Home NIT for states and UTs without one: Andaman &amp; Nicobar: NIT Puducherry. Lakshadweep, Daman &amp; Diu, Dadra &amp; Nagar Haveli: NIT Goa. Chandigarh: NIT Delhi. Ladakh: NIT Srinagar.</li>
+          </ul>
+        </details>
+      )}
       {ecData.error && <div className="empty-state" role="alert">Could not load the cutoff data. Check your internet and try again.</div>}
       {!ecData.error && !ecData.loading && rows.length === 0 && <div className="empty-state">No programs found for this combination in the {base.label} {base.year} data. Try another quota, category or branch.</div>}
       {!ecData.error && rows.length > 0 && (
