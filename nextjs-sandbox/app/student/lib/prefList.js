@@ -87,7 +87,7 @@ export function buildList({
   const isMH = counselling === 'MH';
   const reserved = isReservedJosaa(counselling, category);
   const ranks = studentRanks || {};
-  const rankFor = (c) => (isMH ? (ranks.merit ?? null) : pickRank(counselling, c.type, reserved, ranks));
+  const rankFor = (c) => (isMH ? (ranks.merit ?? null) : pickRank(counselling, c.type, reserved, ranks, c.program));
   const cap = Math.min(Math.max(parseInt(maxRows, 10) || MAX_ROWS_DEFAULT, 1), MAX_ROWS_LIMIT);
   const fams = allFamilies || branchFamilies;
   const ctx = { counselling, rankFor, rounds, round, pwd, dreamFactor, quota, gender, manifest };

@@ -85,6 +85,7 @@ export function prefillFrom(profile) {
   if (profile.mhtcet_percentile) out.mhPct = String(profile.mhtcet_percentile);
   if (profile.mhtcet_sml) out.mhMerit = String(profile.mhtcet_sml);   // Maharashtra state merit number (SML rank)
   if (profile.pwd === 'Yes') out.pwd = true;
+  if (profile.home_state) out.homeState = String(profile.home_state);
   return out;
 }
 

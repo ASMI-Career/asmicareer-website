@@ -1,4 +1,4 @@
-import { JOSAA, MH, CSAB, cfgFor, pickRank, quotaLabelOf, chanceFor, roundValues, fmtNum, parseRank, isReservedJosaa } from '../lib/engCutoff';
+import { JOSAA, MH, CSAB, cfgFor, pickRank, quotaLabelOf, chanceFor, roundValues, fmtNum, parseRank, isReservedJosaa, isArchitecture, typesForQuota, quotasForType, genderLabelOf, normName, normState, applyHomeState, branchFamilyOf } from '../lib/engCutoff';
 
 // Engineering Cutoff Explorer (student view). Same data as the counsellor tool; every filter is a plain dropdown,
 // last year's closing ranks are shown per round, and a student who enters their rank sees Safe / Likely / Borderline / Out of reach.
@@ -9,14 +9,21 @@ export default function EngineeringCutoff(props) {
     ecRound, setEcRound, ecSearch, setEcSearch, ecSort, setEcSort, ecPwd, setEcPwd,
     ecMainRank, setEcMainRank, ecAdvRank, setEcAdvRank, ecMainCatRank, setEcMainCatRank, ecAdvCatRank, setEcAdvCatRank, ecMhMerit, setEcMhMerit,
     ecVisible, ecShowMore, ecManifest, ecIntake, ecData, ecMhCategories, ecMhGenders,
+    ecShowOpen, setEcShowOpen, ecCompare, setEcCompare, ecCanCompare, ecPrev, ecStateFilter, setEcStateFilter, ecBranch, setEcBranch,
+    ecHomeState, ecStateIdx, ecFamilies, ecIncludeArch, setEcIncludeArch, ecP2Crl, setEcP2Crl, ecP2Cat, setEcP2Cat,
   } = props;
   const ec = config.engineeringCutoff;
   const isMH = cs === 'MH';
   const base = cfgFor(cs);
-  const quotas = isMH ? (ecManifest ? ecManifest.quotas.map(q => ({ key: q.key, label: q.label })) : []) : base.quotas;
+  const allQuotas = isMH ? (ecManifest ? ecManifest.quotas.map(q => ({ key: q.key, label: q.label })) : []) : base.quotas;
+  const quotaOk = quotasForType(cs, ecItype);                                  // IIT => only All India, and so on
+  const quotas = quotaOk ? allQuotas.filter(q => quotaOk.includes(q.key)) : allQuotas;
   const categories = isMH ? ecMhCategories : base.categories;
   const genders = isMH ? [{ key: 'all', label: 'General (G)' }, { key: 'female-only', label: 'Ladies (L)' }].filter(g => ecMhGenders.includes(g.key)) : base.genders;
-  const itypes = isMH ? (ecManifest ? ecManifest.instituteTypes : []) : base.itypes;
+  const typeOk = typesForQuota(cs, ecQuota);
+  const allTypes = isMH ? (ecManifest ? ecManifest.instituteTypes : []) : base.itypes;
+  // With "All" chosen the type list follows the quota; once a type is chosen the full list stays, so the student can switch type (which moves the quota).
+  const itypes = (typeOk && ecItype === 'ALL') ? allTypes.filter(t => typeOk.includes(t)) : allTypes;
   const rounds = isMH ? (ecManifest ? ecManifest.rounds : []) : base.rounds;
   const qLabel = (c) => quotaLabelOf(cs, c._quota || ecQuota, ecManifest);   // each row knows which quota it came from
   const track = base.track;
@@ -24,20 +31,61 @@ export default function EngineeringCutoff(props) {
   const catLabel = (categories.find(c => c.key === ecCategory) || {}).label || ecCategory;
 
   // JoSAA: JEE Main CRL / category rank (NITs, IIITs, GFTIs) and JEE Advanced CRL / category rank (IITs). CSAB: JEE Main CRL only.
-  const ranks = { mainCrl: parseRank(ecMainRank), mainCat: parseRank(ecMainCatRank), advCrl: cs === 'CSAB' ? null : parseRank(ecAdvRank), advCat: cs === 'CSAB' ? null : parseRank(ecAdvCatRank) };
-  const rankFor = (c) => (isMH ? parseRank(ecMhMerit) : pickRank(cs, c.type, reserved, ranks));
-  const haveRank = isMH ? !!parseRank(ecMhMerit) : Object.values(ranks).some(v => v != null);
+  // Architecture outside the IITs: JEE Main Paper 2 CRL / category rank.
+  const ranks = { mainCrl: parseRank(ecMainRank), mainCat: parseRank(ecMainCatRank), advCrl: cs === 'CSAB' ? null : parseRank(ecAdvRank), advCat: cs === 'CSAB' ? null : parseRank(ecAdvCatRank), p2Crl: parseRank(ecP2Crl), p2Cat: parseRank(ecP2Cat) };
+  const rankFor = (c) => (isMH ? parseRank(ecMhMerit) : pickRank(cs, c.type, reserved, ranks, c.program));
+  const haveRank = isMH ? !!parseRank(ecMhMerit) : [ranks.mainCrl, ranks.mainCat, ranks.advCrl, ranks.advCat].some(v => v != null);
+  // What the closing ranks in a row are measured in: item 7, so a counsellor can tell which rank a cutoff belongs to.
+  const basisOf = (c) => {
+    if (isMH) return 'MHT-CET merit number';
+    if (isArchitecture(c.program) && c.type !== 'IIT') return reserved ? 'JEE Main Paper 2 category rank' : 'JEE Main Paper 2 CRL rank';
+    if (cs === 'CSAB') return 'JEE Main CRL rank';
+    if (c.type === 'IIT') return reserved ? 'JEE Advanced category rank' : 'JEE Advanced CRL rank';
+    return reserved ? 'JEE Main category rank' : 'JEE Main CRL rank';
+  };
 
-  let rows = ecData.colleges
+  const stateOf = (c) => (isMH ? 'Maharashtra' : (ecStateIdx && ecStateIdx.get(normName(c.name))) || '');
+  const records = isMH ? ecData.colleges : applyHomeState(ecData.colleges, ecHomeState, stateOf);
+  const prevMap = new Map();
+  if (ecCompare && ecCanCompare) ecPrev.colleges.forEach(c => prevMap.set(`${c._quota}|${c.name}|${c.program}`, c.rounds || {}));
+  const prevExtra = []; if (ecCompare && ecCanCompare) { const seen = new Set(rounds); prevMap.forEach(r => Object.keys(r).forEach(k => { if (!seen.has(k)) { seen.add(k); prevExtra.push(k); } })); prevExtra.sort(); }
+  const stateList = Array.from(new Set(records.map(stateOf).filter(Boolean))).sort();
+  const stateSel = stateList.includes(ecStateFilter) ? ecStateFilter : 'ALL';
+  const families = [...(ecFamilies || []).filter(f => f.id !== 'others'), { id: 'architecture', label: 'Architecture (B.Arch)' }, ...(ecFamilies || []).filter(f => f.id === 'others')];
+
+  const archShown = (c) => !isArchitecture(c.program) || c.type === 'IIT' || isMH || (ecIncludeArch && rankFor(c) != null);
+  let hiddenArch = 0;
+  let rows = records
     .filter(c => ecItype === 'ALL' || c.type === ecItype)
     .filter(c => { const q = ecSearch.trim().toLowerCase(); return !q || c.name.toLowerCase().includes(q) || c.program.toLowerCase().includes(q); })
-    .map(c => { const v = roundValues(c, ecRound, !isMH && ecPwd); return { c, ...v, chance: chanceFor(rankFor(c), v.close) }; })
-    .filter(r => r.close != null);
-  if (ecSort === 'closing_asc') rows.sort((a, b) => a.close - b.close);
-  else if (ecSort === 'closing_desc') rows.sort((a, b) => b.close - a.close);
-  else rows.sort((a, b) => a.c.name.localeCompare(b.c.name));
+    .filter(c => stateSel === 'ALL' || stateOf(c) === stateSel)
+    .filter(c => ecBranch === 'ALL' || branchFamilyOf(c.program, ecFamilies) === ecBranch)
+    .filter(c => { if (archShown(c)) return true; hiddenArch += 1; return false; })
+    .map(c => {
+      const per = {}; rounds.forEach(r => { per[r] = roundValues(c, r, !isMH && ecPwd); });
+      const v = per[ecRound] || { open: null, close: null, pct: null, prep: false };
+      const p = prevMap.get(`${c._quota}|${c.name}|${c.program}`) || null;
+      return { c, ...v, per, prev: p, home: !!c._home, state: stateOf(c), chance: chanceFor(rankFor(c), v.close) };
+    })
+    .filter(r => rounds.some(x => r.per[x] && r.per[x].close != null));
+  const chanceOrder = { safe: 0, likely: 1, borderline: 2, out: 3 };
+  const valueOf = (r, key) => {
+    if (key === 'name') return r.c.name.toLowerCase(); if (key === 'program') return r.c.program.toLowerCase();
+    if (key === 'state') return (r.state || '').toLowerCase(); if (key === 'type') return r.c.type;
+    if (key === 'seat') return qLabel(r.c).toLowerCase(); if (key === 'chance') return r.chance ? chanceOrder[r.chance.key] : null;
+    if (key === 'close') return r.close; if (key.startsWith('r:')) { const x = r.per[key.slice(2)]; return x ? x.close : null; }
+    return null;
+  };
+  const dir = ecSort.dir === 'desc' ? -1 : 1;
+  rows.sort((a, b) => {
+    if (a.home !== b.home) return a.home ? -1 : 1;                         // the student's own home-state seats come first, whatever the ranks
+    const x = valueOf(a, ecSort.key), y = valueOf(b, ecSort.key);
+    if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;   // empty cells always last
+    return (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir;
+  });
   const counts = { safe: 0, likely: 0, borderline: 0, out: 0 };
   if (haveRank) rows.forEach(r => { if (r.chance) counts[r.chance.key] += 1; });
+  const homeCount = rows.filter(r => r.home).length;
 
   const labelOf = (c) => `${c.name} — ${c.program} (${qLabel(c)})`;
   const isIn = (c) => shortlist.includes(labelOf(c));
@@ -46,6 +94,22 @@ export default function EngineeringCutoff(props) {
   const field = { fontFamily: 'inherit' };
   const pill = (r) => r.chance ? (r.chance.key === 'out' ? <span className="chance-out">Out of reach</span> : <span className={`chance-${r.chance.key}`}>{r.chance.label}</span>) : <span style={{ color: 'var(--text-300)' }}>—</span>;
   const intakeOf = (c) => { const t = (ecIntake[ecRound] || {})[c.choiceCode]; return t || null; };
+  const seatText = (c) => `${qLabel(c)} · ${catLabel} · ${isMH ? (ecGender === 'female-only' ? 'Ladies' : 'General') : genderLabelOf(base, ecGender)}${!isMH && ecPwd ? ' · PwD' : ''}`;
+  const short = (r) => String(r).replace(/^Round\s*/i, 'R');
+
+  // A header you can click to sort. The arrow shows the current sort.
+  const Th = ({ k, label, align, sub }) => {
+    const on = ecSort.key === k;
+    return (
+      <th style={{ textAlign: align || 'left', whiteSpace: 'nowrap' }} aria-sort={on ? (ecSort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
+        <button type="button" onClick={() => setEcSort(k)} title={`Sort by ${label}`}
+          style={{ background: 'none', border: 'none', padding: 0, font: 'inherit', color: 'inherit', fontWeight: 'inherit', cursor: 'pointer', textTransform: 'inherit', letterSpacing: 'inherit' }}>
+          {label}<span style={{ marginLeft: 4, fontSize: 10, opacity: on ? 1 : 0.35 }}>{on ? (ecSort.dir === 'asc' ? '▲' : '▼') : '↕'}</span>
+        </button>{sub && <div style={{ fontSize: 10, fontWeight: 400, opacity: 0.7 }}>{sub}</div>}
+      </th>
+    );
+  };
+  const small = { fontSize: 10.5, color: 'var(--text-500)', fontWeight: 400, lineHeight: 1.35 };
 
   return (
     <div className="tool-card">
@@ -67,6 +131,8 @@ export default function EngineeringCutoff(props) {
       </p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 14, marginBottom: 14 }}>
+        <div className="form-group"><label className="form-label">Institute type</label>
+          <select className="form-select" style={field} value={ecItype} onChange={e => setEcItype(e.target.value)}><option value="ALL">All</option>{itypes.map(t => <option key={t} value={t}>{t}</option>)}</select></div>
         <div className="form-group"><label className="form-label">Quota</label>
           <select className="form-select" style={field} value={ecQuota} onChange={e => setEcQuota(e.target.value)}>{quotas.map(q => <option key={q.key} value={q.key}>{q.label}</option>)}</select></div>
         <div className="form-group"><label className="form-label">Category</label>
@@ -75,15 +141,25 @@ export default function EngineeringCutoff(props) {
           <div className="form-group"><label className="form-label">Seat for</label>
             <select className="form-select" style={field} value={ecGender} onChange={e => setEcGender(e.target.value)}>{genders.map(g => <option key={g.key} value={g.key}>{g.label}</option>)}</select></div>
         )}
-        <div className="form-group"><label className="form-label">Institute type</label>
-          <select className="form-select" style={field} value={ecItype} onChange={e => setEcItype(e.target.value)}><option value="ALL">All</option>{itypes.map(t => <option key={t} value={t}>{t}</option>)}</select></div>
-        <div className="form-group"><label className="form-label">Round</label>
+        <div className="form-group"><label className="form-label">State</label>
+          <select className="form-select" style={field} value={stateSel} onChange={e => setEcStateFilter(e.target.value)}><option value="ALL">All states</option>{stateList.map(t => <option key={t} value={t}>{t}</option>)}</select></div>
+        <div className="form-group"><label className="form-label">Branch</label>
+          <select className="form-select" style={field} value={ecBranch} onChange={e => setEcBranch(e.target.value)}><option value="ALL">All branches</option>{families.map(f => <option key={f.id} value={f.id}>{f.label}</option>)}</select></div>
+        <div className="form-group"><label className="form-label">Chance based on round</label>
           <select className="form-select" style={field} value={ecRound} onChange={e => setEcRound(e.target.value)}>{rounds.map(r => <option key={r} value={r}>{r}</option>)}</select></div>
-        <div className="form-group"><label className="form-label">Sort by</label>
-          <select className="form-select" style={field} value={ecSort} onChange={e => setEcSort(e.target.value)}>
-            <option value="closing_asc">Closing rank: low to high</option><option value="closing_desc">Closing rank: high to low</option><option value="name">Institute name</option></select></div>
         <div className="form-group" style={{ gridColumn: '1 / -1' }}><label className="form-label">Search institute or branch</label>
           <input className="form-input" style={field} placeholder="e.g. Computer, COEP, NIT Trichy" value={ecSearch} onChange={e => setEcSearch(e.target.value)} /></div>
+      </div>
+
+      <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', marginBottom: 14, fontSize: 12.5, color: 'var(--text-700)' }}>
+        {!isMH && (
+          <label style={{ display: 'flex', alignItems: 'center', gap: 6 }} title="Opening ranks are hidden to keep the table short">
+            <input type="checkbox" checked={ecShowOpen} onChange={e => setEcShowOpen(e.target.checked)} style={{ accentColor: 'var(--primary)' }} /> Show opening ranks
+          </label>
+        )}
+        <label style={{ display: 'flex', alignItems: 'center', gap: 6, opacity: ecCanCompare ? 1 : 0.55 }} title={ecCanCompare ? '' : '2025 closing ranks are available for JoSAA only'}>
+          <input type="checkbox" disabled={!ecCanCompare} checked={ecCompare && ecCanCompare} onChange={e => setEcCompare(e.target.checked)} style={{ accentColor: 'var(--primary)' }} /> Compare with 2025 closing ranks{!ecCanCompare ? ' (JoSAA only)' : ''}
+        </label>
       </div>
 
       <div style={{ background: 'var(--primary-bg)', border: '1px solid var(--primary-border)', borderRadius: 'var(--radius-md)', padding: 14, marginBottom: 16 }}>
@@ -108,6 +184,22 @@ export default function EngineeringCutoff(props) {
             </label>
           </>)}
         </div>
+        {!isMH && (
+          <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px dashed var(--primary-border)' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 700, color: 'var(--text-900)' }}>
+              <input type="checkbox" checked={ecIncludeArch} onChange={e => setEcIncludeArch(e.target.checked)} style={{ accentColor: 'var(--primary)' }} /> Include Architecture (B.Arch) outside the IITs
+            </label>
+            <p style={{ ...small, margin: '4px 0 0 24px' }}>These seats use your JEE Main <b>Paper 2</b> rank, not the Paper 1 rank above. IIT architecture programs use your JEE Advanced rank and always show.</p>
+            {ecIncludeArch && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12, marginTop: 8 }}>
+                <div className="form-group"><label className="form-label">JEE Main Paper 2 CRL rank</label>
+                  <input className="form-input" style={field} inputMode="numeric" placeholder="e.g. 3000" value={ecP2Crl} onChange={e => setEcP2Crl(e.target.value)} /></div>
+                <div className="form-group"><label className="form-label">JEE Main Paper 2 category rank{reserved ? ` (${catLabel})` : ''}</label>
+                  <input className="form-input" style={field} inputMode="numeric" placeholder="e.g. 900" value={ecP2Cat} onChange={e => setEcP2Cat(e.target.value)} /></div>
+              </div>
+            )}
+          </div>
+        )}
         {!haveRank && <p style={{ fontSize: 11, color: 'var(--text-500)', marginTop: 8 }}>Only know your percentile? Use the Predictor tab to estimate your rank.</p>}
         {haveRank && (
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
@@ -117,35 +209,51 @@ export default function EngineeringCutoff(props) {
         )}
       </div>
 
-      <div style={{ fontSize: 12, color: 'var(--text-500)', marginBottom: 8 }}>{ecData.loading ? 'Loading…' : `${rows.length.toLocaleString('en-IN')} programs`}</div>
+      <div style={{ fontSize: 12, color: 'var(--text-500)', marginBottom: 8 }}>
+        {ecData.loading ? 'Loading…' : `${rows.length.toLocaleString('en-IN')} programs`}
+        {!isMH && ecHomeState && homeCount > 0 && <span> · <b style={{ color: '#92400e' }}>{homeCount} Home State ({ecHomeState})</b> shown first</span>}
+        {!ecData.loading && hiddenArch > 0 && <span> · {hiddenArch} architecture programs hidden: tick &ldquo;Include Architecture&rdquo; and enter your Paper 2 rank to see them</span>}
+        {ecCompare && ecCanCompare && ecPrev.loading && <span> · loading 2025…</span>}
+      </div>
+      {!isMH && ecHomeState && ecQuota === 'other-state' && <p style={{ ...small, marginBottom: 8 }}>Other State quota: institutes in {ecHomeState} are left out, because for you those seats are Home State seats.</p>}
+      {!isMH && ecHomeState && ecQuota === 'home-state' && <p style={{ ...small, marginBottom: 8 }}>Home State quota: showing only the institutes in {ecHomeState} (your home state, from your profile).</p>}
       {ecData.error && <div className="empty-state" role="alert">Could not load the cutoff data. Check your internet and try again.</div>}
-      {!ecData.error && !ecData.loading && rows.length === 0 && <div className="empty-state">No programs found for this combination in the {base.label} {base.year} data. Try another quota, category or round.</div>}
+      {!ecData.error && !ecData.loading && rows.length === 0 && <div className="empty-state">No programs found for this combination in the {base.label} {base.year} data. Try another quota, category or branch.</div>}
       {!ecData.error && rows.length > 0 && (
         <div className="table-container">
           <table className="dense-table">
             <thead className="predictor-header"><tr>
-              <th>Institute</th><th>Branch</th><th>Type</th>
-              {isMH ? (<><th style={{ textAlign: 'right' }}>Closing merit</th><th style={{ textAlign: 'right' }}>Closing %ile</th><th style={{ textAlign: 'right' }}>Vacant</th></>)
-                    : (<><th style={{ textAlign: 'right' }}>Opening</th><th style={{ textAlign: 'right' }}>Closing</th></>)}
-              {haveRank && <th style={{ textAlign: 'center' }}>Chance</th>}
+              <Th k="name" label="Institute" /><Th k="program" label="Branch" /><Th k="state" label="State" /><Th k="type" label="Type" />
+              <Th k="seat" label="Seat" sub={isMH ? 'quota · category · seat for' : 'quota · category · seat for, and the rank used'} />
+              {rounds.map(r => <Th key={r} k={`r:${r}`} label={`${short(r)} closing`} align="right" sub={isMH ? 'merit (percentile)' : ecShowOpen ? 'with opening' : null} />)}
+              {prevExtra.map(r => <th key={`x-${r}`} style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>2025 {short(r)}<div style={{ fontSize: 10, fontWeight: 400, opacity: 0.7 }}>closing</div></th>)}
+              {isMH && <th style={{ textAlign: 'right' }}>Vacant</th>}
+              {haveRank && <Th k="chance" label="Chance" align="center" />}
               <th style={{ textAlign: 'center' }}>Shortlist</th>
             </tr></thead>
             <tbody>
               {rows.slice(0, ecVisible).map((r, i) => {
                 const c = r.c, inList = isIn(c), tk = isMH ? intakeOf(c) : null;
                 return (
-                  <tr key={`${c.choiceCode || c.name}-${c.program}-${c._quota}-${i}`}>
-                    <td style={{ fontWeight: 700, color: 'var(--text-900)', minWidth: 200 }}>{c.name}{isMH && c.homeUniversity && c.homeUniversity !== 'Autonomous Institute' && <div style={{ fontSize: 11, fontWeight: 400, color: 'var(--text-500)' }}>Home university: {c.homeUniversity}</div>}</td>
+                  <tr key={`${c.choiceCode || c.name}-${c.program}-${c._quota}-${i}`} style={r.home ? { background: '#fffbeb', boxShadow: 'inset 3px 0 0 #f59e0b' } : undefined}>
+                    <td style={{ fontWeight: 700, color: 'var(--text-900)', minWidth: 200 }}>{c.name}{r.home && <span style={{ marginLeft: 6, fontSize: 10, fontWeight: 800, color: '#92400e', background: '#fef3c7', border: '1px solid #fcd34d', borderRadius: 999, padding: '1px 7px', whiteSpace: 'nowrap' }}>Home State</span>}{isMH && c.homeUniversity && c.homeUniversity !== 'Autonomous Institute' && <div style={{ fontSize: 11, fontWeight: 400, color: 'var(--text-500)' }}>{c.homeUniversity}</div>}</td>
                     <td style={{ minWidth: 180 }}>{c.program}{r.prep && <span style={{ fontSize: 10, color: '#b45309', fontWeight: 700 }}> (Prep)</span>}</td>
+                    <td style={{ whiteSpace: 'nowrap' }}>{r.state || '—'}</td>
                     <td><span className="tag tag-gold">{c.type}</span></td>
-                    {isMH ? (<>
-                      <td style={{ textAlign: 'right', fontWeight: 800 }}>{fmtNum(r.close)}</td>
-                      <td style={{ textAlign: 'right' }}>{r.pct != null ? r.pct.toFixed(4) : '—'}</td>
-                      <td style={{ textAlign: 'right' }}>{tk && tk.vacant != null ? tk.vacant : '—'}</td>
-                    </>) : (<>
-                      <td style={{ textAlign: 'right' }}>{fmtNum(r.open)}</td>
-                      <td style={{ textAlign: 'right', fontWeight: 800 }}>{fmtNum(r.close)}</td>
-                    </>)}
+                    <td style={{ minWidth: 190, fontSize: 12 }}>{seatText(c)}<div style={small}>Ranks are {basisOf(c)}</div></td>
+                    {rounds.map(x => {
+                      const v = r.per[x] || {}, pv = r.prev && r.prev[x] ? (ecPwd ? r.prev[x].AIR_PWD : r.prev[x].AIR) ?? null : null;
+                      return (
+                        <td key={x} style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums', fontWeight: x === ecRound ? 800 : 600, background: x === ecRound ? 'rgba(0,168,150,0.06)' : undefined }}>
+                          {fmtNum(v.close)}
+                          {isMH && v.pct != null && <div style={small}>({v.pct.toFixed(2)})</div>}
+                          {!isMH && ecShowOpen && <div style={small}>Open {fmtNum(v.open)}</div>}
+                          {ecCompare && ecCanCompare && <div style={small}>2025: {fmtNum(pv)}</div>}
+                        </td>
+                      );
+                    })}
+                    {prevExtra.map(x => { const pv = r.prev && r.prev[x] ? (ecPwd ? r.prev[x].AIR_PWD : r.prev[x].AIR) ?? null : null; return <td key={`x-${x}`} style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums', color: 'var(--text-500)' }}>{fmtNum(pv)}</td>; })}
+                    {isMH && <td style={{ textAlign: 'right' }}>{tk && tk.vacant != null ? tk.vacant : '—'}</td>}
                     {haveRank && <td style={{ textAlign: 'center' }}>{pill(r)}</td>}
                     <td style={{ textAlign: 'center' }}>
                       <button onClick={() => toggle(c)} aria-label={inList ? 'Remove from shortlist' : 'Add to shortlist'}
