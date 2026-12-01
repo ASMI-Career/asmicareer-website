@@ -193,7 +193,7 @@ export default function usePrefList({ config, endpoint, currentToken, active, st
   // the generator's context for one record (which student rank applies, rounds, PwD, Dream factor)
   const ctxForRanks = () => {
     const reserved = !isMH && category !== 'OPEN';
-    return { counselling, rankFor: (c) => (isMH ? studentRanks.merit : pickRank(counselling, c.type, reserved, studentRanks)), rounds, round: round || null, pwd, dreamFactor: dream.factor, quota, gender, manifest };
+    return { counselling, rankFor: (c) => (isMH ? studentRanks.merit : pickRank(counselling, c.type, reserved, studentRanks, c.program)), rounds, round: round || null, pwd, dreamFactor: dream.factor, quota, gender, manifest };
   };
   const displayRows = (c) => (listsRef.current[c] || []).map(r => {
     if (c !== counselling || !index || data.loading) return r;
