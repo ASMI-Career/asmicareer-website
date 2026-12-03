@@ -1,7 +1,7 @@
 /* ASMI tool flow mock-ups: real 2025 data, all calculation in the browser. Sample flow only. */
 (function(){
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function get(u){return fetch(u).then(function(r){return r.json()})}
+function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.json()})}
 function n(v){return Number(v).toLocaleString('en-IN')}
 function lakh(v){return '₹'+(v/100000).toFixed(1).replace(/\.0$/,'')+' lakh'}
 function clear(b){b.textContent=''}
@@ -15,6 +15,8 @@ function bar(label,pct,cls,txt){var r=el('div','tbar');r.appendChild(el('span','
 /* ---------- MEDICAL ---------- */
 var med=document.getElementById('flow-med');
 if(med){var out=med.querySelector('.tout'),st={};
+ function fail(box,err){med._err=err;clear(box);box.appendChild(el('p','terr','Could not load the cutoff data ('+(err&&err.message?err.message:err)+'). Please refresh; if this stays, tell the ASMI web team.'))}
+ med.querySelector('form').onsubmit=function(e){e.preventDefault();if(med._err){fail(out,med._err);return}clear(out);out.appendChild(el('p',null,'Loading cutoff data...'))};
  Promise.all([get('/data/neet_2026_rank_score.json'),get('/data/closing_ranks_2025.json'),get('/data/colleges.json')]).then(function(r){
  var table=r[0],mcc=r[1].MCC,cols=r[2];
  function air(score){/* table rows: [rank,score] sorted by score desc; interpolate */
@@ -44,11 +46,13 @@ if(med){var out=med.querySelector('.tout'),st={};
   v.appendChild(el('b',null,tot>0?'You have real government and deemed options. The strategy now is the order of choices, not whether you get a seat.':'A government seat looks hard at this score in All India counselling. Your best routes are state quota, deemed and private options. A counsellor can map them.'));out.appendChild(v);
   var lk=el('div','locked-list');['College name hidden','College name hidden','College name hidden','College name hidden'].forEach(function(t,i){var r=el('div','lrow');r.appendChild(el('span',null,(i+1)+'. '+t));r.appendChild(el('span',null,'closing rank'));r.appendChild(el('span',null,'fees'));lk.appendChild(r)});
   var wrap=el('div','tcard tlocked');wrap.appendChild(el('h3',null,'Your shortlist'));wrap.appendChild(lk);gate(wrap,'medical');out.appendChild(wrap);
-  out.scrollIntoView({behavior:'smooth',block:'start'})}})}
+  out.scrollIntoView({behavior:'smooth',block:'start'})}}).catch(function(e){var o=document.querySelector('#flow-med .tout');fail(o,e)})}
 
 /* ---------- ENGINEERING ---------- */
 var eng=document.getElementById('flow-eng');
 if(eng){var eo=eng.querySelector('.tout');
+ function failE(err){eng._err=err;clear(eo);eo.appendChild(el('p','terr','Could not load the cutoff data ('+(err&&err.message?err.message:err)+'). Please refresh; if this stays, tell the ASMI web team.'))}
+ eng.querySelector('form').onsubmit=function(e){e.preventDefault();if(eng._err){failE(eng._err);return}clear(eo);eo.appendChild(el('p',null,'Loading cutoff data...'))};
  Promise.all([get('/data/branchFamilies.json')].concat(['OPEN','EWS','OBC-NCL','SC','ST'].map(function(c){return get('/data/cutoffs/JOSAA/2025/all-india/'+c+'/all.json')}),['OPEN','EWS','OBC-NCL','SC','ST'].map(function(c){return get('/data/cutoffs/JOSAA/2025/other-state/'+c+'/all.json')}))).then(function(r){
  var fam=r[0],data={},cats=['OPEN','EWS','OBC-NCL','SC','ST'];cats.forEach(function(c,i){var os=r[6+i].colleges.filter(function(x){return x.type==='NIT'});data[c]={colleges:r[1+i].colleges.concat(os)}});
  var fs=eng.querySelector('[name=fam]');fam.forEach(function(f){var o=el('option',null,f.label);o.value=f.id;fs.appendChild(o)});
@@ -72,14 +76,14 @@ if(eng){var eo=eng.querySelector('.tout');
   rows.forEach(function(x,i){var r=el('div','lrow');r.appendChild(el('span',null,(i+1)+'. '+x.inst));r.appendChild(el('span',null,x.prog));r.appendChild(el('span',null,'closing '+n(x.close)));tr.appendChild(r)});
   eo.appendChild(g);eo.appendChild(tr);
   var wrap=el('div','tcard tlocked');wrap.appendChild(el('h3',null,'Your ordered preference list'));wrap.appendChild(el('p',null,list.length+' options ranked by your priorities, with round-wise risk.'));var lk=el('div','locked-list');for(var i=0;i<4;i++){var rr=el('div','lrow');rr.appendChild(el('span',null,(i+1)+'. Institute and branch hidden'));rr.appendChild(el('span',null,'risk'));rr.appendChild(el('span',null,'round'));lk.appendChild(rr)}wrap.appendChild(lk);gate(wrap,'engineering');eo.appendChild(wrap);
-  eo.scrollIntoView({behavior:'smooth',block:'start'})}})}
+  eo.scrollIntoView({behavior:'smooth',block:'start'})}}).catch(failE)}
 })();
 
 /* finder boxes: prefill and run the tool flow on the same page */
 (function(){document.querySelectorAll('form.finder[data-flow]').forEach(function(f){
  f.addEventListener('submit',function(e){e.preventDefault();
   var tool=document.getElementById('tool');var home=!!document.querySelector('.tabs[data-tabs=tp]');
-  var val=f.querySelector('input').value,cat=f.querySelectorAll('select')[2]?f.querySelectorAll('select')[2].value:'Open';
+  var val=f.querySelector('input').value;var msg=f.querySelector('.fmsg');if(!msg){msg=document.createElement('p');msg.className='fmsg terr';msg.style.gridColumn='1/-1';f.appendChild(msg)}msg.textContent=val?'':'Enter your score or rank first.';if(!val){f.querySelector('input').focus();return}var cat=f.querySelectorAll('select')[2]?f.querySelectorAll('select')[2].value:'Open';
   var isEng=document.getElementById('flow-eng')&&!document.getElementById('flow-med');
   var flow=isEng?document.getElementById('flow-eng'):document.getElementById('flow-med');
   if(flow){var inp=flow.querySelector(isEng?'[name=rank]':'[name=score]');if(val)inp.value=val;
