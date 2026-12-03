@@ -1,2 +1,5 @@
 /tools/*
   Cache-Control: no-cache, must-revalidate
+
+/redesign/*
+  X-Robots-Tag: noindex, nofollow

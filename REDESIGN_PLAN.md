@@ -8,8 +8,8 @@ Purpose: see how it looks, then decide what to change / add / remove.
 
 ## Keeping live and new separate
 - Live site (asmicareer.in) = `main` + `nextjs-sandbox/`. Untouched.
-- New site = `redesign/` folder, plain HTML/CSS. Opens at `/redesign/` on the branch preview link.
-- Every redesign page is `noindex` and `_headers` adds X-Robots-Tag, so Google ignores it.
+- New site = `nextjs-sandbox/public/redesign/` folder, plain HTML/CSS. Opens at `/redesign/` on the branch preview link.
+- Every redesign page is `noindex` and `nextjs-sandbox/public/_headers` adds X-Robots-Tag, so Google ignores it.
 - NEVER run `nextjs-sandbox` `npm run deploy` from this branch (it publishes to production).
 
 ## Decisions made
@@ -24,7 +24,7 @@ Poppins (headings) + Source Sans Pro (body, served as "Source Sans 3"). Yellow #
 Teal #006167, Grey Black #222344, Ivory #FCFFEB, Mint Cream #F8FFF4 soft backgrounds, dark text.
 
 ## How the new pages are made
-`redesign/build.py` holds shared header/footer + each page; run `python3 redesign/build.py`.
+`nextjs-sandbox/redesign-src/build.py` holds shared header/footer + each page; run `python3 nextjs-sandbox/redesign-src/build.py`.
 Add `?review=1` to any page (or press the "Review mode" button) to show a numbered tag on every section,
 so the team can say "remove section 4 on Medical".
 

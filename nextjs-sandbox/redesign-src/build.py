@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generates the redesign preview pages. Run: python3 redesign/build.py"""
+"""Generates the redesign preview pages. Run: python3 nextjs-sandbox/redesign-src/build.py"""
 import os, html
-ROOT = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", "redesign")
 B = "/redesign"
 PHONE = "+91 74100 19074"
 
