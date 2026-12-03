@@ -92,23 +92,30 @@ def flow_eng():
  +'<button class="btn primary" type="submit">Show my options</button></form><div class="tout"></div></div>')
 FLOWS={"cm":flow_med,"ce":flow_eng}
 
-def tools_block(kind):
+LAB = {"cm":"Medical (NEET score)","ce":"Engineering (JEE rank)"}
+NOTES = {"med":"Medical flow: State quota (incl. Maharashtra) and private management seat cutoffs, needed to count all real options",
+         "eng":"Engineering flow: MHT-CET CAP, NIT home-state and private college cutoffs (draft uses JoSAA All India + NIT Other-State only)",
+         "home":"Tool flows: state quota / private seats (medical) and MHT-CET CAP / home-state (engineering) not yet in the data"}
+def flow_section(kind):
+    """Interactive tool, placed right under the hero."""
     keys = TOOL_KINDS[kind]
-    lab = {"cm":"Medical (NEET score)","ce":"Engineering (JEE rank)"}
-    btns = "".join(f'<button class="{"on" if i==0 else ""}" data-k="{k}">{lab[k]}</button>' for i,k in enumerate(keys))
+    btns = "".join(f'<button class="{"on" if i==0 else ""}" data-k="{k}">{LAB[k]}</button>' for i,k in enumerate(keys)) if len(keys)>1 else ""
     panels = "".join(f'<div data-for="tp" data-k="{k}"{"" if i==0 else " hidden"}>{FLOWS[k]()}</div>' for i,k in enumerate(keys))
-    demos = "".join(f'<div class="prev" data-for="tp" data-k="{k}"{"" if i==0 else " hidden"}><div class="vdemo"><video autoplay muted loop playsinline preload="metadata" poster="{B}/assets/tools/demo-{"eng" if k=="ce" else "med"}.jpg" aria-label="{TOOLS[k][0]} demo"><source src="{B}/assets/tools/demo-{"eng" if k=="ce" else "med"}.mp4" type="video/mp4"><source src="{B}/assets/tools/demo-{"eng" if k=="ce" else "med"}.webm" type="video/webm"></video></div>'
-        f'<div><h3>After you sign up: the full dashboard</h3><p>Preference list, round-wise cutoffs, institutes and documents in one place.</p><a class="btn primary" href="{TOOLS[k][2]}">Open the dashboard</a></div></div>' for i,k in enumerate(keys))
-    if len(keys)==1: btns=""
-    note = {"med":miss("Medical flow: State quota (incl. Maharashtra) and private management seat cutoffs, needed to count all real options"),
-            "eng":miss("Engineering flow: MHT-CET CAP, NIT home-state and private college cutoffs (draft uses JoSAA All India + NIT Other-State only)"),
-            "home":miss("Tool flows: state quota / private seats (medical) and MHT-CET CAP / home-state (engineering) not yet in the data")}[kind]
-    tabs = ('<div class="tabs" data-tabs="tp">'+btns+'</div>') if btns else ''
     lead = {"med":"Start from your NEET score.","eng":"Start from your rank. The real question is college versus branch.","home":"Pick your stream, enter your score or rank, and see your options."}[kind]
-    return ('<span id="tool"></span><div class="eyebrow">The ASMI admission tool</div><h2>See where you stand in 60 seconds. Free.</h2>'
-            '<p class="lead">'+lead+' Full lists unlock with a plan.</p>'+tabs+panels+'<p style="margin-top:10px">'+note+'</p>'
-            '<h3 style="margin-top:30px;color:#fff">After you sign up: the full student dashboard</h3>'+demos+
-            '<p style="margin-top:22px"><a class="btn primary" href="'+B+'/tools/">Open the tools page</a> <a class="btn" href="https://www.youtube.com/watch?v='+VIDEO_ID+'" style="background:transparent;color:#fff;border-color:#fff">Watch the 60-sec video</a></p>')
+    tabs = ('<div class="tabs" data-tabs="tp">'+btns+'</div>') if btns else ''
+    return ('<span id="tool"></span><div class="eyebrow">Free admission tool</div><h2>See where you stand in 60 seconds</h2>'
+            '<p class="lead">'+lead+' Full lists unlock with a plan.</p>'+tabs+panels+'<p style="margin-top:10px">'+miss(NOTES[kind])+'</p>')
+
+def tools_block(kind):
+    """Looped demo of the full student dashboard (dark section further down)."""
+    keys = TOOL_KINDS[kind]
+    btns = "".join(f'<button class="{"on" if i==0 else ""}" data-k="{k}">{LAB[k]}</button>' for i,k in enumerate(keys)) if len(keys)>1 else ""
+    demos = "".join(f'<div class="prev" data-for="tpd" data-k="{k}"{"" if i==0 else " hidden"}><div class="vdemo"><video autoplay muted loop playsinline preload="metadata" poster="{B}/assets/tools/demo-{"eng" if k=="ce" else "med"}.jpg" aria-label="{TOOLS[k][0]} demo"><source src="{B}/assets/tools/demo-{"eng" if k=="ce" else "med"}.mp4" type="video/mp4"><source src="{B}/assets/tools/demo-{"eng" if k=="ce" else "med"}.webm" type="video/webm"></video></div>'
+        f'<div><h3>Your full student dashboard</h3><p>Preference list, round-wise cutoffs, institutes and documents in one place.</p><a class="btn primary" href="{TOOLS[k][2]}">Open the dashboard</a></div></div>' for i,k in enumerate(keys))
+    tabs = ('<div class="tabs" data-tabs="tpd">'+btns+'</div>') if btns else ''
+    return ('<div class="eyebrow">The ASMI admission tool</div><h2>After you sign up: everything in one dashboard</h2>'
+            '<p class="lead">A looped demo of the student dashboard. Free to preview, full lists unlock with a plan.</p>'+tabs+demos+
+            '<p style="margin-top:22px"><a class="btn primary" href="'+B+'/tools/">Try the free tool</a> <a class="btn" href="https://www.youtube.com/watch?v='+VIDEO_ID+'" style="background:transparent;color:#fff;border-color:#fff">Watch the 60-sec video</a></p>')
 
 PLANS_STRIP = (
  '<h2>Start free. Unlock more only when you need it.</h2><p class="lead">Check your rank, then choose the full ASMI tool or a personal counsellor.</p>'
@@ -210,8 +217,8 @@ home = sec("Hero",
  + STATS(("50,000+","admissions since 2014"),("AIR 1","NEET 2023, score 720"),("4.9","on Google")) +
  '</div>'+VIDEO+'</div>',"hero",
  "Confirmed: founded 2014, 50,000+ admissions. The live site still shows 25,000+, so update it at launch.")
-home += sec("Rank lookup", finder("home" if False else "med").replace("medical colleges","colleges").replace("NEET score (out of 720)","score or rank").replace("e.g. 620","score or rank"), "mint",
- "One box for both NEET and JEE. Alternative: two tabs.")
+home += sec("Admission tool", flow_section("home"), "mint",
+ "The rank box is replaced by the interactive tool, with Medical and Engineering tabs.")
 home += sec("Why ASMI exists",
  '<div class="cards c2" style="align-items:center"><div><div class="eyebrow">Why ASMI exists</div><h2>Every year, good ranks lose good seats. Not in the exam. In the counselling.</h2>'
  '<p>In 2014, founder Anish Kulkarni saw it first hand. The admission process was opaque, agents were charging &#8377;5 to 10 lakh for &ldquo;guaranteed&rdquo; seats that did not exist, and good scores ended up in the wrong colleges.</p>'
@@ -265,7 +272,7 @@ med = sec("Hero",
  '<a class="btn primary" href="#">Book free counselling</a> <a class="btn" href="#tool">See colleges for my rank</a>'
  + STATS(("AIR 1","NEET 2023, score 720"),("863","medical colleges covered"),("4.9","on Google")) + '</div>'+VIDEO+'</div>',"hero",
  "Wireframe said '400+ govt MBBS seats in 2025'. The live site has no such figure, so I removed it.")
-med += sec("Rank lookup", finder("med"), "mint")
+med += sec("Admission tool", flow_section("med"), "mint")
 med += sec("Courses", '<h2>Not just MBBS. Every course your NEET score can open.</h2>' + cards(
  [f"<h3>{c}</h3><p>{d}</p>" for c,d in (("MBBS","Govt, private, deemed, AIIMS, JIPMER"),("BDS","Dental colleges across India"),("BAMS","Ayurveda"),("BHMS","Homeopathy"),("BUMS","Unani"),("BPTh","Physiotherapy"),("BVSc","Veterinary"),("Nursing and allied",miss("confirm: does ASMI counsel for Nursing?")))],"c4"),"",
  "BAMS, BHMS, BDS, BPTh, BVSc are confirmed on the live site. BUMS and Nursing come from the wireframe.")
@@ -303,14 +310,14 @@ eng = sec("Hero",
  '<p style="margin-top:18px"><a class="btn primary" href="#">Book free counselling</a> <a class="btn" href="#tool">See colleges for my rank</a></p>'
  + STATS(("50,000+","admissions since 2014 (all streams)"),("8,600","engineering colleges covered"),("4.9","on Google")) + '</div>'+VIDEO+'</div>',"hero",
  "Confirmed: 50,000+ total admissions, 8,600 engineering colleges. Engineering-only admission count is not confirmed, so it is not shown.")
-eng += sec("Rank lookup", finder("eng"), "mint")
+eng += sec("Admission tool", flow_section("eng"), "mint")
 eng += sec("Timeline", '<h2>In Class 12? The best engineering admissions start in October.</h2>' + steps([("Oct to Nov","Prepare: exam registrations, documents."),("Dec to Mar","JEE Main sessions, MHT-CET registration."),("Jan to May","Exams, results, JEE Advanced."),("Jun to Sep","JoSAA, CSAB and CAP rounds.")],"c4")
  + '<p style="margin-top:14px"><a class="btn dark" href="/engineering/events">Open the exam calendar</a> '+miss("Exact 12th-class timeline (wireframe content, not on live site)")+'</p>', "")
 eng += sec("Counselling routes", '<h2>JoSAA, CSAB and MHT-CET CAP counselling, planned as one</h2><p class="lead">Accept a seat early in one process and you may lose a better one in another. We time every move across all of them.</p>' + cards([
  "<h3>JoSAA</h3><p>JEE Main and Advanced. IITs, NITs, IIITs and GFTIs. Rounds 1 to 6 tracked.</p>","<h3>CSAB special rounds</h3><p>Central Seat Allocation Board special rounds: who qualifies and what to do.</p>",
  "<h3>MHT-CET CAP</h3><p>Maharashtra state counselling with home state vs other state quota strategy.</p>","<h3>Other states and private</h3><p>KCET, TSEAMCET and 10+ state CETs; deemed, NRI and management quota.</p>"],"c4")
  + '<div class="cards c3" style="margin-top:18px"><div class="card"><h3>Freeze</h3><p>Lock the current allotted seat. No more upgrades.</p></div><div class="card"><h3>Float</h3><p>Keep the current seat, try for better options.</p></div><div class="card"><h3>Slide</h3><p>Upgrade only within the same institute.</p></div></div>', "ivory")
-eng += sec("Product", tools_block("eng"), "dark", "Interactive tool flow first, then a looped demo of the full student dashboard.")
+eng += sec("Product", tools_block("eng"), "dark", "Looped demo of the full student dashboard. The interactive tool now sits right under the hero.")
 eng += sec("Preference list builder", '<div class="cards c2" style="align-items:center"><div><h2>Your preference list, built around what you want</h2><p>Some students want Computer Science anywhere. Some want COEP over any branch. Your counsellor ranks every choice by your priorities, your rank and cutoff trend.</p><a class="btn primary" href="#">Get my preference list</a></div>'
  '<table class="cmp"><tr><th>#</th><th>College and branch</th><th>Chance</th></tr><tr><td>1</td><td><span class="miss">sample row</span></td><td>Reach</td></tr><tr><td>2</td><td><span class="miss">sample row</span></td><td>Target</td></tr><tr><td>3</td><td><span class="miss">sample row</span></td><td>Target</td></tr><tr><td>4</td><td><span class="miss">sample row</span></td><td>Safe</td></tr></table></div>', "mint",
  "Real rows come from the cutoff data in a later phase.")
