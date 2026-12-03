@@ -28,14 +28,19 @@ Promise.all([s==='eng'?[]:getJSON('/data/events.json'),s==='med'?[]:getJSON('/da
  tr.style.setProperty('--dur',Math.max(40,n*9)+'s');});})();
 /* ---- college directory ---- */
 (function(){var ctl=document.querySelectorAll('[data-college]');if(!ctl.length)return;
-function fee(v){return v?('₹'+(v/100000).toFixed(v>=1000000?1:2).replace(/\.?0+$/,'')+' lakh/yr'):''}
+var LINKED={'maulana-azad-medical-college-new-delhi':'/redesign/college/maulana-azad-medical-college-new-delhi/','iit-bombay':'/redesign/college/iit-bombay/'};
+function fee(v){return v&&v<100000?('₹'+v.toLocaleString('en-IN')+'/yr'):v?('₹'+(v/100000).toFixed(v>=1000000?1:2).replace(/\.?0+$/,'')+' lakh/yr'):''}
 ctl.forEach(function(c){var panel=c.parentNode,url=c.dataset.college,list=panel.querySelector('.clist'),cnt=panel.querySelector('.ccount'),more=panel.querySelector('.cmore');
  var q=c.querySelector('.cq'),st=c.querySelector('.cs'),ty=c.querySelector('.ct'),data=[],shown=40,cur=[];
  function uniq(k){var o={};data.forEach(function(d){if(d[k])o[d[k]]=1});return Object.keys(o).sort()}
- function draw(){list.textContent='';cur.slice(0,shown).forEach(function(d){var card=el('div','card');card.appendChild(el('h3',null,d.name));
+ function draw(){list.textContent='';cur.slice(0,shown).forEach(function(d){var card=el('div','card');
+  if(d.photo&&d.slug){var ph=el('div','cph');ph.style.background=d.photo_placeholder_color||'#d9f2f3';var im=document.createElement('img');im.loading='lazy';im.decoding='async';im.width=360;im.height=240;im.alt=d.name;im.src='/redesign/assets/thumbs/'+d.slug+'.webp';im.onerror=function(){im.remove()};ph.appendChild(im);card.appendChild(ph)}
+  card.appendChild(el('h3',null,d.name));
   card.appendChild(el('p',null,[d.city,d.state].filter(Boolean).join(', ')+(d.type?' · '+d.type:'')));
   var meta=[d.course,d.seats?d.seats+' seats':'',fee(d.annual_fees)].filter(Boolean).join(' · ');if(meta)card.appendChild(el('p',null,meta));
-  if(d.asmi_recommended){var b=el('span','miss','ASMI recommended');b.style.background='#d9f2f3';b.style.color='#006167';b.style.border='0';card.appendChild(b)}list.appendChild(card)});
+  if(d.asmi_recommended){var b=el('span','miss','ASMI recommended');b.style.background='#d9f2f3';b.style.color='#006167';b.style.border='0';card.appendChild(b)}
+  if(LINKED[d.slug]){var a=el('a','btn primary','View details');a.href=LINKED[d.slug];a.style.marginTop='12px';a.style.display='inline-block';card.appendChild(a)}
+  list.appendChild(card)});
   cnt.textContent=cur.length+' colleges found';more.style.display=cur.length>shown?'':'none'}
  function filt(){var qq=q.value.trim().toLowerCase();cur=data.filter(function(d){return(!qq||(d.name+' '+(d.city||'')).toLowerCase().indexOf(qq)>-1)&&(!st.value||d.state===st.value)&&(!ty.value||d.type===ty.value)});shown=40;draw()}
  getJSON(url).then(function(d){data=d;uniq('state').forEach(function(x){var o=el('option',null,x);o.value=x;st.appendChild(o)});uniq('type').forEach(function(x){var o=el('option',null,x);o.value=x;ty.appendChild(o)});filt()});

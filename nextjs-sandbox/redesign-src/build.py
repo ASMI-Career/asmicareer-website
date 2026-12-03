@@ -76,10 +76,10 @@ def tools_block(kind):
     keys = TOOL_KINDS[kind]
     btns = "".join(f'<button class="{"on" if i==0 else ""}" data-k="{k}">{TOOLS[k][0]}</button>' for i,k in enumerate(keys))
     panels = "".join(
-        f'<div class="prev" data-for="tp" data-k="{k}"{"" if i==0 else " hidden"}><img src="{B}/assets/tools/{TOOLS[k][3]}.jpg" alt="{TOOLS[k][0]} preview" loading="lazy">'
-        f'<div><h3>{TOOLS[k][0]}</h3><p>{TOOLS[k][1]}</p><a class="btn primary" href="{TOOLS[k][2]}">Open this tool</a><p style="font-size:13px;margin-top:10px">Preview of the live tool.</p></div></div>'
+        f'<div class="prev" data-for="tp" data-k="{k}"{"" if i==0 else " hidden"}><div class="vdemo"><video autoplay muted loop playsinline preload="metadata" poster="{B}/assets/tools/demo-{"eng" if k=="ce" else "med"}.jpg" aria-label="{TOOLS[k][0]} demo"><source src="{B}/assets/tools/demo-{"eng" if k=="ce" else "med"}.mp4" type="video/mp4"><source src="{B}/assets/tools/demo-{"eng" if k=="ce" else "med"}.webm" type="video/webm"></video></div>'
+        f'<div><h3>{TOOLS[k][0]}</h3><p>{TOOLS[k][1]}</p><a class="btn primary" href="{TOOLS[k][2]}">Open this tool</a><p style="font-size:13px;margin-top:10px">A looped demo of the live student dashboard.</p></div></div>'
         for i,k in enumerate(keys))
-    extra = ('<p style="margin-top:14px">'+miss("Medical cutoff explorer preview: screenshot of the student-dashboard version (this shows the Med Predictor)")+'</p>') if kind in ("med","home") else ""
+    extra = ""
     if len(keys)==1: btns=""
     return ('<div class="eyebrow">The ASMI admission tool</div><h2>See your colleges, cutoffs and choices in one place. Start free.</h2>'
             '<p class="lead">The Cutoff Explorer in the student dashboard. Free to preview, full lists unlock with a plan.</p>'
@@ -96,13 +96,13 @@ def page(path, title, desc, body, active=""):
         a = ' style="color:var(--teal);border-bottom:3px solid var(--y)"' if key and key==active else ""
         return f'<a href="{href}"{a}>{label}</a>'
     menu = (nav(B+"/medical/","Medical","med")+nav(B+"/engineering/","Engineering","eng")+nav(B+"/colleges/","Colleges","col")+nav(B+"/success-stories/","Success Stories","ss")+
-            nav(B+"/seminars/","Seminars","sem")+nav(B+"/resources/","Resources","res")+nav("/medical/about","About","")+nav(B+"/packages/","Packages","pk"))
+            nav(B+"/seminars/","Seminars","sem")+nav(B+"/resources/","Resources","res")+nav(B+"/about/","About","ab")+nav(B+"/packages/","Packages","pk"))
     stream = "med" if path=="medical" else ("eng" if path=="engineering" else "all")
     branches = "".join(f'<div><b style="color:#fff">Admission counselling in {c}</b><br>{a} <span class="miss">PIN?</span><br>{r} on Google &middot; <a href="tel:{ph}" style="display:inline;color:var(--y)">{ph}</a> &middot; <a href="{mp}" style="display:inline">Directions</a></div>' for c,a,r,ph,mp in BRANCHES)
     foot = f'''<footer class="footer"><div class="wrap"><div class="fgrid">
 <div><h4>Medical</h4><a href="{B}/medical/">NEET UG counselling</a><a href="#">NEET PG counselling</a><a href="#">MBBS admission</a><a href="#">BDS, BAMS, BHMS, BPTh</a><a href="#">Maharashtra state quota</a><a href="/tools/cutoff-explorer.html">MBBS cutoffs</a></div>
 <div><h4>Engineering</h4><a href="{B}/engineering/">JEE counselling</a><a href="#">JoSAA and CSAB</a><a href="#">MHT-CET CAP counselling</a><a href="#">BITSAT, VITEEE, NMIMS</a><a href="#">IIT, NIT, COEP, VJTI cutoffs</a></div>
-<div><h4>ASMI</h4><a href="/medical/about">About us</a><a href="{B}/success-stories/">Success stories</a><a href="{B}/packages/">Packages</a><a href="{B}/seminars/">Seminars</a><a href="/tools/branch-assessment/">Career assessment test</a></div>
+<div><h4>ASMI</h4><a href="{B}/about/">About us</a><a href="{B}/success-stories/">Success stories</a><a href="{B}/packages/">Packages</a><a href="{B}/seminars/">Seminars</a><a href="/tools/branch-assessment/">Career assessment test</a></div>
 <div><h4>Help</h4><a href="{B}/#s12">FAQs</a><a href="/medical/events">Exam and notification calendar</a><a href="{B}/resources/">Free downloads</a><a href="/student">Student login</a><a href="/privacy-policy">Privacy and terms</a></div></div>
 <div class="branches" style="grid-template-columns:repeat(3,1fr)"><div style="grid-column:1/-1;color:#fff"><b>Branches &middot; Monday to Saturday, 10 am to 7 pm &middot; Counselling also on phone, WhatsApp and Zoom across India</b></div>{branches}</div>
 <div class="disc">ASMI Youth Career Advisor LLP is a private admission counselling firm and is not affiliated with MCC, DGHS, NTA, JoSAA, CSAB or the State CET Cell. Seats are allotted only through official counselling. &copy; 2027 ASMI Career. <b>PREVIEW: design draft, figures and prices are placeholders where marked.</b></div></div></footer>'''
@@ -365,7 +365,7 @@ def col_panel(k, label, url):
 col = sec("Colleges", '<div class="eyebrow">College directory</div><h1>Medical and engineering colleges across India</h1><p class="lead">Search the same data our counsellors use. Switch between medical and engineering.</p>'
  '<div class="tabs" data-tabs="col"><button class="on" data-k="med">Medical</button><button data-k="eng">Engineering</button></div>'
  + col_panel("med","medical colleges","/data/colleges.json") + col_panel("eng","engineering colleges","/data/engineering-colleges.json"), "hero",
- "Combined from the two live directories (medical: colleges.json, engineering: engineering-colleges.json). Cards do not yet open a detail page; the live site has separate medical and engineering listings.")
+ "Combined from the two live directories (medical: colleges.json, engineering: engineering-colleges.json). Photos load lazily as small thumbnails. Only IIT Bombay and MAMC open a detail page for now; the live site has separate medical and engineering listings.")
 col += sec("Closing CTA", cta_band("Not sure which college fits your rank?","Free 30-minute session with a counsellor. No payment, no obligation."), "dark")
 write("colleges", page("colleges","Colleges (preview) | ASMI Career","Preview of the combined colleges directory.", col, "col"))
 
@@ -429,14 +429,83 @@ rs += sec("Videos", '<h2>Videos and webinars</h2>' + VIDEO + '<p style="margin-t
 rs += sec("Closing CTA", cta_band("Need personalised guidance?","Tools give you data. Counsellors give you a strategy."), "dark")
 write("resources", page("resources","Resources (preview) | ASMI Career","Preview of the resources page.", rs, "res"))
 
+# ---------------- ABOUT ----------------
+import json as _json
+CUR[0]="about"; _n[0]=0
+ab = sec("Hero", '<div class="eyebrow">About ASMI</div><h1>We\'ve lived this journey. That\'s why we do this.</h1><p class="lead">Founded in 2014 by someone who faced the chaos of medical admissions personally. ASMI Career exists so no student loses a seat to confusion, misinformation or a missed deadline.</p>'
+ +STATS(("2014","Founded"),("50,000+","Admissions"),("6","Cities across Maharashtra"))+'<p style="margin-top:14px">4.9 on Google &middot; 1,000+ seminars conducted</p>', "hero",
+ "Content ported from the live About Us page and restyled. Numbers use the figures you confirmed (2014, 50,000+). The live page still says 25,000+ and 11+ years.")
+ab += sec("Founders", '<div class="eyebrow">Our founders</div><h2>The people behind ASMI</h2>'+FOUNDERS.split('<p class="valueline">')[0], "mint")
+ab += sec("Vision, mission, values", '<div class="cards c3">'
+ '<div class="card"><h3>Our vision</h3><p>To empower every aspiring doctor with transparent and accurate guidance, with the knowledge and support to navigate admissions confidently and begin a medical career on a strong foundation.</p></div>'
+ '<div class="card"><h3>Our mission</h3><p>To simplify admissions with step-by-step guidance and personalised, data-driven support, so every student secures a seat confidently and stress-free, whatever their rank or background.</p></div>'
+ '<div class="card"><h3>Our values</h3><p>Transparency over promises. Accuracy over guesswork. Student interest over commissions. We have never taken referral fees from colleges. Our only loyalty is to the student.</p></div></div>', "")
+ab += sec("Our story", '<div class="grid" style="display:grid;grid-template-columns:1.2fr .8fr;gap:36px"><div><div class="eyebrow">Our story</div><h2>Why ASMI was started</h2>'
+ '<p>Every year, thousands of students lose their seat, not because the score was too low, but because they filled the wrong preference, missed a deadline or trusted the wrong agent.</p>'
+ '<p>In 2014, Anish Kulkarni saw this first-hand. The process was opaque, agents charged lakhs for "guaranteed" seats that did not exist, and students with good scores landed in the wrong colleges.</p>'
+ '<p>ASMI was built to fix this. Not with chatbots, but with real counsellors, verified data and a commitment to stay with every student until they report to their allotted college.</p></div>'
+ '<div class="tl">'+"".join(f'<div><b>{y}</b><span>{t}</span></div>' for y,t in (("2014","ASMI founded in Mumbai"),("2016","Expanded to Pune and Kolhapur"),("2019","Crossed 10,000 admissions"),("2021","Opened Sangli and Thane branches"),("2023","Chh. Sambhajinagar franchise launched"),("2024","Crossed 25,000 admissions"),("2025","ASMI Digital platform launched")))+'</div></div>'
+ '<p style="margin-top:14px">'+miss("Timeline milestones for 2025-2026 on the new 50,000+ basis (live page shows 25,000 in 2024)")+'</p>', "ivory")
+ab += sec("Branches", '<div class="eyebrow">Our presence</div><h2>6 cities. One mission.</h2><div class="cards c3">'+"".join(f'<div class="card"><h3>{c}</h3><p>{a}</p><p>{r} on Google &middot; <a href="tel:{ph}">{ph}</a> &middot; <a href="{mp}">Directions</a></p></div>' for c,a,r,ph,mp in BRANCHES)+'</div>', "")
+ab += sec("Closing CTA", cta_band("Ready to work with us?","Book a free counselling session. No payment. No obligation."), "dark")
+write("about", page("about","About ASMI Career (preview)","Preview of the About page in the new design.", ab, "ab"))
+
+# ---------------- COLLEGE DETAIL ----------------
+def _load(p): return _json.load(open(os.path.join(ROOT,"..","data",p),encoding="utf-8"))
+def _find(lst,slug): return next(c for c in lst if c.get("slug")==slug)
+def lakh(v): return "₹{:,}".format(int(v))
+def kvs(items): return '<div class="kv">'+"".join(f'<div><b>{a}</b><span>{b}</span></div>' for a,b in items if a)+'</div>'
+
+# Medical: Maulana Azad Medical College
+CUR[0]="college: MAMC"; _n[0]=0
+_med=_find(_load("colleges.json"),"maulana-azad-medical-college-new-delhi")
+_mc=next(c for c in _load("cutoffs/MCC/2025/GOVT_MBBS/OPEN.json")["colleges"] if c["code"]==_med["cutoff_mcc_code"])
+_rows=""
+for rn,v in _mc["rounds"].items():
+    _rows+=f'<tr><td>{rn}</td><td>{v["Intake"] if v["Intake"] else "-"}</td><td>{"{:,}".format(v["AIR"]) if v["AIR"] else "-"}</td></tr>'
+md = sec("Hero", f'<div class="grid"><div><div class="eyebrow">Medical &middot; MBBS &middot; Government</div><h1>{_med["name"]}</h1><p class="lead">{_med["address"]}</p>'
+ +kvs([(str(_med["seats"]),"MBBS seats"),("₹{:,}".format(_med["annual_fees"])+"/yr","Annual fees"),("#"+str(_med["nirf_rank"]),"NIRF rank"),(str(_med["established_year"]),"Established"),("5.0 / 5","ASMI pulse score")])
+ +f'<p style="margin-top:16px"><a class="btn primary" href="{B}/rank-result/">Check my chances here</a> <a class="btn" href="{_med["google_location"]}">Directions</a></p></div>'
+ f'<div><img src="/images/colleges/{_med["slug"]}.jpg" alt="{_med["name"]}" fetchpriority="high"></div></div>', "dhero",
+ "Medical college detail in the new design. Content from the live medical college page and the 2025 MCC cutoff file. Other colleges would use the same template.")
+md += sec("At a glance", '<h2>What you should know</h2>'+kvs([(str(_med["hospital_beds"]),"Hospital beds"),("{:,}".format(_med["opd_daily"]),"Daily OPD patients"),(f'{_med["bond_years"]} year / ₹15 lakh',"Service bond"),(_med["hostel_available"],"Hostel"),(_med["pg_courses_availability"],"PG courses available"),(_med["affiliated_university"],"Affiliated to")])
+ +'<div class="cards c2" style="margin-top:20px"><div class="card"><h3>Attached hospitals</h3><p>'+_med["attached_hospital"]+'</p></div><div class="card"><h3>Getting there</h3><p>'+_med["nearby_airport"]+'<br>'+_med["nearby_railway_station"]+'</p></div></div>', "")
+md += sec("Cutoffs", '<h2>2025 MCC AIQ cutoff: Government MBBS, Open category</h2><p class="lead">Closing All India Rank by round. Lower is harder.</p><table class="ctbl"><tr><th>Round</th><th>Seats in round</th><th>Closing AIR</th></tr>'+_rows+'</table>'
+ '<p style="margin-top:12px;font-size:14px">Source: MCC 2025 round-wise data in our cutoff files. For State, OBC, SC/ST, EWS and PwD ranks, use the full cutoff tool.</p>'
+ '<p><a class="btn primary" href="/tools/cutoff-explorer.html">Open full Cutoff Explorer</a></p>', "mint")
+md += sec("ASMI view", '<h2>ASMI view</h2><div class="cards c2"><div class="card"><h3>ASMI recommended</h3><p>Pulse score 5.0 out of 5. One of the most sought-after government seats in India.</p></div><div class="card"><h3>Contact</h3><p>'+_med["contact_phone"]+'<br>'+_med["contact_email"]+'<br><a href="'+_med["website"]+'">'+_med["website"]+'</a></p></div></div>'
+ '<p style="margin-top:14px">'+miss("MAMC: ASMI verdict / written review (field is empty in the data)")+' '+miss("MAMC: eligibility, documents and stray-round notes from the live page, if wanted here")+'</p>', "")
+md += sec("Closing CTA", cta_band("Think you can reach this seat?","A counsellor will check your rank against every round and quota, free for the first session."), "dark")
+write("college/"+_med["slug"], page("college/"+_med["slug"],_med["name"]+" (preview) | ASMI Career","College detail preview.", md, "col"))
+
+# Engineering: IIT Bombay
+CUR[0]="college: IIT Bombay"; _n[0]=0
+_eng=_find(_load("engineering-colleges.json"),"iit-bombay")
+_ec=[c for c in _load("cutoffs/JOSAA/2025/all-india/OPEN/all.json")["colleges"] if "Bombay" in c["name"] and "Indian Institute of Technology" in c["name"]]
+def _last(c):
+    r=[(k,v) for k,v in c["rounds"].items() if v.get("AIR")]
+    return r[-1][1] if r else {}
+_ec.sort(key=lambda c:(_last(c).get("AIR") or 10**9))
+_er="".join(f'<tr><td>{c["program"].split(" (")[0]}</td><td>{"{:,}".format(_last(c)["Opening"]) if _last(c).get("Opening") else "-"}</td><td>{"{:,}".format(_last(c)["AIR"]) if _last(c).get("AIR") else "-"}</td></tr>' for c in _ec[:12])
+ed = sec("Hero", f'<div class="grid"><div><div class="eyebrow">Engineering &middot; B.Tech &middot; IIT</div><h1>{_eng["name"]}</h1><p class="lead">{_eng["city"]}, {_eng["state"]}</p>'
+ +kvs([("{:,}".format(_eng["seats"]),"Seats (all programmes)"),(lakh(_eng["annual_fees"])+"/yr","Approx. annual fees"),("5.0 / 5","ASMI pulse score"),("JEE Advanced","Admission through")])
+ +f'<p style="margin-top:16px"><a class="btn primary" href="{B}/rank-result/">Check my chances here</a></p></div>'
+ f'<div class="card"><h3>Photo</h3><p>No photo in the engineering directory data.</p><p style="margin-top:8px">'+miss("IIT Bombay: campus photo")+'</p></div></div>', "dhero",
+ "Engineering college detail in the new design. The engineering directory data is thinner than medical (no photo, address or description), so several blocks are flagged as missing.")
+ed += sec("Cutoffs", '<h2>2025 JoSAA closing ranks: All India, Open category, gender-neutral</h2><p class="lead">Final round opening and closing JEE Advanced rank for the 12 most competitive programmes (of '+str(len(_ec))+' at this institute).</p><table class="ctbl"><tr><th>Programme</th><th>Opening rank</th><th>Closing rank</th></tr>'+_er+'</table>'
+ '<p style="margin-top:12px;font-size:14px">Source: JoSAA 2025 round-wise data in our cutoff files. Other categories, quotas and female-only seats are in the Cutoff Explorer.</p><p><a class="btn primary" href="/student">Open Cutoff Explorer</a></p>', "mint")
+ed += sec("About the institute", '<h2>About the institute</h2><p style="margin-top:6px">'+miss("IIT Bombay: description, campus, hostel, placements and fee break-up (live engineering detail page has these for some colleges, not in the directory feed)")+' '+miss("IIT Bombay: address, website, nearest airport and railway")+' '+miss("IIT Bombay: ASMI verdict / written review")+'</p>', "")
+ed += sec("Closing CTA", cta_band("Think your JEE Advanced rank fits?","A counsellor will map your rank to every branch and round, free for the first session."), "dark")
+write("college/iit-bombay", page("college/iit-bombay","IIT Bombay (preview) | ASMI Career","College detail preview.", ed, "col"))
+
 # ---------------- gap list ----------------
 manual=[("all","Branch PIN codes for all 6 branches (footer)","ASMI"),("home","Optional: personal quote from Anish or Sharang (none exists on the About page; the 'values' line is used instead)","ASMI"),
 ("packages","DECISION PENDING: pricing. Old live-site pricing (Rs 10,000-30,000 by branch, Rs 60,000 NRI, Rs 10-25k engineering, Rs 50,000 BITS/VIT) vs new Free / 4,999 / 35,000. Is the old pricing retired?","ASMI"),
 ("all","Counsellor price Rs 35,000 is a uniform placeholder for both Medical and Engineering until pricing is decided","ASMI"),
 ("engineering","Engineering-only admission count (if wanted; live site says 10,000+, which does not fit the new 50,000+ total)","ASMI"),
 ("all","Live site (Next.js) still shows 25,000+ / 11+ years / 820+ colleges. Update at launch","Dev"),
-("colleges","College counts: you confirmed 863 medical / 8,600 engineering, but the directory data holds 820 medical and 543 engineering colleges. Need the fuller datasets, or adjust the claims","ASMI + Dev"),
-("all","Header: About links to the existing About page (old design). Needs restyling in the new design","Dev"),
+("colleges","College counts: you confirmed 863 medical / 8,600 engineering. The directory data holds 860 medical (close) and only 543 engineering colleges. Need the fuller engineering dataset, or adjust the claim","ASMI + Dev"),
+("colleges","Only IIT Bombay and Maulana Azad Medical College have detail pages in the preview; other cards are not linked yet. Engineering directory data has no photos, addresses or descriptions","Dev"),
 ("all","Header: Sign Up / Login links to the existing /student page (old design); login flow comes with Phase 4","Dev"),
 ("all","Top ticker reads the live events feeds. Medical feed (events.json) ends Aug 2026, so it shows past items until refreshed","ASMI"),
 ("seminars","Seminar data is Medical only and from 2026; engineering seminars and 2027 dates needed","ASMI"),
