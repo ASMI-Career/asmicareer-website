@@ -81,7 +81,7 @@ def page(path, title, desc, body, active=""):
         return f'<a href="{href}"{a}>{label}</a>'
     menu = (nav(B+"/medical/","Medical","med")+nav(B+"/engineering/","Engineering","eng")+nav("#","Colleges","")+nav("#","Success Stories","")+
             nav("#","Seminars","")+nav("#","Resources","")+nav("#","About","")+nav(B+"/packages/","Packages","pk"))
-    branches = "".join(f'<div><b style="color:#fff">Admission counselling in {c}</b><br>{a} <span class="miss">PIN?</span><br>{r} on Google* &middot; <a href="tel:{ph}" style="display:inline;color:var(--y)">{ph}</a> &middot; <a href="{mp}" style="display:inline">Directions</a></div>' for c,a,r,ph,mp in BRANCHES)
+    branches = "".join(f'<div><b style="color:#fff">Admission counselling in {c}</b><br>{a} <span class="miss">PIN?</span><br>{r} on Google &middot; <a href="tel:{ph}" style="display:inline;color:var(--y)">{ph}</a> &middot; <a href="{mp}" style="display:inline">Directions</a></div>' for c,a,r,ph,mp in BRANCHES)
     foot = f'''<footer class="footer"><div class="wrap"><div class="fgrid">
 <div><h4>Medical</h4><a href="#">NEET UG counselling</a><a href="#">NEET PG counselling</a><a href="#">MBBS admission</a><a href="#">BDS, BAMS, BHMS, BPTh</a><a href="#">Maharashtra state quota</a><a href="#">MBBS cutoffs</a></div>
 <div><h4>Engineering</h4><a href="#">JEE counselling</a><a href="#">JoSAA and CSAB</a><a href="#">MHT-CET CAP counselling</a><a href="#">BITSAT, VITEEE, NMIMS</a><a href="#">IIT, NIT, COEP, VJTI cutoffs</a></div>
@@ -140,7 +140,7 @@ ENG_FAQ = [("What is JoSAA counselling?","JEE counselling is the process of fill
  ("Can I take part in JoSAA and state CET counselling together?","Yes. We cover JoSAA for JEE Main and Advanced, CSAB, MHT-CET, KCET, TSEAMCET and 10+ other state CETs in one plan."),
  ("What if I don't get my preferred college in the first round?","We guide you through every available round including CSAB and institutional rounds, and help you evaluate upgrade options and alternative branches."),
  ("Can parents stay updated?","Yes. We send WhatsApp updates to both student and parents after every JoSAA round.")]
-PLAN_FAQ_PRICE = ("How much does ASMI cost?","Free: &#8377;0. Digital full tool: &#8377;4,999. 1-on-1 counselling with a personal counsellor: &#8377;30,000. "+"<span class='miss'>CHECK: the live site lists &#8377;10,000 to &#8377;30,000 by branch and &#8377;60,000 for NRI/management quota</span>")
+PLAN_FAQ_PRICE = ("How much does ASMI cost?","Free: &#8377;0. Digital full tool: &#8377;4,999. 1-on-1 counselling with a personal counsellor: &#8377;35,000. "+"<span class='miss'>DECISION PENDING: pricing not final. The live site lists &#8377;10,000 to &#8377;35,000 by branch and &#8377;60,000 for NRI/management quota</span>")
 SERVICES = [("Medical admission guidance","Start-to-end guidance, detailed college information (fees, location, ranking), Mop-Up and Stray Vacancy round guidance, seminars on MH State and AIQ rules."),
  ("One-on-one personalised counselling","Sessions on your rank, category, domicile, fees and goals. Backup options across MBBS, BDS, BAMS, BHMS, BPTh. Separate sessions for parents."),
  ("Personalised preference list","Built for every round, not a one-time template. Category-wise and round-wise cutoff mapping. Updated after each result."),
@@ -159,9 +159,9 @@ home = sec("Hero",
  '<p class="lead">You did the hard part. Now come the rounds, quotas, deposits and deadlines. One ASMI counsellor plans every round with you, from rank day to reporting day.</p>'
  '<p><b>Which exam did you give?</b></p><a class="btn dark" href="'+B+'/medical/"><b>NEET</b> &middot; Medical counselling<br><small>MBBS, BDS, BAMS, BHMS and more</small></a> '
  '<a class="btn dark" href="'+B+'/engineering/"><b>JEE / CET</b> &middot; Engineering counselling<br><small>JoSAA, CSAB, MHT-CET CAP</small></a>'
- + STATS(("25,000+","admissions (live site figure)"),("AIR 1","NEET 2023, score 720"),("4.9","on Google")) +
+ + STATS(("50,000+","admissions since 2014"),("AIR 1","NEET 2023, score 720"),("4.9","on Google")) +
  '</div><div class="ph tall vid">'+miss("60-90 sec ASMI intro video")+'</div></div>',"hero",
- "Live site says 25,000+ admissions (medical) and 10,000+ (engineering), 11+ years, founded 2014. Your team said 40,000+ since 2016. Pick one set of numbers.")
+ "Confirmed: founded 2014, 50,000+ admissions. The live site still shows 25,000+, so update it at launch.")
 home += sec("Rank lookup", finder("med").replace("medical colleges","colleges").replace("NEET rank","rank"), "mint",
  "One box for both NEET and JEE. Alternative: two tabs.")
 home += sec("Why ASMI exists",
@@ -185,7 +185,7 @@ home += sec("Product", tools_block("home"), "dark",
  "Live tools exist today: Cutoff Explorer, Rank Predictor, Documents Checklist. Product screenshot and 60-sec demo video still needed.")
 home += sec("Results", '<h2>Seats our students took, from AIIMS to IIT Bombay</h2>' + toppers(4) +
  '<h3 style="margin-top:26px">Colleges our students have joined</h3>' + joined() +
- '<div class="stats" style="gap:50px;margin-top:24px">'+"".join(f'<div class="stat"><b>{a}</b><span>{b}</span></div>' for a,b in (("25,000+","admissions guided"),("10,000+","engineering admissions"),("11+","years"),("6","branches")))+'</div>'
+ '<div class="stats" style="gap:50px;margin-top:24px">'+"".join(f'<div class="stat"><b>{a}</b><span>{b}</span></div>' for a,b in (("50,000+","admissions guided"),("863","medical colleges mapped"),("8,600","engineering colleges mapped"),("2014","founded"),("6","branches")))+'</div>'
  '<p style="margin-top:18px">'+miss("Institution-wise counts (AIIMS, IIT, NIT, COEP, VJTI, Govt/Private MBBS seats)")+' '+miss("Video testimonials from students or parents")+'</p>', "mint")
 home += sec("Student stories", '<h2>In their own words</h2>' + testi_cards(MED_TESTI))
 home += sec("Choose your situation", '<h2>Find your situation</h2>' + cards([
@@ -211,7 +211,7 @@ med = sec("Hero",
  '<div class="grid"><div><div class="eyebrow">NEET UG and PG counselling</div><h1>NEET counselling for MBBS, BDS and AYUSH: your score took two years, your seat takes the right choices.</h1>'
  '<p class="lead">We turn your NEET rank into a clear plan: which quota, which colleges, in what order, at what cost. Then we go through every round with you until you report to college.</p>'
  '<a class="btn primary" href="#">Book free counselling</a> <a class="btn" href="'+B+'/rank-result/">See colleges for my rank</a>'
- + STATS(("AIR 1","NEET 2023, score 720"),("25,000+","admissions guided"),("4.9","on Google")) + '</div><div class="ph tall vid">'+miss("Hero video: parent and student")+'</div></div>',"hero",
+ + STATS(("AIR 1","NEET 2023, score 720"),("863","medical colleges covered"),("4.9","on Google")) + '</div><div class="ph tall vid">'+miss("Hero video: parent and student")+'</div></div>',"hero",
  "Wireframe said '400+ govt MBBS seats in 2025'. The live site has no such figure, so I removed it.")
 med += sec("Rank lookup", finder("med"), "mint")
 med += sec("Courses", '<h2>Not just MBBS. Every course your NEET score can open.</h2>' + cards(
@@ -249,8 +249,8 @@ eng = sec("Hero",
  '<div class="grid"><div><div class="eyebrow">JEE, JEE Advanced and MHT-CET counselling</div><h1>JEE and MHT-CET counselling: every rank has a right college. We help you find yours.</h1>'
  '<p class="lead">Branch or college? Home city or NIT? We plan JoSAA, CSAB and MHT-CET CAP together, so one plan covers every route to a seat.</p>'
  '<p style="margin-top:18px"><a class="btn primary" href="#">Book free counselling</a> <a class="btn" href="'+B+'/rank-result/">See colleges for my rank</a></p>'
- + STATS(("10,000+","engineering admissions"),("11+","years"),("4.9","on Google")) + '</div><div class="ph tall vid">'+miss("Hero video: engineering student")+'</div></div>',"hero",
- "Wireframe numbers replaced with live-site figures (10,000+ engineering admissions, 11+ years).")
+ + STATS(("50,000+","admissions since 2014 (all streams)"),("8,600","engineering colleges covered"),("4.9","on Google")) + '</div><div class="ph tall vid">'+miss("Hero video: engineering student")+'</div></div>',"hero",
+ "Confirmed: 50,000+ total admissions, 8,600 engineering colleges. Engineering-only admission count is not confirmed, so it is not shown.")
 eng += sec("Rank lookup", finder("eng"), "mint")
 eng += sec("Timeline", '<h2>In Class 12? The best engineering admissions start in October.</h2>' + steps([("Oct to Nov","Prepare: exam registrations, documents."),("Dec to Mar","JEE Main sessions, MHT-CET registration."),("Jan to May","Exams, results, JEE Advanced."),("Jun to Sep","JoSAA, CSAB and CAP rounds.")],"c4")
  + '<p style="margin-top:14px"><a class="btn dark" href="/engineering/events">Open the exam calendar</a> '+miss("Exact 12th-class timeline (wireframe content, not on live site)")+'</p>', "")
@@ -293,7 +293,7 @@ rk += sec("Locked list", '<h2>Your 120 colleges</h2><p style="color:var(--muted)
 rk += sec("Plans", '<h2>Choose how you want to continue</h2>' + '<div class="cards c3">'
  '<div class="card plan"><h3>Free</h3><div class="price">&#8377;0</div><p>This summary, exam calendar, seminars and downloads.</p><span style="color:var(--muted)">You are here</span></div>'
  '<div class="card plan hl"><h3>Digital &middot; full tool</h3><div class="price">&#8377;4,999</div><p>Full college list with cutoffs, fees and bonds. Preference list builder and PDF. Alerts. AI doubt help. No personal counsellor.</p><a class="btn primary" href="#unlock">Unlock for &#8377;4,999</a></div>'
- '<div class="card plan dk"><span class="badge">Full personal support</span><h3>1-on-1 Counselling</h3><div class="price">&#8377;30,000</div><p>Everything in Digital, plus a personal counsellor who plans and fills every round with you.</p><a class="btn primary" href="#">Book free session</a></div></div><p><a href="'+B+'/packages/">Compare all packages</a></p>')
+ '<div class="card plan dk"><span class="badge">Full personal support</span><h3>1-on-1 Counselling</h3><div class="price">&#8377;35,000</div><p>Everything in Digital, plus a personal counsellor who plans and fills every round with you.</p><a class="btn primary" href="#">Book free session</a></div></div><p><a href="'+B+'/packages/">Compare all packages</a></p>')
 rk += sec("What happens after Unlock", '<h2 id="unlock">What happens after &ldquo;Unlock&rdquo;</h2><div class="cards c3">'
  '<div class="card"><small>Step 1 &middot; Sign in</small><h3>Save your result</h3><label>Mobile number</label><input placeholder="+91" disabled><label style="margin-top:10px">Student name</label><input disabled><p style="margin-top:12px"><a class="btn dark" href="#" onclick="return false">Send OTP</a></p><small>Your details and this result are saved to your account.</small></div>'
  '<div class="card"><small>Step 2 &middot; Pay</small><h3>Digital &middot; full tool</h3><p>&#8377;4,999 &middot; GST included</p><a class="btn dark" href="#" onclick="return false">Pay with Razorpay</a><p style="margin-top:10px"><small>UPI, cards, net banking, EMI.</small></p></div>'
@@ -308,15 +308,15 @@ def plan_cards(kind):
     return ('<div class="cards c3">'
      '<div class="card plan"><h3>Free</h3><div class="price">&#8377;0</div><p>Rank-to-college count, exam calendar, seminars, downloads.</p><a class="btn" href="'+B+'/rank-result/">Start free</a><p style="font-size:13px;color:var(--muted);margin:8px 0 0">No card needed</p></div>'
      '<div class="card plan hl"><h3>Digital &middot; full tool</h3><div class="price">&#8377;4,999</div><p>The complete ASMI tool for the whole season. Your data, your decisions. No personal counsellor.</p><a class="btn primary" href="#">Pay &#8377;4,999 and unlock</a><p style="font-size:13px;color:var(--muted);margin:8px 0 0">Secure payment by Razorpay &middot; UPI, cards, EMI</p></div>'
-     '<div class="card plan dk"><span class="badge">Most families choose</span><h3>1-on-1 Counselling</h3><div class="price">&#8377;30,000</div><p>Full personalised experience. A personal counsellor plans and fills every round with you.</p><a class="btn primary" href="#">Book free session first</a><p style="font-size:13px;color:#cfd0e6;margin:8px 0 0">Pay online after your free session, or at a branch</p></div></div>')
+     '<div class="card plan dk"><span class="badge">Most families choose</span><h3>1-on-1 Counselling</h3><div class="price">&#8377;35,000</div><p>Full personalised experience. A personal counsellor plans and fills every round with you.</p><a class="btn primary" href="#">Book free session first</a><p style="font-size:13px;color:#cfd0e6;margin:8px 0 0">Pay online after your free session, or at a branch</p></div></div>')
 pk = sec("Header", '<div style="text-align:center"><div class="eyebrow">NEET and JEE counselling packages</div><h1>Start free. Unlock the full tool. Or get a counsellor for every round.</h1><p class="lead" style="margin:0 auto 20px">One season of admissions, three ways to do it. Pay online with Razorpay, upgrade any time.</p>'
  '<div class="tabs" data-tabs="pk"><button class="on" data-k="med">Medical (NEET)</button><button data-k="eng">Engineering (JEE, CET)</button></div></div>', "hero",
  "Tab switch is a design placeholder. Assumes same prices for both streams; confirm.")
 pk += sec("Plans for the 2027 season", '<h2>Plans for the 2027 season</h2><p class="lead">Agents ask lakhs for a &ldquo;guaranteed&rdquo; seat. Start free, and pay only for the help you need.</p><div data-for="pk" data-k="med">'+plan_cards("med")+'</div><div data-for="pk" data-k="eng" hidden>'+plan_cards("eng")+'</div>', "",
- "Prices decided: Free, Rs 4,999 Digital, Rs 30,000 1-on-1. Still to confirm: GST treatment, plan validity, refund and 'upgrade credit' rules.")
+ "Prices decided: Free, Rs 4,999 Digital, Rs 35,000 1-on-1. Still to confirm: GST treatment, plan validity, refund and 'upgrade credit' rules.")
 rows = [("Rank-to-college search","Count only","Full list, all India","Full list, all India"),("Cutoff explorer, fees and bonds","Sample","Yes","Yes"),("Preference list builder + PDF","No","Build your own","Built with your counsellor"),
  ("WhatsApp alerts and form-filling videos","Calendar only","Yes","Yes"),("AI doubt help","No","Yes","Yes"),("1-on-1 counsellor, every round","No","No","Yes"),("Form filling on screen share","No","No","Every round"),("Post-admission and refund tracking","No","No","Yes")]
-pk += sec("Compare", '<h2>Compare all features</h2><table class="cmp"><tr><th>Feature</th><th>Free</th><th>Digital &#8377;4,999</th><th>1-on-1 &#8377;30,000</th></tr>'+"".join("<tr>"+"".join(f"<td>{c}</td>" for c in r)+"</tr>" for r in rows)+'</table>', "mint")
+pk += sec("Compare", '<h2>Compare all features</h2><table class="cmp"><tr><th>Feature</th><th>Free</th><th>Digital &#8377;4,999</th><th>1-on-1 &#8377;35,000</th></tr>'+"".join("<tr>"+"".join(f"<td>{c}</td>" for c in r)+"</tr>" for r in rows)+'</table>', "mint")
 pk += sec("How payment works", '<h2>How payment works</h2><div class="flow">'+"".join(f'<div class="card"><small>Step {i+1}</small><h3>{t}</h3><p>{d}</p></div>' for i,(t,d) in enumerate((("Choose a plan",""),("Sign in with mobile OTP",""),("Pay with Razorpay","UPI, cards, net banking, EMI"),("Instant access","Receipt and login on WhatsApp and email"))))+'</div>', "",
  "Free and Digital check out directly. 1-on-1 goes through a free session first, then a Razorpay payment link.")
 pk += sec("Not sure?", '<div class="cards c2" style="align-items:center"><div><h2>Not sure which one?</h2><p>Most families start free, try the tool, then decide. If you want someone to handle the rounds with you, book a free session first. You pay only if you go ahead.</p><a class="btn dark" href="'+B+'/rank-result/">Find my colleges free</a> <a class="btn" href="#">Book free session</a></div>'
@@ -327,12 +327,12 @@ write("packages", page("packages","Packages: Free, Digital and 1-on-1 (preview) 
 print("built 5 pages")
 
 # ---------------- gap list ----------------
-manual=[("all","Branch PIN codes for all 6 branches (footer)","ASMI"),("home","Optional: short founder quote from Anish Kulkarni","ASMI"),("all","DECISION: headline numbers. Live site: 25,000+ admissions, 10,000+ engineering, 11+ years, founded 2014. Team notes: 40,000+ since 2016. Use one set everywhere","ASMI"),
-("all","DECISION: college count. Live site says 820+ in some places and 1,000+ in others","ASMI"),
-("packages","DECISION: live site pricing (Rs 10,000 to 30,000 by branch, Rs 60,000 NRI, Rs 10-25k engineering, Rs 50,000 BITS/VIT) vs new Free / 4,999 / 30,000. Confirm the old branch pricing is retired","ASMI"),
-("all","Google rating per branch (4.9/4.9/5.0/4.8/4.8/5.0) comes from the wireframe, not the live site. Confirm","ASMI"),
-("rank-result","Sample numbers only. Real rank-to-college counts need the rank_db / cutoff data wired in (Phase 4)","Dev"),
-("all","Counsellor price shown as Rs 30,000 for both Medical and Engineering. Confirm same price for both","ASMI")]
+manual=[("all","Branch PIN codes for all 6 branches (footer)","ASMI"),("home","Optional: short founder quote from Anish Kulkarni","ASMI"),
+("packages","DECISION PENDING: pricing. Old live-site pricing (Rs 10,000-30,000 by branch, Rs 60,000 NRI, Rs 10-25k engineering, Rs 50,000 BITS/VIT) vs new Free / 4,999 / 35,000. Is the old pricing retired?","ASMI"),
+("all","Counsellor price Rs 35,000 is a uniform placeholder for both Medical and Engineering until pricing is decided","ASMI"),
+("engineering","Engineering-only admission count (if wanted; live site says 10,000+, which does not fit the new 50,000+ total)","ASMI"),
+("all","Live site (Next.js) still shows 25,000+ / 11+ years / 820+ colleges. Update at launch","Dev"),
+("rank-result","Sample numbers only. Real rank-to-college counts need the rank_db / cutoff data wired in (Phase 4)","Dev")]
 seen=set();rows=[]
 for p,l,w in manual+GAPS:
     k=(p,l)
