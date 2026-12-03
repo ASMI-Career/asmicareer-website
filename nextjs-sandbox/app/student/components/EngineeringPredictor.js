@@ -46,7 +46,7 @@ export default function EngineeringPredictor(props) {
   } else merit = parseRank(ecMhMerit);
   const ranks = { mainCrl, mainCat, advCrl, advCat };
   const haveRank = isMH ? merit != null : Object.values(ranks).some(v => v != null);
-  const rankFor = (c) => (isMH ? merit : pickRank(cs, c.type, reserved, ranks));
+  const rankFor = (c) => (isMH ? merit : pickRank(cs, c.type, reserved, ranks, c.program));
 
   let all = ecData.colleges
     .filter(c => ecItype === 'ALL' || c.type === ecItype)
