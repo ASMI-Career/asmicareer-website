@@ -37,12 +37,12 @@ def mistakes(items, cols="c2"):
 
 def finder(kind):
     if kind == "med":
-        f = [("Course","MBBS / BDS","BAMS","BHMS"),("NEET rank","e.g. 45000"),("Home state","Maharashtra"),("Category","Open")]
-        lab = ["Course","NEET rank","Home state","Category"]
-        title = "How many medical colleges can I get with my NEET rank?"
+        f = [("Course","MBBS / BDS","BAMS","BHMS"),("NEET score","e.g. 620"),("Home state","Maharashtra"),("Category","Open")]
+        lab = ["Course","NEET score (out of 720)","Home state","Category"]
+        title = "How many medical colleges can I get with my NEET score?"
         opts = ["<option>MBBS / BDS</option><option>BAMS</option><option>BHMS</option>", None,
                 "<option>Maharashtra</option><option>Other state</option>", "<option>Open</option><option>OBC</option><option>SC</option><option>ST</option><option>EWS</option>"]
-        rk = "NEET All India Rank"
+        rk = "e.g. 620"
     else:
         lab = ["Exam","Rank","Home state","Category"]
         title = "Which engineering colleges can I get with my rank?"
@@ -54,7 +54,7 @@ def finder(kind):
         field = f'<input placeholder="{rk}" inputmode="numeric">' if o is None else f"<select>{o}</select>"
         cells += f"<div><label>{l}</label>{field}</div>"
     return (f'<h2>{title}</h2><p class="lead">Free. See the count, then unlock names, cutoffs and fees.</p>'
-            f'<form class="finder" onsubmit="location.href=\'{B}/rank-result/\';return false">{cells}<button class="btn primary" type="submit">Show my colleges</button></form>')
+            f'<form class="finder" data-flow="{kind}" action="#tool">{cells}<button class="btn primary" type="submit">Show my colleges</button></form>')
 
 def cta_band(text, sub):
     return (f'<div class="cta"><div><h2>{text}</h2><p class="lead">{sub}</p></div>'
@@ -103,7 +103,7 @@ def tools_block(kind):
             "home":miss("Tool flows: state quota / private seats (medical) and MHT-CET CAP / home-state (engineering) not yet in the data")}[kind]
     tabs = ('<div class="tabs" data-tabs="tp">'+btns+'</div>') if btns else ''
     lead = {"med":"Start from your NEET score.","eng":"Start from your rank. The real question is college versus branch.","home":"Pick your stream, enter your score or rank, and see your options."}[kind]
-    return ('<div class="eyebrow">The ASMI admission tool</div><h2>See where you stand in 60 seconds. Free.</h2>'
+    return ('<span id="tool"></span><div class="eyebrow">The ASMI admission tool</div><h2>See where you stand in 60 seconds. Free.</h2>'
             '<p class="lead">'+lead+' Full lists unlock with a plan.</p>'+tabs+panels+'<p style="margin-top:10px">'+note+'</p>'
             '<h3 style="margin-top:30px;color:#fff">After you sign up: the full student dashboard</h3>'+demos+
             '<p style="margin-top:22px"><a class="btn primary" href="'+B+'/tools/">Open the tools page</a> <a class="btn" href="https://www.youtube.com/watch?v='+VIDEO_ID+'" style="background:transparent;color:#fff;border-color:#fff">Watch the 60-sec video</a></p>')
@@ -208,7 +208,7 @@ home = sec("Hero",
  + STATS(("50,000+","admissions since 2014"),("AIR 1","NEET 2023, score 720"),("4.9","on Google")) +
  '</div>'+VIDEO+'</div>',"hero",
  "Confirmed: founded 2014, 50,000+ admissions. The live site still shows 25,000+, so update it at launch.")
-home += sec("Rank lookup", finder("med").replace("medical colleges","colleges").replace("NEET rank","rank"), "mint",
+home += sec("Rank lookup", finder("home" if False else "med").replace("medical colleges","colleges").replace("NEET score (out of 720)","score or rank").replace("e.g. 620","score or rank"), "mint",
  "One box for both NEET and JEE. Alternative: two tabs.")
 home += sec("Why ASMI exists",
  '<div class="cards c2" style="align-items:center"><div><div class="eyebrow">Why ASMI exists</div><h2>Every year, good ranks lose good seats. Not in the exam. In the counselling.</h2>'
@@ -260,7 +260,7 @@ CUR[0]="medical"; _n[0]=0
 med = sec("Hero",
  '<div class="grid"><div><div class="eyebrow">NEET UG and PG counselling</div><h1>NEET counselling for MBBS, BDS and AYUSH: your score took two years, your seat takes the right choices.</h1>'
  '<p class="lead">We turn your NEET rank into a clear plan: which quota, which colleges, in what order, at what cost. Then we go through every round with you until you report to college.</p>'
- '<a class="btn primary" href="#">Book free counselling</a> <a class="btn" href="'+B+'/rank-result/">See colleges for my rank</a>'
+ '<a class="btn primary" href="#">Book free counselling</a> <a class="btn" href="#tool">See colleges for my rank</a>'
  + STATS(("AIR 1","NEET 2023, score 720"),("863","medical colleges covered"),("4.9","on Google")) + '</div>'+VIDEO+'</div>',"hero",
  "Wireframe said '400+ govt MBBS seats in 2025'. The live site has no such figure, so I removed it.")
 med += sec("Rank lookup", finder("med"), "mint")
@@ -298,7 +298,7 @@ CUR[0]="engineering"; _n[0]=0
 eng = sec("Hero",
  '<div class="grid"><div><div class="eyebrow">JEE, JEE Advanced and MHT-CET counselling</div><h1>JEE and MHT-CET counselling: every rank has a right college. We help you find yours.</h1>'
  '<p class="lead">Branch or college? Home city or NIT? We plan JoSAA, CSAB and MHT-CET CAP together, so one plan covers every route to a seat.</p>'
- '<p style="margin-top:18px"><a class="btn primary" href="#">Book free counselling</a> <a class="btn" href="'+B+'/rank-result/">See colleges for my rank</a></p>'
+ '<p style="margin-top:18px"><a class="btn primary" href="#">Book free counselling</a> <a class="btn" href="#tool">See colleges for my rank</a></p>'
  + STATS(("50,000+","admissions since 2014 (all streams)"),("8,600","engineering colleges covered"),("4.9","on Google")) + '</div>'+VIDEO+'</div>',"hero",
  "Confirmed: 50,000+ total admissions, 8,600 engineering colleges. Engineering-only admission count is not confirmed, so it is not shown.")
 eng += sec("Rank lookup", finder("eng"), "mint")

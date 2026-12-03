@@ -74,3 +74,15 @@ if(eng){var eo=eng.querySelector('.tout');
   var wrap=el('div','tcard tlocked');wrap.appendChild(el('h3',null,'Your ordered preference list'));wrap.appendChild(el('p',null,list.length+' options ranked by your priorities, with round-wise risk.'));var lk=el('div','locked-list');for(var i=0;i<4;i++){var rr=el('div','lrow');rr.appendChild(el('span',null,(i+1)+'. Institute and branch hidden'));rr.appendChild(el('span',null,'risk'));rr.appendChild(el('span',null,'round'));lk.appendChild(rr)}wrap.appendChild(lk);gate(wrap,'engineering');eo.appendChild(wrap);
   eo.scrollIntoView({behavior:'smooth',block:'start'})}})}
 })();
+
+/* finder boxes: prefill and run the tool flow on the same page */
+(function(){document.querySelectorAll('form.finder[data-flow]').forEach(function(f){
+ f.addEventListener('submit',function(e){e.preventDefault();
+  var tool=document.getElementById('tool');var home=!!document.querySelector('.tabs[data-tabs=tp]');
+  var val=f.querySelector('input').value,cat=f.querySelectorAll('select')[2]?f.querySelectorAll('select')[2].value:'Open';
+  var isEng=document.getElementById('flow-eng')&&!document.getElementById('flow-med');
+  var flow=isEng?document.getElementById('flow-eng'):document.getElementById('flow-med');
+  if(flow){var inp=flow.querySelector(isEng?'[name=rank]':'[name=score]');if(val)inp.value=val;
+   var cs=flow.querySelector('[name=cat]');var want=isEng&&cat==='OBC'?'OBC-NCL':cat.toUpperCase();for(var i=0;i<cs.options.length;i++){if(cs.options[i].value===want)cs.value=want}
+   if(val&&inp.checkValidity())flow.querySelector('button[type=submit]').click()}
+  if(tool)tool.scrollIntoView({behavior:'smooth',block:'start'})})})})();
