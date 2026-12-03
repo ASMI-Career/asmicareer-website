@@ -103,3 +103,8 @@ body.review .tag{display:block}body.review section.s{outline:2px dashed #d6336c;
 .lrow{display:grid;grid-template-columns:2fr 1.5fr 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.locked-list{filter:blur(4px);user-select:none;pointer-events:none}.tlocked{position:relative}.tgate{margin-top:16px;border:2px solid var(--ink);border-radius:12px;padding:16px;background:var(--ivory)}.tgate .tform{grid-template-columns:1fr auto}.tgate input{padding:11px;border:1px solid var(--line);border-radius:8px}
 .tout:empty::before{content:'Your result appears here.';color:var(--muted);padding:30px;border:2px dashed var(--line);border-radius:14px;text-align:center}
 @media(max-width:900px){.tflow{grid-template-columns:1fr}.tbar{grid-template-columns:1fr}}
+.dark .tout:empty::before{color:#cfd0e6;border-color:#41447a}.dark .tcard h3,.dark .tcard b{color:var(--ink)}.dark .tcard p{color:var(--muted)}.dark .tin label{color:var(--ink)}.dark .tcard small{color:var(--muted)}.dark .tcard .big{color:var(--teal)}.dark .tverdict b{color:var(--ink)}
+.dark .tout .tcard,.dark .tout .tcard h3,.dark .tout .tcard span,.dark .tout .tcard b,.dark .tout .tcard a:not(.btn){color:var(--ink)}
+.dark .tout .tcard p,.dark .tout .tcard small,.dark .tout .tnote{color:var(--muted)}.dark .tout .tcard .big{color:var(--teal)}.dark .tout .tcard .btn.primary{color:var(--ink)}
+.dark .tout .card{background:#fff;border-color:var(--line)}.dark .tout .card h3,.dark .tout .card b{color:var(--ink)}.dark .tout .card p,.dark .tout .card small{color:var(--muted)}
+.dark .tout .tgate h3{color:var(--ink)}.dark .tout .tverdict,.dark .tout .tverdict b{color:var(--ink)}

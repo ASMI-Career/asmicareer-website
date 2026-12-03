@@ -72,19 +72,41 @@ def short(vid, label):
             'allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p style="margin-top:10px"><b>'+label+'</b></p></div>')
 VIDEO_TESTI = '<div class="cards c2 vt">'+short("tZkb62DyiP0","A parent's experience with ASMI")+short("V_MDfAruuqw","A student's experience with ASMI")+'</div>'
 
+def fld(label,inner): return f'<div><label>{label}</label>{inner}</div>'
+CATM='<option value="OPEN">Open</option><option value="OBC">OBC</option><option value="EWS">EWS</option><option value="SC">SC</option><option value="ST">ST</option>'
+def flow_med():
+    return ('<div class="tflow" id="flow-med"><form class="tin tform">'
+ +fld("NEET score (out of 720)",'<input name="score" type="number" min="0" max="720" placeholder="e.g. 620" required>')
+ +fld("Category",'<select name="cat">'+CATM+'</select>')
+ +fld("Total 5-year budget (private or deemed)",'<select name="bud"><option value="30">Up to 30 lakh</option><option value="60" selected>Up to 60 lakh</option><option value="100">Up to 1 crore</option><option value="150">Up to 1.5 crore</option></select>')
+ +'<button class="btn primary" type="submit">Show my chances</button></form><div class="tout"></div></div>')
+def flow_eng():
+    return ('<div class="tflow" id="flow-eng"><form class="tin tform">'
+ +fld("Exam",'<select name="exam"><option value="main">JEE Main (NITs, IIITs, GFTIs)</option><option value="adv">JEE Advanced (IITs)</option></select>')
+ +fld("Rank (CRL for Open, category rank otherwise)",'<input name="rank" type="number" min="1" placeholder="e.g. 25000" required>')
+ +fld("Category",'<select name="cat"><option value="OPEN">Open</option><option value="OBC-NCL">OBC-NCL</option><option value="EWS">EWS</option><option value="SC">SC</option><option value="ST">ST</option></select>')
+ +fld("Preferred branch",'<select name="fam"></select>')
+ +fld("What matters more?",'<select name="pri"><option value="brand">Best college, any good branch</option><option value="branch">My branch, best college I can get</option></select>')
+ +'<button class="btn primary" type="submit">Show my options</button></form><div class="tout"></div></div>')
+FLOWS={"cm":flow_med,"ce":flow_eng}
+
 def tools_block(kind):
     keys = TOOL_KINDS[kind]
-    btns = "".join(f'<button class="{"on" if i==0 else ""}" data-k="{k}">{TOOLS[k][0]}</button>' for i,k in enumerate(keys))
-    panels = "".join(
-        f'<div class="prev" data-for="tp" data-k="{k}"{"" if i==0 else " hidden"}><div class="vdemo"><video autoplay muted loop playsinline preload="metadata" poster="{B}/assets/tools/demo-{"eng" if k=="ce" else "med"}.jpg" aria-label="{TOOLS[k][0]} demo"><source src="{B}/assets/tools/demo-{"eng" if k=="ce" else "med"}.mp4" type="video/mp4"><source src="{B}/assets/tools/demo-{"eng" if k=="ce" else "med"}.webm" type="video/webm"></video></div>'
-        f'<div><h3>{TOOLS[k][0]}</h3><p>{TOOLS[k][1]}</p><a class="btn primary" href="{TOOLS[k][2]}">Open this tool</a><p style="font-size:13px;margin-top:10px">A looped demo of the live student dashboard.</p></div></div>'
-        for i,k in enumerate(keys))
-    extra = ""
+    lab = {"cm":"Medical (NEET score)","ce":"Engineering (JEE rank)"}
+    btns = "".join(f'<button class="{"on" if i==0 else ""}" data-k="{k}">{lab[k]}</button>' for i,k in enumerate(keys))
+    panels = "".join(f'<div data-for="tp" data-k="{k}"{"" if i==0 else " hidden"}>{FLOWS[k]()}</div>' for i,k in enumerate(keys))
+    demos = "".join(f'<div class="prev" data-for="tp" data-k="{k}"{"" if i==0 else " hidden"}><div class="vdemo"><video autoplay muted loop playsinline preload="metadata" poster="{B}/assets/tools/demo-{"eng" if k=="ce" else "med"}.jpg" aria-label="{TOOLS[k][0]} demo"><source src="{B}/assets/tools/demo-{"eng" if k=="ce" else "med"}.mp4" type="video/mp4"><source src="{B}/assets/tools/demo-{"eng" if k=="ce" else "med"}.webm" type="video/webm"></video></div>'
+        f'<div><h3>After you sign up: the full dashboard</h3><p>Preference list, round-wise cutoffs, institutes and documents in one place.</p><a class="btn primary" href="{TOOLS[k][2]}">Open the dashboard</a></div></div>' for i,k in enumerate(keys))
     if len(keys)==1: btns=""
-    return ('<div class="eyebrow">The ASMI admission tool</div><h2>See your colleges, cutoffs and choices in one place. Start free.</h2>'
-            '<p class="lead">The Cutoff Explorer in the student dashboard. Free to preview, full lists unlock with a plan.</p>'
-            +('<div class="tabs" data-tabs="tp">'+btns+'</div>' if btns else '')+panels+extra+
-            '<p style="margin-top:22px"><a class="btn primary" href="'+B+'/rank-result/">Try it free</a> <a class="btn" href="https://www.youtube.com/watch?v='+VIDEO_ID+'" style="background:transparent;color:#fff;border-color:#fff">Watch the 60-sec video</a></p>')
+    note = {"med":miss("Medical flow: State quota (incl. Maharashtra) and private management seat cutoffs, needed to count all real options"),
+            "eng":miss("Engineering flow: MHT-CET CAP, NIT home-state and private college cutoffs (draft uses JoSAA All India + NIT Other-State only)"),
+            "home":miss("Tool flows: state quota / private seats (medical) and MHT-CET CAP / home-state (engineering) not yet in the data")}[kind]
+    tabs = ('<div class="tabs" data-tabs="tp">'+btns+'</div>') if btns else ''
+    lead = {"med":"Start from your NEET score.","eng":"Start from your rank. The real question is college versus branch.","home":"Pick your stream, enter your score or rank, and see your options."}[kind]
+    return ('<div class="eyebrow">The ASMI admission tool</div><h2>See where you stand in 60 seconds. Free.</h2>'
+            '<p class="lead">'+lead+' Full lists unlock with a plan.</p>'+tabs+panels+'<p style="margin-top:10px">'+note+'</p>'
+            '<h3 style="margin-top:30px;color:#fff">After you sign up: the full student dashboard</h3>'+demos+
+            '<p style="margin-top:22px"><a class="btn primary" href="'+B+'/tools/">Open the tools page</a> <a class="btn" href="https://www.youtube.com/watch?v='+VIDEO_ID+'" style="background:transparent;color:#fff;border-color:#fff">Watch the 60-sec video</a></p>')
 
 PLANS_STRIP = (
  '<h2>Start free. Unlock more only when you need it.</h2><p class="lead">Check your rank, then choose the full ASMI tool or a personal counsellor.</p>'
@@ -118,6 +140,8 @@ def page(path, title, desc, body, active=""):
 
 def write(rel, content):
     d = os.path.join(ROOT, rel); os.makedirs(d, exist_ok=True)
+    if 'id="flow-' in content and 'assets/tools.js' not in content:
+        content = content.replace("</body>", '<script src="'+B+'/assets/tools.js" defer></script></body>')
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(content)
 
 STATS = lambda a,b,c: '<div class="stats">' + "".join(f'<div class="stat"><b>{x}</b><span>{y}</span></div>' for x,y in (a,b,c)) + "</div>"
@@ -284,7 +308,7 @@ eng += sec("Counselling routes", '<h2>JoSAA, CSAB and MHT-CET CAP counselling, p
  "<h3>JoSAA</h3><p>JEE Main and Advanced. IITs, NITs, IIITs and GFTIs. Rounds 1 to 6 tracked.</p>","<h3>CSAB special rounds</h3><p>Central Seat Allocation Board special rounds: who qualifies and what to do.</p>",
  "<h3>MHT-CET CAP</h3><p>Maharashtra state counselling with home state vs other state quota strategy.</p>","<h3>Other states and private</h3><p>KCET, TSEAMCET and 10+ state CETs; deemed, NRI and management quota.</p>"],"c4")
  + '<div class="cards c3" style="margin-top:18px"><div class="card"><h3>Freeze</h3><p>Lock the current allotted seat. No more upgrades.</p></div><div class="card"><h3>Float</h3><p>Keep the current seat, try for better options.</p></div><div class="card"><h3>Slide</h3><p>Upgrade only within the same institute.</p></div></div>', "ivory")
-eng += sec("Product", tools_block("eng"), "dark", "Showing the student-dashboard Cutoff Explorer only, as requested.")
+eng += sec("Product", tools_block("eng"), "dark", "Interactive tool flow first, then a looped demo of the full student dashboard.")
 eng += sec("Preference list builder", '<div class="cards c2" style="align-items:center"><div><h2>Your preference list, built around what you want</h2><p>Some students want Computer Science anywhere. Some want COEP over any branch. Your counsellor ranks every choice by your priorities, your rank and cutoff trend.</p><a class="btn primary" href="#">Get my preference list</a></div>'
  '<table class="cmp"><tr><th>#</th><th>College and branch</th><th>Chance</th></tr><tr><td>1</td><td><span class="miss">sample row</span></td><td>Reach</td></tr><tr><td>2</td><td><span class="miss">sample row</span></td><td>Target</td></tr><tr><td>3</td><td><span class="miss">sample row</span></td><td>Target</td></tr><tr><td>4</td><td><span class="miss">sample row</span></td><td>Safe</td></tr></table></div>', "mint",
  "Real rows come from the cutoff data in a later phase.")
@@ -500,8 +524,6 @@ write("college/iit-bombay", page("college/iit-bombay","IIT Bombay (preview) | AS
 
 # ---------------- TOOLS (flow mock-ups) ----------------
 CUR[0]="tools"; _n[0]=0
-def fld(label,inner): return f'<div><label>{label}</label>{inner}</div>'
-CATM='<option value="OPEN">Open</option><option value="OBC">OBC</option><option value="EWS">EWS</option><option value="SC">SC</option><option value="ST">ST</option>'
 tl = sec("Hero", '<div class="eyebrow">Free admission tools</div><h1>Know where you stand in 60 seconds</h1><p class="lead">Two short flows built on our 2025 cutoff data. Medical starts from your score. Engineering starts from your rank, because the real question is college versus branch.</p>'
  '<div class="tabs" data-tabs="tl"><button class="on" data-k="med">Medical (NEET)</button><button data-k="eng">Engineering (JEE)</button></div>', "hero",
  "Clickable mock-ups using real data, calculated in the browser. The report gate does not send anything. Flow logic is a first draft for your review.")
