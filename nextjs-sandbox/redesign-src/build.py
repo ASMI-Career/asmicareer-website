@@ -96,7 +96,7 @@ def page(path, title, desc, body, active=""):
         a = ' style="color:var(--teal);border-bottom:3px solid var(--y)"' if key and key==active else ""
         return f'<a href="{href}"{a}>{label}</a>'
     menu = (nav(B+"/medical/","Medical","med")+nav(B+"/engineering/","Engineering","eng")+nav(B+"/colleges/","Colleges","col")+nav(B+"/success-stories/","Success Stories","ss")+
-            nav(B+"/seminars/","Seminars","sem")+nav(B+"/resources/","Resources","res")+nav(B+"/about/","About","ab")+nav(B+"/packages/","Packages","pk"))
+            nav(B+"/tools/","Tools","tl")+nav(B+"/seminars/","Seminars","sem")+nav(B+"/resources/","Resources","res")+nav(B+"/about/","About","ab")+nav(B+"/packages/","Packages","pk"))
     stream = "med" if path=="medical" else ("eng" if path=="engineering" else "all")
     branches = "".join(f'<div><b style="color:#fff">Admission counselling in {c}</b><br>{a} <span class="miss">PIN?</span><br>{r} on Google &middot; <a href="tel:{ph}" style="display:inline;color:var(--y)">{ph}</a> &middot; <a href="{mp}" style="display:inline">Directions</a></div>' for c,a,r,ph,mp in BRANCHES)
     foot = f'''<footer class="footer"><div class="wrap"><div class="fgrid">
@@ -497,6 +497,30 @@ ed += sec("Cutoffs", '<h2>2025 JoSAA closing ranks: All India, Open category, ge
 ed += sec("About the institute", '<h2>About the institute</h2><p style="margin-top:6px">'+miss("IIT Bombay: description, campus, hostel, placements and fee break-up (live engineering detail page has these for some colleges, not in the directory feed)")+' '+miss("IIT Bombay: address, website, nearest airport and railway")+' '+miss("IIT Bombay: ASMI verdict / written review")+'</p>', "")
 ed += sec("Closing CTA", cta_band("Think your JEE Advanced rank fits?","A counsellor will map your rank to every branch and round, free for the first session."), "dark")
 write("college/iit-bombay", page("college/iit-bombay","IIT Bombay (preview) | ASMI Career","College detail preview.", ed, "col"))
+
+# ---------------- TOOLS (flow mock-ups) ----------------
+CUR[0]="tools"; _n[0]=0
+def fld(label,inner): return f'<div><label>{label}</label>{inner}</div>'
+CATM='<option value="OPEN">Open</option><option value="OBC">OBC</option><option value="EWS">EWS</option><option value="SC">SC</option><option value="ST">ST</option>'
+tl = sec("Hero", '<div class="eyebrow">Free admission tools</div><h1>Know where you stand in 60 seconds</h1><p class="lead">Two short flows built on our 2025 cutoff data. Medical starts from your score. Engineering starts from your rank, because the real question is college versus branch.</p>'
+ '<div class="tabs" data-tabs="tl"><button class="on" data-k="med">Medical (NEET)</button><button data-k="eng">Engineering (JEE)</button></div>', "hero",
+ "Clickable mock-ups using real data, calculated in the browser. The report gate does not send anything. Flow logic is a first draft for your review.")
+tl += sec("Medical flow", '<div data-for="tl" data-k="med"><div class="tflow" id="flow-med"><form class="tin tform">'
+ +fld("NEET score (out of 720)",'<input name="score" type="number" min="0" max="720" placeholder="e.g. 620" required>')
+ +fld("Category",'<select name="cat">'+CATM+'</select>')
+ +fld("Total 5-year budget (private or deemed)",'<select name="bud"><option value="30">Up to 30 lakh</option><option value="60" selected>Up to 60 lakh</option><option value="100">Up to 1 crore</option><option value="150">Up to 1.5 crore</option></select>')
+ +'<button class="btn primary" type="submit">Show my chances</button></form><div class="tout"></div></div>'
+ '<p style="margin-top:14px">'+miss("Medical flow: State quota (incl. Maharashtra) and private management seat cutoffs, needed to count all real options")+' '+miss("Medical flow: category-wise rank tables (the score-to-rank table is for the General merit list)")+'</p></div>'
+ '<div data-for="tl" data-k="eng" hidden><div class="tflow" id="flow-eng"><form class="tin tform">'
+ +fld("Exam",'<select name="exam"><option value="main">JEE Main (NITs, IIITs, GFTIs)</option><option value="adv">JEE Advanced (IITs)</option></select>')
+ +fld("Rank (CRL for Open, category rank otherwise)",'<input name="rank" type="number" min="1" placeholder="e.g. 25000" required>')
+ +fld("Category",'<select name="cat"><option value="OPEN">Open</option><option value="OBC-NCL">OBC-NCL</option><option value="EWS">EWS</option><option value="SC">SC</option><option value="ST">ST</option></select>')
+ +fld("Preferred branch",'<select name="fam"></select>')
+ +fld("What matters more?",'<select name="pri"><option value="brand">Best college, any good branch</option><option value="branch">My branch, best college I can get</option></select>')
+ +'<button class="btn primary" type="submit">Show my options</button></form><div class="tout"></div></div>'
+ '<p style="margin-top:14px">'+miss("Engineering flow: MHT-CET CAP, home-state quota and private college cutoffs (this draft uses JoSAA All India quota plus NIT Other-State quota only; NIT home-state seats are not included)")+' '+miss("Engineering flow: JEE Main percentile to rank step")+'</p></div>', "")
+tl += sec("Closing CTA", cta_band("Want a counsellor to check the result?","Free 30-minute session. No payment, no obligation."), "dark")
+write("tools", page("tools","Admission tools (preview) | ASMI Career","Preview of the tool flows.", tl, "tl").replace("</body>",'<script src="'+B+'/assets/tools.js" defer></script></body>'))
 
 # ---------------- gap list ----------------
 manual=[("all","Branch PIN codes for all 6 branches (footer)","ASMI"),("home","Optional: personal quote from Anish or Sharang (none exists on the About page; the 'values' line is used instead)","ASMI"),

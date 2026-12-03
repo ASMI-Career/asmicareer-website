@@ -95,3 +95,11 @@ body.review .tag{display:block}body.review section.s{outline:2px dashed #d6336c;
 .ctbl{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}.ctbl th,.ctbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}.ctbl th{background:var(--mint);font-family:Poppins;font-size:13px}
 .tl{display:grid;gap:10px}.tl div{display:grid;grid-template-columns:70px 1fr;gap:14px}.tl b{font-family:Poppins;color:var(--teal)}
 @media(max-width:900px){.dhero .grid{grid-template-columns:1fr}.ctbl{font-size:13px}}
+.tflow{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start}
+.tform{display:grid;gap:12px}.tin{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px;box-shadow:0 8px 0 var(--y)}.tin label{font:600 13px Poppins;display:block;margin-bottom:4px}.tin input,.tin select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:16px 'Source Sans 3'}
+.tout{display:grid;gap:16px}.tcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}.tcard small{color:var(--muted);display:block}.tcard .big{font:700 30px Poppins;color:var(--teal);display:block;margin:4px 0}
+.tverdict{border:2px solid var(--teal);background:var(--mint)}.tnote{font-size:13px;color:var(--muted);margin-top:10px}.terr{color:#b00020}
+.tbar{display:grid;grid-template-columns:200px 1fr 130px;gap:10px;align-items:center;margin:10px 0;font-size:14px}.tt{background:#eceef5;border-radius:99px;height:12px}.tf{height:12px;border-radius:99px}.tf.g{background:#1a9b5b}.tf.a{background:#e0a100}.tf.r{background:#c9433a}
+.lrow{display:grid;grid-template-columns:2fr 1.5fr 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.locked-list{filter:blur(4px);user-select:none;pointer-events:none}.tlocked{position:relative}.tgate{margin-top:16px;border:2px solid var(--ink);border-radius:12px;padding:16px;background:var(--ivory)}.tgate .tform{grid-template-columns:1fr auto}.tgate input{padding:11px;border:1px solid var(--line);border-radius:8px}
+.tout:empty::before{content:'Your result appears here.';color:var(--muted);padding:30px;border:2px dashed var(--line);border-radius:14px;text-align:center}
+@media(max-width:900px){.tflow{grid-template-columns:1fr}.tbar{grid-template-columns:1fr}}
