@@ -3,6 +3,8 @@
 import os, html
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", "redesign")
 B = "/redesign"
+import time
+VER = str(int(time.time()))
 PHONE = "+91 74100 19074"
 
 BRANCHES = [("Mumbai","42, 4th Floor, A Wing, Silver Astra, J.B. Nagar, Andheri East","4.9","7410019077","https://maps.app.goo.gl/1UQpxoTs4msmVXiH8"),
@@ -132,16 +134,16 @@ def page(path, title, desc, body, active=""):
 <title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{B}/assets/styles.css"></head><body>
+<link rel="stylesheet" href="{B}/assets/styles.css?v={VER}"></head><body>
 <div class="topbar"><div class="wrap"><div class="ticker" data-stream="{stream}" aria-label="Latest notifications"><div class="track"><span class="tkload">Loading latest notifications...</span></div></div><span class="tcall">Call {PHONE}</span></div></div>
 <header class="nav"><div class="wrap"><a class="logo" href="{B}/"><img src="/asmi-logo.png" alt="ASMI Career"></a>
 <nav class="menu" id="menu">{menu}</nav><div class="navcta"><a class="btn primary sm" href="/student">Sign Up / Login</a><a class="btn dark sm" href="#">Book free session</a></div><button class="burger" id="burger" aria-label="Menu">&#9776;</button></div></header>
-{body}{foot}<a class="wa" href="https://wa.me/917410019074?text=Hi,%20I%20need%20assistance" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88zM20.5 3.49A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.44-8.42z"/></svg></a><button class="rv" id="rv">Review mode</button><script src="{B}/assets/app.js"></script></body></html>'''
+{body}{foot}<a class="wa" href="https://wa.me/917410019074?text=Hi,%20I%20need%20assistance" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88zM20.5 3.49A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.44-8.42z"/></svg></a><button class="rv" id="rv">Review mode</button><script src="{B}/assets/app.js?v={VER}"></script></body></html>'''
 
 def write(rel, content):
     d = os.path.join(ROOT, rel); os.makedirs(d, exist_ok=True)
     if 'id="flow-' in content and 'assets/tools.js' not in content:
-        content = content.replace("</body>", '<script src="'+B+'/assets/tools.js" defer></script></body>')
+        content = content.replace("</body>", '<script src="'+B+'/assets/tools.js?v='+VER+'" defer></script></body>')
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(content)
 
 STATS = lambda a,b,c: '<div class="stats">' + "".join(f'<div class="stat"><b>{x}</b><span>{y}</span></div>' for x,y in (a,b,c)) + "</div>"
@@ -542,7 +544,7 @@ tl += sec("Medical flow", '<div data-for="tl" data-k="med"><div class="tflow" id
  +'<button class="btn primary" type="submit">Show my options</button></form><div class="tout"></div></div>'
  '<p style="margin-top:14px">'+miss("Engineering flow: MHT-CET CAP, home-state quota and private college cutoffs (this draft uses JoSAA All India quota plus NIT Other-State quota only; NIT home-state seats are not included)")+' '+miss("Engineering flow: JEE Main percentile to rank step")+'</p></div>', "")
 tl += sec("Closing CTA", cta_band("Want a counsellor to check the result?","Free 30-minute session. No payment, no obligation."), "dark")
-write("tools", page("tools","Admission tools (preview) | ASMI Career","Preview of the tool flows.", tl, "tl").replace("</body>",'<script src="'+B+'/assets/tools.js" defer></script></body>'))
+write("tools", page("tools","Admission tools (preview) | ASMI Career","Preview of the tool flows.", tl, "tl").replace("</body>",'<script src="'+B+'/assets/tools.js?v='+VER+'" defer></script></body>'))
 
 # ---------------- gap list ----------------
 manual=[("all","Branch PIN codes for all 6 branches (footer)","ASMI"),("home","Optional: personal quote from Anish or Sharang (none exists on the About page; the 'values' line is used instead)","ASMI"),
