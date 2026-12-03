@@ -55,3 +55,8 @@ body.review .tag{display:block}body.review section.s{outline:2px dashed #d6336c;
 @media(max-width:900px){nav.menu,.navcta .login{display:none}.burger{display:block;margin-left:auto}nav.menu.open{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:#fff;padding:16px 20px;border-bottom:1px solid var(--line)}
 .hero .grid,.c2,.c3,.c4,.c5,.fgrid,.branches,.flow{grid-template-columns:1fr}.finder{grid-template-columns:1fr 1fr}.finder .btn{grid-column:1/-1}.cmp{font-size:13px}.locked .row{grid-template-columns:30px 1fr 70px}.locked .row span:nth-child(3),.locked .row span:nth-child(4){display:none}section.s{padding:44px 0}.cmp th,.cmp td{padding:9px 8px}}
 .c1{grid-template-columns:1fr}
+.miss{display:inline-block;background:#ffe08a;color:#6a4b00;border:1px dashed #c98f00;border-radius:6px;padding:1px 8px;font:600 12px Poppins,sans-serif;vertical-align:middle}
+.av{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#dfe5d6;flex:none;display:flex;align-items:center;justify-content:center;font:700 16px Poppins;color:var(--teal)}
+.tc{display:flex;gap:14px;align-items:flex-start}.tc q{display:block;color:var(--muted);font-size:15px;quotes:none;margin:8px 0 0}.tc b{font-family:Poppins;font-size:15px}.tc small{display:block;color:var(--teal);font-weight:600}
+.photo{width:100%;height:190px;object-fit:cover;border-radius:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:14px}

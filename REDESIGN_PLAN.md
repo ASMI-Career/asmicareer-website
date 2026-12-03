@@ -38,3 +38,6 @@ tools/, sitemap/robots, events data + Apps Script lead pipeline, student photos,
 - Institution-wise figures, testimonials, 60-90s video, services list: awaiting from ASMI (MoM section 4).
 - Refund policy, plan validity, GST wording: to confirm before launch.
 - Phase 4+ (not started): OTP, Razorpay, server-side locked list, GA/Meta Pixel, SEO files, redirects.
+
+## Gap list
+See `REDESIGN_GAPS.md` (auto-generated). On the preview, every missing item is an amber MISSING / DECISION tag.
