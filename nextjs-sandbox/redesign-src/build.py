@@ -61,13 +61,9 @@ def cta_band(text, sub):
             f'<div><a class="btn primary" href="#">Book free session</a> <a class="btn" href="#" style="background:transparent;color:#fff;border-color:#fff">WhatsApp a counsellor</a></div></div>')
 
 TOOLS = {
- "med":("Med Predictor","Enter your NEET rank and see colleges with closing ranks, fees, state and type filters.","/tools/cutoff-explorer.html","med-predictor"),
- "stu":("Student Explorer","Your rank, category and course in. A personalised college list out.","/student-explorer/","student-explorer"),
- "rank":("Rank Predictor","Enter your NEET score and estimate your All India Rank before counselling opens.","/tools/rank-predictor.html","rank-predictor"),
- "col":("College Search","Search and compare medical colleges by state, course, fees and seats.","/tools/college-search.html","college-search"),
- "doc":("Documents Checklist","Answer 5 quick questions and get a personal list of every document you need.","/tools/documents-checklist.html","documents-checklist"),
- "br":("Branch Assessment","31 questions about your interests and strengths, then an AI report on your best-fit engineering branches.","/tools/branch-assessment/","branch-assessment")}
-TOOL_KINDS = {"home":["med","stu","rank","col","doc","br"],"med":["med","stu","rank","col","doc"],"eng":["br","doc"]}
+ "cm":("Cutoff Explorer (Medical)","Enter your NEET rank and see colleges with closing ranks, fees, state and type filters.","/tools/cutoff-explorer.html","med-predictor"),
+ "ce":("Cutoff Explorer (Engineering)","Round-wise opening and closing ranks for JoSAA, Maharashtra CAP and CSAB, with category, state and branch filters. Part of the student dashboard.","/student","student-cutoff-eng")}
+TOOL_KINDS = {"home":["cm","ce"],"med":["cm"],"eng":["ce"]}
 VIDEO_ID = "DM7i7CBk6dI"
 VIDEO = ('<div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/'+VIDEO_ID+'" title="How ASMI helps students win" loading="lazy" '
          'allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>')
@@ -81,12 +77,13 @@ def tools_block(kind):
     btns = "".join(f'<button class="{"on" if i==0 else ""}" data-k="{k}">{TOOLS[k][0]}</button>' for i,k in enumerate(keys))
     panels = "".join(
         f'<div class="prev" data-for="tp" data-k="{k}"{"" if i==0 else " hidden"}><img src="{B}/assets/tools/{TOOLS[k][3]}.jpg" alt="{TOOLS[k][0]} preview" loading="lazy">'
-        f'<div><h3>{TOOLS[k][0]}</h3><p>{TOOLS[k][1]}</p><a class="btn primary" href="{TOOLS[k][2]}">Open this tool</a><p style="font-size:13px;margin-top:10px">Live tool on the current site.</p></div></div>'
+        f'<div><h3>{TOOLS[k][0]}</h3><p>{TOOLS[k][1]}</p><a class="btn primary" href="{TOOLS[k][2]}">Open this tool</a><p style="font-size:13px;margin-top:10px">Preview of the live tool.</p></div></div>'
         for i,k in enumerate(keys))
-    extra = ('<p style="margin-top:14px">'+miss("Engineering cutoff explorer preview (student version sits behind login; send a screenshot or a test login)")+'</p>') if kind=="eng" else ""
+    extra = ('<p style="margin-top:14px">'+miss("Medical cutoff explorer preview: screenshot of the student-dashboard version (this shows the Med Predictor)")+'</p>') if kind in ("med","home") else ""
+    if len(keys)==1: btns=""
     return ('<div class="eyebrow">The ASMI admission tool</div><h2>See your colleges, cutoffs and choices in one place. Start free.</h2>'
-            '<p class="lead">These are our live tools today. Tap a tool to preview it.</p>'
-            '<div class="tabs" data-tabs="tp">'+btns+'</div>'+panels+extra+
+            '<p class="lead">The Cutoff Explorer in the student dashboard. Free to preview, full lists unlock with a plan.</p>'
+            +('<div class="tabs" data-tabs="tp">'+btns+'</div>' if btns else '')+panels+extra+
             '<p style="margin-top:22px"><a class="btn primary" href="'+B+'/rank-result/">Try it free</a> <a class="btn" href="https://www.youtube.com/watch?v='+VIDEO_ID+'" style="background:transparent;color:#fff;border-color:#fff">Watch the 60-sec video</a></p>')
 
 PLANS_STRIP = (
@@ -207,7 +204,7 @@ home += sec("Counselling process", '<h2>One counsellor. Official data. Every rou
  ("Personal preference list","Built for you and rebuilt every round."),("Forms filled and verified","MH State, MCC AIQ and open states. No errors, no rejections."),
  ("Allotment to reporting","Upgrade or lock, then we stay until you report to college.")]))
 home += sec("Product", tools_block("home"), "dark",
- "Live tools exist today: Cutoff Explorer, Rank Predictor, Documents Checklist. Product screenshot and 60-sec demo video still needed.")
+ "Showing the student-dashboard Cutoff Explorer only, as requested.")
 home += sec("Results", '<h2>Seats our students took, from AIIMS to IIT Bombay</h2>' + toppers(4) +
  '<h3 style="margin-top:26px">Colleges our students have joined</h3>' + joined() +
  '<div class="stats" style="gap:50px;margin-top:24px">'+"".join(f'<div class="stat"><b>{a}</b><span>{b}</span></div>' for a,b in (("50,000+","admissions guided"),("863","medical colleges mapped"),("8,600","engineering colleges mapped"),("2014","founded"),("6","branches")))+'</div>'
@@ -216,7 +213,7 @@ home += sec("Student stories", '<h2>In their own words</h2>' + VIDEO_TESTI +
  '<div class="tabs" style="margin-top:26px" data-tabs="hs"><button class="on" data-k="med">Medical students</button><button data-k="eng">Engineering students</button></div>'
  '<div data-for="hs" data-k="med">'+testi_cards(MED_TESTI)+'</div><div data-for="hs" data-k="eng" hidden>'+testi_cards(ENG_TESTI, True)+'</div>'
  '<p style="margin-top:14px"><a class="btn" href="'+B+'/success-stories/">See all success stories</a></p>', "",
- "Two YouTube shorts supplied (1 parent, 1 student). Which stream each belongs to was not stated.")
+ "Two YouTube shorts supplied (1 parent, 1 student), both Medical.")
 home += sec("Choose your situation", '<h2>Find your situation</h2>' + cards([
  "<h3>I just got my NEET result</h3><p>Rank to colleges, quotas, next dates.</p>","<h3>I'm a JEE or MHT-CET student</h3><p>JoSAA, CSAB and CAP in one plan.</p>",
  "<h3>I'm a parent and I want to understand</h3><p>Plain explanations, no jargon.</p>","<h3>My score is lower than I hoped</h3><p>Realistic options, including private, deemed and open states.</p>",
@@ -262,7 +259,7 @@ med += sec("Admission steps", '<h2>Your NEET admission, from rank to reporting, 
  ("Documents and forms","Every certificate checked and scanned. Registration and preference forms filled for each round."),("Final college list","Built on rank, budget, city and course, counsellor-verified."),("Every round to reporting","Full support until your seat is confirmed and documents are submitted.")])
  + '<div class="cards c3" style="margin-top:18px"><div class="card"><h3>For parents</h3><p>Parent WhatsApp group and separate sessions for parents\' questions.</p></div><div class="card"><h3>Defence families</h3><p>'+miss("Defence quota content")+'</p></div><div class="card"><h3>Families abroad (OCI/NRI)</h3><p>Eligibility and document verification, remote counselling by phone and Zoom.</p></div></div>', "mint")
 med += sec("Testimonials", '<h2>NEET toppers and families we counselled</h2>' + toppers(8)
- + '<div style="margin-top:24px">'+testi_cards(MED_TESTI)+'</div><div class="card hl" style="margin-top:18px"><h3>AIR 1, NEET 2023 (720/720): Varunchakravarti Bora</h3><p>&ldquo;After scoring 720 in NEET, I mistakenly chose only the All India Quota. I contacted Anish Sir, and with his excellent guidance, we reset the quota and added AIIMS Delhi. I advise all NEET aspirants to undergo proper counselling with ASMI Career when applying for Medical Admission.&rdquo;</p></div>'
+ + '<div style="margin-top:24px">'+testi_cards(MED_TESTI)+'</div><h3 style="margin-top:24px">Hear it from a parent and a student</h3>'+VIDEO_TESTI+'<div class="card hl" style="margin-top:18px"><h3>AIR 1, NEET 2023 (720/720): Varunchakravarti Bora</h3><p>&ldquo;After scoring 720 in NEET, I mistakenly chose only the All India Quota. I contacted Anish Sir, and with his excellent guidance, we reset the quota and added AIIMS Delhi. I advise all NEET aspirants to undergo proper counselling with ASMI Career when applying for Medical Admission.&rdquo;</p></div>'
  '<p style="margin-top:14px">'+miss("More video testimonials (medical-specific)")+' '+miss("Google review link and review count")+'</p>', "")
 med += sec("Packages", PLANS_STRIP, "mint")
 med += sec("Cutoffs", '<h2>MBBS cutoffs and college guides</h2><p class="lead">Closing ranks by state, category, quota and college type, from official counselling data.</p>' + cards([
@@ -287,7 +284,7 @@ eng += sec("Counselling routes", '<h2>JoSAA, CSAB and MHT-CET CAP counselling, p
  "<h3>JoSAA</h3><p>JEE Main and Advanced. IITs, NITs, IIITs and GFTIs. Rounds 1 to 6 tracked.</p>","<h3>CSAB special rounds</h3><p>Central Seat Allocation Board special rounds: who qualifies and what to do.</p>",
  "<h3>MHT-CET CAP</h3><p>Maharashtra state counselling with home state vs other state quota strategy.</p>","<h3>Other states and private</h3><p>KCET, TSEAMCET and 10+ state CETs; deemed, NRI and management quota.</p>"],"c4")
  + '<div class="cards c3" style="margin-top:18px"><div class="card"><h3>Freeze</h3><p>Lock the current allotted seat. No more upgrades.</p></div><div class="card"><h3>Float</h3><p>Keep the current seat, try for better options.</p></div><div class="card"><h3>Slide</h3><p>Upgrade only within the same institute.</p></div></div>', "ivory")
-eng += sec("Product", tools_block("eng"), "dark", "Live today: Branch Assessment (31 questions, AI report). JoSAA Cutoff Explorer, College Comparator and Rank Predictor show 'coming soon' on the live site.")
+eng += sec("Product", tools_block("eng"), "dark", "Showing the student-dashboard Cutoff Explorer only, as requested.")
 eng += sec("Preference list builder", '<div class="cards c2" style="align-items:center"><div><h2>Your preference list, built around what you want</h2><p>Some students want Computer Science anywhere. Some want COEP over any branch. Your counsellor ranks every choice by your priorities, your rank and cutoff trend.</p><a class="btn primary" href="#">Get my preference list</a></div>'
  '<table class="cmp"><tr><th>#</th><th>College and branch</th><th>Chance</th></tr><tr><td>1</td><td><span class="miss">sample row</span></td><td>Reach</td></tr><tr><td>2</td><td><span class="miss">sample row</span></td><td>Target</td></tr><tr><td>3</td><td><span class="miss">sample row</span></td><td>Target</td></tr><tr><td>4</td><td><span class="miss">sample row</span></td><td>Safe</td></tr></table></div>', "mint",
  "Real rows come from the cutoff data in a later phase.")
@@ -375,9 +372,8 @@ write("colleges", page("colleges","Colleges (preview) | ASMI Career","Preview of
 # ---------------- SUCCESS STORIES ----------------
 CUR[0]="success-stories"; _n[0]=0
 ss = sec("Intro", '<div class="eyebrow">Success stories</div><h1>Real students. Real ranks. Real colleges.</h1><p class="lead">From AIIMS Delhi to IIT Bombay, these are families who planned every round with ASMI.</p>' + STATS(("50,000+","admissions since 2014"),("AIR 1","NEET 2023, score 720"),("4.9","on Google")), "hero")
-ss += sec("Video stories", '<h2>Hear it from parents and students</h2>' + VIDEO_TESTI, "", "Two shorts supplied; stream (medical / engineering) not stated. More videos can be added here.")
 ss += sec("Stories by stream", '<div class="tabs" data-tabs="ss"><button class="on" data-k="med">Medical</button><button data-k="eng">Engineering</button></div>'
- '<div data-for="ss" data-k="med"><h2>NEET toppers and families</h2>'+toppers(8)
+ '<div data-for="ss" data-k="med"><h2>Hear it from a parent and a student</h2>'+VIDEO_TESTI+'<h2 style="margin-top:30px">NEET toppers and families</h2>'+toppers(8)
  +'<div class="card hl" style="margin:24px 0"><h3>AIR 1, NEET 2023 (720/720): Varunchakravarti Bora</h3><p>&ldquo;After scoring 720 in NEET, I mistakenly chose only the All India Quota. I contacted Anish Sir, and with his excellent guidance, we reset the quota and added AIIMS Delhi. I advise all NEET aspirants to undergo proper counselling with ASMI Career when applying for Medical Admission.&rdquo;</p></div>'
  + testi_cards(MED_TESTI)+'</div>'
  '<div data-for="ss" data-k="eng" hidden><h2>Students who got the branch they wanted</h2>'+testi_cards(ENG_TESTI, True)
