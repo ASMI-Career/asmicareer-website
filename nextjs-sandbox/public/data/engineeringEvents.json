@@ -74,7 +74,14 @@
     "tag": "EXAM DATE",
     "title": "JEE Main 2027 Session 1 — Examination",
     "date": "2027-01-28",
-    "dates": ["2027-01-20", "2027-01-21", "2027-01-22", "2027-01-23", "2027-01-24", "2027-01-28"],
+    "dates": [
+      "2027-01-20",
+      "2027-01-21",
+      "2027-01-22",
+      "2027-01-23",
+      "2027-01-24",
+      "2027-01-28"
+    ],
     "display_date": "20th, 21st, 22nd, 23rd, 24th & 28th January 2027",
     "link": "https://examinationservices.nic.in/JeeMaink2027/root/Home.aspx?enc=Ei4cajBkK1gZSfgr53ImFVj34FesvYg1WX45sPjGXBr/RK0fiT9U+NCx0+00pns5",
     "cta": "View Details",
@@ -267,5 +274,84 @@
     "cta": "View Notice",
     "pdf": "https://cetcell.mahacet.org/wp-content/uploads/2026/11/DATES-OF-COMMENCEMENT-OF-MAHA-CET-2027-16-NOV-2026.pdf",
     "category": "exam"
+  },
+  {
+    "type": "deadline",
+    "tag": "APPLICATION DEADLINE",
+    "title": "NMIMS NCET 2027 Phase 1 — Online Registration (B.Tech / MBA Tech)",
+    "date": "2027-02-15",
+    "display_date": "30th November 2026 – 15th February 2027",
+    "link": "https://www.nmims.edu",
+    "cta": "Apply Now",
+    "pdf": null,
+    "category": "exam",
+    "expiry_date": "2027-02-15T23:59:00"
+  },
+  {
+    "type": "exam",
+    "tag": "ADMIT CARD",
+    "title": "NMIMS NCET 2027 Phase 1 — Admit Card on Candidate Dashboard",
+    "date": "2027-02-26",
+    "display_date": "26th February 2027",
+    "link": "https://www.nmims.edu",
+    "cta": "View Details",
+    "pdf": null,
+    "category": "exam"
+  },
+  {
+    "type": "exam",
+    "tag": "EXAM DATE",
+    "title": "NMIMS NCET 2027 Phase 1 — Online Examination",
+    "date": "2027-03-26",
+    "display_date": "6th, 22nd & 26th March 2027",
+    "link": "https://www.nmims.edu",
+    "cta": "View Details",
+    "pdf": null,
+    "category": "exam"
+  },
+  {
+    "type": "general",
+    "tag": "COUNSELLING",
+    "title": "NMIMS NCET 2027 Phase 1 — Engineering Counselling (Call Letter 15th April)",
+    "date": "2027-04-29",
+    "display_date": "24th April (Indore / Hyderabad / Chandigarh / Ahmedabad) · 28th – 29th April 2027 (Mumbai)",
+    "link": "https://www.nmims.edu",
+    "cta": "View Details",
+    "pdf": null,
+    "category": "counselling"
+  },
+  {
+    "type": "deadline",
+    "tag": "APPLICATION DEADLINE",
+    "title": "NMIMS NCET 2027 Phase 2 — Online Registration (B.Tech / MBA Tech)",
+    "date": "2027-03-30",
+    "display_date": "16th February – 30th March 2027",
+    "link": "https://www.nmims.edu",
+    "cta": "Apply Now",
+    "pdf": null,
+    "category": "exam",
+    "expiry_date": "2027-03-30T23:59:00"
+  },
+  {
+    "type": "exam",
+    "tag": "EXAM DATE",
+    "title": "NMIMS NCET 2027 Phase 2 — Online Examination",
+    "date": "2027-05-17",
+    "display_date": "9th, 11th, 14th April · 9th, 15th & 17th May 2027",
+    "link": "https://www.nmims.edu",
+    "cta": "View Details",
+    "pdf": null,
+    "category": "exam"
+  },
+  {
+    "type": "general",
+    "tag": "COUNSELLING",
+    "title": "NMIMS NCET 2027 Phase 2 — Engineering Counselling (Call Letter 1st June)",
+    "date": "2027-06-19",
+    "display_date": "12th June (Indore / Hyderabad / Chandigarh / Ahmedabad) · 14th – 19th June 2027 (Mumbai)",
+    "link": "https://www.nmims.edu",
+    "cta": "View Details",
+    "pdf": null,
+    "category": "counselling"
   }
 ]
