@@ -51,7 +51,7 @@ export function selectDeadlines(events, { streamId, studentTracks, allTracks, ru
   const todayMidnight = new Date(); todayMidnight.setHours(0, 0, 0, 0);
   const mine = (studentTracks && studentTracks.length) ? studentTracks : allTracks;
   const isExpired = (ev) => {
-    if (rules.keepPastResults && ev.title && ev.title.toLowerCase().includes('result')) return false;
+    if (rules.keepPastResults && !ev.expiry_date && ev.title && ev.title.toLowerCase().includes('result')) return false;   // same as the news pages: an explicit expiry_date ends it
     const raw = (rules.useExpiryDate && ev.expiry_date) || lastDay(ev);
     // new Date("YYYY-MM-DD") is midnight UTC, so for anyone behind UTC an event dated today looked expired. Engineering (extraFields)
     // reads a date-only value as a LOCAL date; every other stream keeps the original behaviour exactly.
