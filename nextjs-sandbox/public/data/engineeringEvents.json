@@ -277,8 +277,10 @@
   },
   {
     "type": "deadline",
+    "stream": "engineering",
+    "exam": "NMIMS NCET",
     "tag": "APPLICATION DEADLINE",
-    "title": "NMIMS NCET 2027 Phase 1 — Online Registration (B.Tech / MBA Tech)",
+    "title": "NMIMS NCET 2027 Phase 1 — Last Date for Online Registration (B.Tech / MBA Tech)",
     "date": "2027-02-15",
     "display_date": "30th November 2026 – 15th February 2027",
     "link": "https://ncet.nmims.edu/",
@@ -289,6 +291,8 @@
   },
   {
     "type": "exam",
+    "stream": "engineering",
+    "exam": "NMIMS NCET",
     "tag": "ADMIT CARD",
     "title": "NMIMS NCET 2027 Phase 1 — Admit Card on Candidate Dashboard",
     "date": "2027-02-26",
@@ -300,6 +304,8 @@
   },
   {
     "type": "exam",
+    "stream": "engineering",
+    "exam": "NMIMS NCET",
     "tag": "EXAM DATE",
     "title": "NMIMS NCET 2027 Phase 1 — Online Examination",
     "date": "2027-03-26",
@@ -307,10 +313,17 @@
     "link": "https://ncet.nmims.edu/",
     "cta": "View Details",
     "pdf": "https://nmims.edu/docs/2027/NPAT_NCET_MST_NLAT-2027.pdf",
-    "category": "exam"
+    "category": "exam",
+    "dates": [
+      "2027-03-06",
+      "2027-03-22",
+      "2027-03-26"
+    ]
   },
   {
     "type": "general",
+    "stream": "engineering",
+    "exam": "NMIMS NCET",
     "tag": "COUNSELLING",
     "title": "NMIMS NCET 2027 Phase 1 — Engineering Counselling (Call Letter 15th April)",
     "date": "2027-04-29",
@@ -318,12 +331,19 @@
     "link": "https://ncet.nmims.edu/",
     "cta": "View Details",
     "pdf": "https://nmims.edu/docs/2027/NPAT_NCET_MST_NLAT-2027.pdf",
-    "category": "counselling"
+    "category": "counselling",
+    "dates": [
+      "2027-04-24",
+      "2027-04-28",
+      "2027-04-29"
+    ]
   },
   {
     "type": "deadline",
+    "stream": "engineering",
+    "exam": "NMIMS NCET",
     "tag": "APPLICATION DEADLINE",
-    "title": "NMIMS NCET 2027 Phase 2 — Online Registration (B.Tech / MBA Tech)",
+    "title": "NMIMS NCET 2027 Phase 2 — Last Date for Online Registration (B.Tech / MBA Tech)",
     "date": "2027-03-30",
     "display_date": "16th February – 30th March 2027",
     "link": "https://ncet.nmims.edu/",
@@ -334,6 +354,8 @@
   },
   {
     "type": "exam",
+    "stream": "engineering",
+    "exam": "NMIMS NCET",
     "tag": "EXAM DATE",
     "title": "NMIMS NCET 2027 Phase 2 — Online Examination",
     "date": "2027-05-17",
@@ -341,10 +363,20 @@
     "link": "https://ncet.nmims.edu/",
     "cta": "View Details",
     "pdf": "https://nmims.edu/docs/2027/NPAT_NCET_MST_NLAT-2027.pdf",
-    "category": "exam"
+    "category": "exam",
+    "dates": [
+      "2027-04-09",
+      "2027-04-11",
+      "2027-04-14",
+      "2027-05-09",
+      "2027-05-15",
+      "2027-05-17"
+    ]
   },
   {
     "type": "general",
+    "stream": "engineering",
+    "exam": "NMIMS NCET",
     "tag": "COUNSELLING",
     "title": "NMIMS NCET 2027 Phase 2 — Engineering Counselling (Call Letter 1st June)",
     "date": "2027-06-19",
@@ -352,6 +384,15 @@
     "link": "https://ncet.nmims.edu/",
     "cta": "View Details",
     "pdf": "https://nmims.edu/docs/2027/NPAT_NCET_MST_NLAT-2027.pdf",
-    "category": "counselling"
+    "category": "counselling",
+    "dates": [
+      "2027-06-12",
+      "2027-06-14",
+      "2027-06-15",
+      "2027-06-16",
+      "2027-06-17",
+      "2027-06-18",
+      "2027-06-19"
+    ]
   }
 ]
