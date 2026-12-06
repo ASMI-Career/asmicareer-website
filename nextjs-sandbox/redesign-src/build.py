@@ -79,7 +79,8 @@ CATM='<option value="OPEN">Open</option><option value="OBC">OBC</option><option 
 def flow_med():
     return ('<div class="tflow" id="flow-med"><form class="tin tform">'
  +fld("NEET score (out of 720)",'<input name="score" type="number" min="0" max="720" placeholder="e.g. 620" required>')
- +fld("Category",'<select name="cat">'+CATM+'</select>')
+ +fld("Home state",'<select name="state"><option value="MH">Maharashtra</option><option value="OTHER">Other state</option></select>')
+ +fld("Category",'<select name="cat">'+CATM+'<option value="SEBC">SEBC (Maratha)</option><option value="VJ">VJ</option><option value="NT1">NT-1</option><option value="NT2">NT-2</option><option value="NT3">NT-3</option></select>')
  +fld("Total 5-year budget (private or deemed)",'<select name="bud"><option value="30">Up to 30 lakh</option><option value="60" selected>Up to 60 lakh</option><option value="100">Up to 1 crore</option><option value="150">Up to 1.5 crore</option></select>')
  +'<button class="btn primary" type="submit">Show my chances</button></form><div class="tout"></div></div>')
 def flow_eng():
@@ -93,7 +94,7 @@ def flow_eng():
 FLOWS={"cm":flow_med,"ce":flow_eng}
 
 LAB = {"cm":"Medical (NEET score)","ce":"Engineering (JEE rank)"}
-NOTES = {"med":"Medical flow: State quota (incl. Maharashtra) and private management seat cutoffs, needed to count all real options",
+NOTES = {"med":"Medical flow: other states' quota and private management seat cutoffs (Maharashtra state quota is now included)",
          "eng":"Engineering flow: MHT-CET CAP, NIT home-state and private college cutoffs (draft uses JoSAA All India + NIT Other-State only)",
          "home":"Tool flows: state quota / private seats (medical) and MHT-CET CAP / home-state (engineering) not yet in the data"}
 def flow_section(kind):
@@ -541,7 +542,7 @@ tl += sec("Medical flow", '<div data-for="tl" data-k="med"><div class="tflow" id
  +fld("Category",'<select name="cat">'+CATM+'</select>')
  +fld("Total 5-year budget (private or deemed)",'<select name="bud"><option value="30">Up to 30 lakh</option><option value="60" selected>Up to 60 lakh</option><option value="100">Up to 1 crore</option><option value="150">Up to 1.5 crore</option></select>')
  +'<button class="btn primary" type="submit">Show my chances</button></form><div class="tout"></div></div>'
- '<p style="margin-top:14px">'+miss("Medical flow: State quota (incl. Maharashtra) and private management seat cutoffs, needed to count all real options")+' '+miss("Medical flow: category-wise rank tables (the score-to-rank table is for the General merit list)")+'</p></div>'
+ '<p style="margin-top:14px">'+miss("Medical flow: other states' quota and private management seat cutoffs (Maharashtra state quota is now included)")+' '+miss("Medical flow: category-wise rank tables (the score-to-rank table is for the General merit list)")+'</p></div>'
  '<div data-for="tl" data-k="eng" hidden><div class="tflow" id="flow-eng"><form class="tin tform">'
  +fld("Exam",'<select name="exam"><option value="main">JEE Main (NITs, IIITs, GFTIs)</option><option value="adv">JEE Advanced (IITs)</option></select>')
  +fld("Rank (CRL for Open, category rank otherwise)",'<input name="rank" type="number" min="1" placeholder="e.g. 25000" required>')

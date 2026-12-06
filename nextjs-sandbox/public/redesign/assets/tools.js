@@ -18,7 +18,7 @@ if(med){var out=med.querySelector('.tout'),st={};
  function fail(box,err){med._err=err;clear(box);box.appendChild(el('p','terr','Could not load the cutoff data ('+(err&&err.message?err.message:err)+'). Please refresh; if this stays, tell the ASMI web team.'))}
  med.querySelector('form').onsubmit=function(e){e.preventDefault();if(med._err){fail(out,med._err);return}clear(out);out.appendChild(el('p',null,'Loading cutoff data...'))};
  Promise.all([get('/data/neet_2026_rank_score.json'),get('/data/closing_ranks_2025.json'),get('/data/colleges.json')]).then(function(r){
- var table=r[0],mcc=r[1].MCC,cols=r[2];
+ var table=r[0],mcc=r[1].MCC,mh=r[1].MH,cols=r[2];
  function air(score){/* table rows: [rank,score] sorted by score desc; interpolate */
   var t=table,i;for(i=0;i<t.length;i++){if(t[i][1]<=score)break}
   if(i===0)return t[0][0];if(i>=t.length)return t[t.length-1][0];
@@ -31,13 +31,17 @@ if(med){var out=med.querySelector('.tout'),st={};
   var head=el('div','tcard');head.appendChild(el('small',null,'Your estimated All India Rank'));head.appendChild(el('b','big','~'+n(lo)+' to '+n(hi)));
   head.appendChild(el('p',null,'Estimated from the 2026 score-to-rank table (central value about '+n(rk)+'). The real rank depends on the paper\'s difficulty, so treat this as a range.'));out.appendChild(head);
   var tot=0,best=null,box=el('div','tcard');box.appendChild(el('h3',null,'Your chances by college type'));
-  groups.forEach(function(g){var rows=mcc.filter(function(x){return g[1].indexOf(x.institution_type)>-1&&x.category===cat&&x.closing_rank});
+  var isMH=med.querySelector('[name=state]').value==='MH';
+  var mccCat={SEBC:'OPEN',VJ:'OBC',NT1:'OBC',NT2:'OBC',NT3:'OBC'}[cat]||cat;
+  var gl=groups.map(function(g){return{label:g[0],src:mcc,key:'institution_type',vals:g[1],cat:mccCat}});
+  if(isMH){gl.push({label:'Maharashtra Govt MBBS (state quota)',src:mh,key:'quota',vals:['GOVT_MBBS'],cat:cat});gl.push({label:'Maharashtra Private MBBS (state quota)',src:mh,key:'quota',vals:['PRIVATE_MBBS'],cat:cat});gl.push({label:'Maharashtra BDS (state quota)',src:mh,key:'quota',vals:['GOVT_BDS','PRIVATE_BDS'],cat:cat})}
+  gl.forEach(function(g){var rows=g.src.filter(function(x){return g.vals.indexOf(x[g.key])>-1&&x.category===g.cat&&x.closing_rank});
    var hiC=rows.filter(function(x){return hi<=x.closing_rank}),mid=rows.filter(function(x){return rk<=x.closing_rank&&hi>x.closing_rank}),lw=rows.filter(function(x){return rk>x.closing_rank&&lo<=x.closing_rank*1.25});
    var pct=rows.length?Math.round(100*(hiC.length+mid.length*0.5)/rows.length):0;tot+=hiC.length+mid.length;
    var lvl=hiC.length>=3?'High':(hiC.length+mid.length>0?'Medium':(lw.length?'Low':'Very low'));
-   box.appendChild(bar(g[0],Math.max(pct,4),lvl==='High'?'g':(lvl==='Medium'?'a':'r'),lvl+' · '+(hiC.length+mid.length)+' options'));
-   if(!best&&hiC.length)best=g[0]});
-  box.appendChild(el('p','tnote','Counts are 2025 closing ranks in MCC All India counselling for '+cat+' category. State-quota seats (including Maharashtra) and private management seats are not counted here, so your real options are usually more.'));out.appendChild(box);
+   box.appendChild(bar(g.label,Math.max(pct,4),lvl==='High'?'g':(lvl==='Medium'?'a':'r'),lvl+' · '+(hiC.length+mid.length)+' options'));
+   if(!best&&hiC.length)best=g.label});
+  box.appendChild(el('p','tnote','Counts use 2025 closing ranks: MCC All India counselling for the '+mccCat+' category'+(mccCat!==cat?' (the nearest central category to '+cat+')':'')+(isMH?', plus Maharashtra state-quota rounds for '+cat+' (all-India-rank basis)':'. Choose Maharashtra as home state to add the Maharashtra state quota')+'. Other states\' quotas and private management seats are not counted, so your real options are usually more.'));out.appendChild(box);
   var fit=cols.filter(function(c){return c.annual_fees&&c.annual_fees*4.5<=bud*100000&&(c.type==='Private'||c.type==='Deemed')});
   var bc=el('div','tcard');bc.appendChild(el('h3',null,'Within your budget of '+lakh(bud*100000)));
   bc.appendChild(el('p',null,fit.length+' private and deemed colleges have a 5-year tuition (about 4.5 years of annual fees) within this budget.'));
