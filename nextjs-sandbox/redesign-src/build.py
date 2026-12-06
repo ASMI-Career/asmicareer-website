@@ -297,7 +297,7 @@ med += sec("Testimonials", '<h2>NEET toppers and families we counselled</h2>' + 
  '<p style="margin-top:14px">'+miss("More video testimonials (medical-specific)")+' '+miss("Google review link and review count")+'</p>', "")
 med += sec("Packages", PLANS_STRIP, "mint")
 med += sec("Cutoffs", '<h2>MBBS cutoffs and college guides</h2><p class="lead">Closing ranks by state, category, quota and college type, from official counselling data.</p>' + cards([
- "<a href='/tools/cutoff-explorer'>MBBS Cutoff Explorer (2025 data)</a>","<a href='/tools/rank-predictor/'>NEET Rank Predictor</a>","<a href='/medical/colleges'>Medical colleges directory</a>","<a href='/mcc-cutoff'>MCC All India quota cutoffs</a>","<a href='/mcc-seat-matrix'>MCC seat matrix</a>","<a href='/mcc-rank-allotment'>Rank-wise allotments</a>","<a href='/tools/documents-checklist/'>Documents checklist</a>","<a href='"+TOOL_LINKS["book"]+"'>Cutoff booklet (PDF)</a>"],"c4"),"",
+ "<a href='/tools/cutoff-explorer'>MBBS Cutoff Explorer</a>","<a href='/tools/rank-predictor/'>NEET Rank Predictor</a>","<a href='/medical/colleges'>Medical colleges directory</a>","<a href='/mcc-cutoff'>MCC All India quota cutoffs</a>","<a href='/mcc-seat-matrix'>MCC seat matrix</a>","<a href='/mcc-rank-allotment'>Rank-wise allotments</a>","<a href='/tools/documents-checklist/'>Documents checklist</a>","<a href='"+TOOL_LINKS["book"]+"'>Cutoff booklet (PDF)</a>"],"c4"),"",
  "These link to the live tools. Individual SEO pages (e.g. 'AIIMS cutoff') do not exist yet.")
 med += sec("FAQs", '<h2>NEET counselling FAQs</h2>' + faq(MED_FAQ), "mint")
 med += sec("Closing CTA", cta_band("Got your NEET rank? Let's plan your rounds before registration opens.","Free 30-minute session with a medical counsellor. No payment, no obligation."), "dark")
@@ -493,7 +493,7 @@ def kvs(items): return '<div class="kv">'+"".join(f'<div><b>{a}</b><span>{b}</sp
 # Medical: Maulana Azad Medical College
 CUR[0]="college: MAMC"; _n[0]=0
 _med=_find(_load("colleges.json"),"maulana-azad-medical-college-new-delhi")
-_mc=next(c for c in _load("cutoffs/MCC/2025/GOVT_MBBS/OPEN.json")["colleges"] if c["code"]==_med["cutoff_mcc_code"])
+_mc=next(c for c in _load("cutoffs/MCC/2026/GOVT_MBBS/OPEN.json")["colleges"] if c["code"]==_med["cutoff_mcc_code"])
 _rows=""
 for rn,v in _mc["rounds"].items():
     _rows+=f'<tr><td>{rn}</td><td>{v["Intake"] if v["Intake"] else "-"}</td><td>{"{:,}".format(v["AIR"]) if v["AIR"] else "-"}</td></tr>'
@@ -501,11 +501,11 @@ md = sec("Hero", f'<div class="grid"><div><div class="eyebrow">Medical &middot; 
  +kvs([(str(_med["seats"]),"MBBS seats"),("₹{:,}".format(_med["annual_fees"])+"/yr","Annual fees"),("#"+str(_med["nirf_rank"]),"NIRF rank"),(str(_med["established_year"]),"Established"),("5.0 / 5","ASMI pulse score")])
  +f'<p style="margin-top:16px"><a class="btn primary" href="{B}/rank-result/">Check my chances here</a> <a class="btn" href="{_med["google_location"]}">Directions</a></p></div>'
  f'<div><img src="/images/colleges/{_med["slug"]}.jpg" alt="{_med["name"]}" fetchpriority="high"></div></div>', "dhero",
- "Medical college detail in the new design. Content from the live medical college page and the 2025 MCC cutoff file. Other colleges would use the same template.")
+ "Medical college detail in the new design. Content from the live medical college page and the 2026 MCC cutoff file. Other colleges would use the same template.")
 md += sec("At a glance", '<h2>What you should know</h2>'+kvs([(str(_med["hospital_beds"]),"Hospital beds"),("{:,}".format(_med["opd_daily"]),"Daily OPD patients"),(f'{_med["bond_years"]} year / ₹15 lakh',"Service bond"),(_med["hostel_available"],"Hostel"),(_med["pg_courses_availability"],"PG courses available"),(_med["affiliated_university"],"Affiliated to")])
  +'<div class="cards c2" style="margin-top:20px"><div class="card"><h3>Attached hospitals</h3><p>'+_med["attached_hospital"]+'</p></div><div class="card"><h3>Getting there</h3><p>'+_med["nearby_airport"]+'<br>'+_med["nearby_railway_station"]+'</p></div></div>', "")
-md += sec("Cutoffs", '<h2>2025 MCC AIQ cutoff: Government MBBS, Open category</h2><p class="lead">Closing All India Rank by round. Lower is harder.</p><table class="ctbl"><tr><th>Round</th><th>Seats in round</th><th>Closing AIR</th></tr>'+_rows+'</table>'
- '<p style="margin-top:12px;font-size:14px">Source: MCC 2025 round-wise data in our cutoff files. For State, OBC, SC/ST, EWS and PwD ranks, use the full cutoff tool.</p>'
+md += sec("Cutoffs", '<h2>2026 MCC AIQ cutoff: Government MBBS, Open category</h2><p class="lead">Closing All India Rank by round. Lower is harder.</p><table class="ctbl"><tr><th>Round</th><th>Seats in round</th><th>Closing AIR</th></tr>'+_rows+'</table>'
+ '<p style="margin-top:12px;font-size:14px">Source: MCC 2026 round-wise data in our cutoff files. For State, OBC, SC/ST, EWS and PwD ranks, use the full cutoff tool.</p>'
  '<p><a class="btn primary" href="/tools/cutoff-explorer.html">Open full Cutoff Explorer</a></p>', "mint")
 md += sec("ASMI view", '<h2>ASMI view</h2><div class="cards c2"><div class="card"><h3>ASMI recommended</h3><p>Pulse score 5.0 out of 5. One of the most sought-after government seats in India.</p></div><div class="card"><h3>Contact</h3><p>'+_med["contact_phone"]+'<br>'+_med["contact_email"]+'<br><a href="'+_med["website"]+'">'+_med["website"]+'</a></p></div></div>'
  '<p style="margin-top:14px">'+miss("MAMC: ASMI verdict / written review (field is empty in the data)")+' '+miss("MAMC: eligibility, documents and stray-round notes from the live page, if wanted here")+'</p>', "")
@@ -515,7 +515,7 @@ write("college/"+_med["slug"], page("college/"+_med["slug"],_med["name"]+" (prev
 # Engineering: IIT Bombay
 CUR[0]="college: IIT Bombay"; _n[0]=0
 _eng=_find(_load("engineering-colleges.json"),"iit-bombay")
-_ec=[c for c in _load("cutoffs/JOSAA/2025/all-india/OPEN/all.json")["colleges"] if "Bombay" in c["name"] and "Indian Institute of Technology" in c["name"]]
+_ec=[c for c in _load("cutoffs/JOSAA/2026/all-india/OPEN/all.json")["colleges"] if "Bombay" in c["name"] and "Indian Institute of Technology" in c["name"]]
 def _last(c):
     r=[(k,v) for k,v in c["rounds"].items() if v.get("AIR")]
     return r[-1][1] if r else {}
@@ -526,15 +526,15 @@ ed = sec("Hero", f'<div class="grid"><div><div class="eyebrow">Engineering &midd
  +f'<p style="margin-top:16px"><a class="btn primary" href="{B}/rank-result/">Check my chances here</a></p></div>'
  f'<div class="card"><h3>Photo</h3><p>No photo in the engineering directory data.</p><p style="margin-top:8px">'+miss("IIT Bombay: campus photo")+'</p></div></div>', "dhero",
  "Engineering college detail in the new design. The engineering directory data is thinner than medical (no photo, address or description), so several blocks are flagged as missing.")
-ed += sec("Cutoffs", '<h2>2025 JoSAA closing ranks: All India, Open category, gender-neutral</h2><p class="lead">Final round opening and closing JEE Advanced rank for the 12 most competitive programmes (of '+str(len(_ec))+' at this institute).</p><table class="ctbl"><tr><th>Programme</th><th>Opening rank</th><th>Closing rank</th></tr>'+_er+'</table>'
- '<p style="margin-top:12px;font-size:14px">Source: JoSAA 2025 round-wise data in our cutoff files. Other categories, quotas and female-only seats are in the Cutoff Explorer.</p><p><a class="btn primary" href="/student">Open Cutoff Explorer</a></p>', "mint")
+ed += sec("Cutoffs", '<h2>2026 JoSAA closing ranks: All India, Open category, gender-neutral</h2><p class="lead">Final round opening and closing JEE Advanced rank for the 12 most competitive programmes (of '+str(len(_ec))+' at this institute).</p><table class="ctbl"><tr><th>Programme</th><th>Opening rank</th><th>Closing rank</th></tr>'+_er+'</table>'
+ '<p style="margin-top:12px;font-size:14px">Source: JoSAA 2026 round-wise data in our cutoff files. Other categories, quotas and female-only seats are in the Cutoff Explorer.</p><p><a class="btn primary" href="/student">Open Cutoff Explorer</a></p>', "mint")
 ed += sec("About the institute", '<h2>About the institute</h2><p style="margin-top:6px">'+miss("IIT Bombay: description, campus, hostel, placements and fee break-up (live engineering detail page has these for some colleges, not in the directory feed)")+' '+miss("IIT Bombay: address, website, nearest airport and railway")+' '+miss("IIT Bombay: ASMI verdict / written review")+'</p>', "")
 ed += sec("Closing CTA", cta_band("Think your JEE Advanced rank fits?","A counsellor will map your rank to every branch and round, free for the first session."), "dark")
 write("college/iit-bombay", page("college/iit-bombay","IIT Bombay (preview) | ASMI Career","College detail preview.", ed, "col"))
 
 # ---------------- TOOLS (flow mock-ups) ----------------
 CUR[0]="tools"; _n[0]=0
-tl = sec("Hero", '<div class="eyebrow">Free admission tools</div><h1>Know where you stand in 60 seconds</h1><p class="lead">Two short flows built on our 2025 cutoff data. Medical starts from your score. Engineering starts from your rank, because the real question is college versus branch.</p>'
+tl = sec("Hero", '<div class="eyebrow">Free admission tools</div><h1>Know where you stand in 60 seconds</h1><p class="lead">Two short flows built on our 2026 cutoff data. Medical starts from your score. Engineering starts from your rank, because the real question is college versus branch.</p>'
  '<div class="tabs" data-tabs="tl"><button class="on" data-k="med">Medical (NEET)</button><button data-k="eng">Engineering (JEE)</button></div>', "hero",
  "Clickable mock-ups using real data, calculated in the browser. The report gate does not send anything. Flow logic is a first draft for your review.")
 tl += sec("Medical flow", '<div data-for="tl" data-k="med"><div class="tflow" id="flow-med"><form class="tin tform">'

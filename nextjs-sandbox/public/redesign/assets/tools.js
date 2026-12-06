@@ -1,4 +1,4 @@
-/* ASMI tool flow mock-ups: real 2025 data, all calculation in the browser. Sample flow only. */
+/* ASMI tool flow mock-ups: real 2026 data, all calculation in the browser. Sample flow only. */
 (function(){
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.json()})}
@@ -17,8 +17,8 @@ var med=document.getElementById('flow-med');
 if(med){var out=med.querySelector('.tout'),st={};
  function fail(box,err){med._err=err;clear(box);box.appendChild(el('p','terr','Could not load the cutoff data ('+(err&&err.message?err.message:err)+'). Please refresh; if this stays, tell the ASMI web team.'))}
  med.querySelector('form').onsubmit=function(e){e.preventDefault();if(med._err){fail(out,med._err);return}clear(out);out.appendChild(el('p',null,'Loading cutoff data...'))};
- Promise.all([get('/data/neet_2026_rank_score.json'),get('/data/closing_ranks_2025.json'),get('/data/colleges.json')]).then(function(r){
- var table=r[0],mcc=r[1].MCC,mh=r[1].MH,cols=r[2];
+ Promise.all([get('/data/neet_2026_rank_score.json'),get('/redesign/assets/data/medical-2026.json'),get('/data/colleges.json')]).then(function(r){
+ var table=r[0],mcc=r[1].mcc,mh=r[1].mh,cols=r[2];
  function air(score){/* table rows: [rank,score] sorted by score desc; interpolate */
   var t=table,i;for(i=0;i<t.length;i++){if(t[i][1]<=score)break}
   if(i===0)return t[0][0];if(i>=t.length)return t[t.length-1][0];
@@ -33,15 +33,15 @@ if(med){var out=med.querySelector('.tout'),st={};
   var tot=0,best=null,box=el('div','tcard');box.appendChild(el('h3',null,'Your chances by college type'));
   var isMH=med.querySelector('[name=state]').value==='MH';
   var mccCat={SEBC:'OPEN',VJ:'OBC',NT1:'OBC',NT2:'OBC',NT3:'OBC'}[cat]||cat;
-  var gl=groups.map(function(g){return{label:g[0],src:mcc,key:'institution_type',vals:g[1],cat:mccCat}});
+  var gl=groups.map(function(g){return{label:g[0],src:mcc,key:'inst',vals:g[1],cat:g[0].indexOf('Deemed')===0?'OPEN':mccCat}});
   if(isMH){gl.push({label:'Maharashtra Govt MBBS (state quota)',src:mh,key:'quota',vals:['GOVT_MBBS'],cat:cat});gl.push({label:'Maharashtra Private MBBS (state quota)',src:mh,key:'quota',vals:['PRIVATE_MBBS'],cat:cat});gl.push({label:'Maharashtra BDS (state quota)',src:mh,key:'quota',vals:['GOVT_BDS','PRIVATE_BDS'],cat:cat})}
-  gl.forEach(function(g){var rows=g.src.filter(function(x){return g.vals.indexOf(x[g.key])>-1&&x.category===g.cat&&x.closing_rank});
-   var hiC=rows.filter(function(x){return hi<=x.closing_rank}),mid=rows.filter(function(x){return rk<=x.closing_rank&&hi>x.closing_rank}),lw=rows.filter(function(x){return rk>x.closing_rank&&lo<=x.closing_rank*1.25});
+  gl.forEach(function(g){var rows=g.src.filter(function(x){return g.vals.indexOf(x[g.key])>-1&&x.cat===g.cat&&x.close});
+   var hiC=rows.filter(function(x){return hi<=x.close}),mid=rows.filter(function(x){return rk<=x.close&&hi>x.close}),lw=rows.filter(function(x){return rk>x.close&&lo<=x.close*1.25});
    var pct=rows.length?Math.round(100*(hiC.length+mid.length*0.5)/rows.length):0;tot+=hiC.length+mid.length;
    var lvl=hiC.length>=3?'High':(hiC.length+mid.length>0?'Medium':(lw.length?'Low':'Very low'));
    box.appendChild(bar(g.label,Math.max(pct,4),lvl==='High'?'g':(lvl==='Medium'?'a':'r'),lvl+' · '+(hiC.length+mid.length)+' options'));
    if(!best&&hiC.length)best=g.label});
-  box.appendChild(el('p','tnote','Counts use 2025 closing ranks: MCC All India counselling for the '+mccCat+' category'+(mccCat!==cat?' (the nearest central category to '+cat+')':'')+(isMH?', plus Maharashtra state-quota rounds for '+cat+' (all-India-rank basis)':'. Choose Maharashtra as home state to add the Maharashtra state quota')+'. Other states\' quotas and private management seats are not counted, so your real options are usually more.'));out.appendChild(box);
+  box.appendChild(el('p','tnote','Counts use 2026 closing ranks: MCC All India counselling for the '+mccCat+' category'+(mccCat!==cat?' (the nearest central category to '+cat+')':'')+(isMH?', plus Maharashtra state-quota rounds for '+cat+' (all-India-rank basis)':'. Choose Maharashtra as home state to add the Maharashtra state quota')+'. Other states\' quotas and private management seats are not counted, so your real options are usually more.'));out.appendChild(box);
   var fit=cols.filter(function(c){return c.annual_fees&&c.annual_fees*4.5<=bud*100000&&(c.type==='Private'||c.type==='Deemed')});
   var bc=el('div','tcard');bc.appendChild(el('h3',null,'Within your budget of '+lakh(bud*100000)));
   bc.appendChild(el('p',null,fit.length+' private and deemed colleges have a 5-year tuition (about 4.5 years of annual fees) within this budget.'));
@@ -57,7 +57,7 @@ var eng=document.getElementById('flow-eng');
 if(eng){var eo=eng.querySelector('.tout');
  function failE(err){eng._err=err;clear(eo);eo.appendChild(el('p','terr','Could not load the cutoff data ('+(err&&err.message?err.message:err)+'). Please refresh; if this stays, tell the ASMI web team.'))}
  eng.querySelector('form').onsubmit=function(e){e.preventDefault();if(eng._err){failE(eng._err);return}clear(eo);eo.appendChild(el('p',null,'Loading cutoff data...'))};
- Promise.all([get('/data/branchFamilies.json')].concat(['OPEN','EWS','OBC-NCL','SC','ST'].map(function(c){return get('/data/cutoffs/JOSAA/2025/all-india/'+c+'/all.json')}),['OPEN','EWS','OBC-NCL','SC','ST'].map(function(c){return get('/data/cutoffs/JOSAA/2025/other-state/'+c+'/all.json')}))).then(function(r){
+ Promise.all([get('/data/branchFamilies.json')].concat(['OPEN','EWS','OBC-NCL','SC','ST'].map(function(c){return get('/data/cutoffs/JOSAA/2026/all-india/'+c+'/all.json')}),['OPEN','EWS','OBC-NCL','SC','ST'].map(function(c){return get('/data/cutoffs/JOSAA/2026/other-state/'+c+'/all.json')}))).then(function(r){
  var fam=r[0],data={},cats=['OPEN','EWS','OBC-NCL','SC','ST'];cats.forEach(function(c,i){var os=r[6+i].colleges.filter(function(x){return x.type==='NIT'});data[c]={colleges:r[1+i].colleges.concat(os)}});
  var fs=eng.querySelector('[name=fam]');fam.forEach(function(f){var o=el('option',null,f.label);o.value=f.id;fs.appendChild(o)});
  function famOf(p){var s=p.toLowerCase();for(var i=0;i<fam.length;i++){var f=fam[i];if(f.id==='others')continue;for(var k=0;k<f.keywords.length;k++){if(s.indexOf(f.keywords[k])>-1)return f.id}}return'others'}
@@ -67,11 +67,11 @@ if(eng){var eo=eng.querySelector('.tout');
   var exam=eng.querySelector('[name=exam]').value,rank=+eng.querySelector('[name=rank]').value,cat=eng.querySelector('[name=cat]').value,pri=eng.querySelector('[name=pri]').value,fid=fs.value;
   clear(eo);if(!(rank>0)){eo.appendChild(el('p','terr','Enter your rank.'));return}
   var list=data[cat].colleges.map(function(c){return{inst:c.name,prog:short(c.program),type:c.type,close:close(c),fam:famOf(c.program)}}).filter(function(x){return x.close>=rank&&(exam==='adv'?x.type==='IIT':x.type!=='IIT')});
-  var head=el('div','tcard');head.appendChild(el('small',null,'Seats open to you in 2025 (IIT/IIIT/GFTI All India quota, plus NITs as an out-of-state candidate, '+cat+')'));head.appendChild(el('b','big',n(list.length)+' programmes'));
+  var head=el('div','tcard');head.appendChild(el('small',null,'Seats open to you in 2026 (IIT/IIIT/GFTI All India quota, plus NITs as an out-of-state candidate, '+cat+')'));head.appendChild(el('b','big',n(list.length)+' programmes'));
   head.appendChild(el('p',null,'At '+n(list.length?new Set(list.map(function(x){return x.inst})).size:0)+' institutes. You will almost certainly get an engineering seat. The real decision is where and which branch.'));eo.appendChild(head);
-  if(!list.length){eo.appendChild(el('p','terr','No All India seats matched in 2025 data. State quota, home-state and private colleges would still apply; a counsellor can map them.'));return}
+  if(!list.length){eo.appendChild(el('p','terr','No All India seats matched in 2026 data. State quota, home-state and private colleges would still apply; a counsellor can map them.'));return}
   var byBrand=list.slice().sort(function(a,b){return a.close-b.close}),byFam=list.filter(function(x){return x.fam===fid}).sort(function(a,b){return a.close-b.close});
-  function card(t,sub,x,note){var c=el('div','card');c.appendChild(el('small',null,t));c.appendChild(el('h3',null,x?x.inst:'None in your range'));c.appendChild(el('p',null,x?x.prog:sub));if(x)c.appendChild(el('p','tnote','Closed at rank '+n(x.close)+' in the last JoSAA round. '+note));return c}
+  function card(t,sub,x,note){var c=el('div','card');c.appendChild(el('small',null,t));c.appendChild(el('h3',null,x?x.inst:'None in your range'));c.appendChild(el('p',null,x?x.prog:sub));if(x)c.appendChild(el('p','tnote','Closed at rank '+n(x.close)+' in the last round with data. '+note));return c}
   var g=el('div','cards c2');var famL=fam.filter(function(f){return f.id===fid})[0].label.split(' (')[0];
   g.appendChild(card('Brand first','',byBrand[0],'Best-ranked institute you can reach, in whichever branch is open.'));
   g.appendChild(card('Branch first: '+famL,'No '+famL+' seats in your range at this quota',byFam[0],'Best institute you can reach in your chosen branch.'));
