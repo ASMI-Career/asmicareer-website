@@ -184,7 +184,8 @@ function readWithGemini_(blob, type) {
   var body = safeJson_(res.getContentText());
   var text = geminiText_(body);
   if (code !== 200 || !text) {
-    log_('Gemini API call failed: HTTP ' + code);
+    var why = body && body.error && body.error.message ? String(body.error.message).substr(0, 160) : (code === 200 ? 'no text in reply (blocked or empty)' : '');
+    log_('Gemini API call failed: HTTP ' + code + (why ? ' - ' + why : ''));
     return { fields: null, reason: 'API error ' + code };
   }
   return { fields: parseJsonLoose_(text), reason: '' };
@@ -209,4 +210,17 @@ function parseJsonLoose_(text) {
     if (inner && typeof inner === 'object') return inner;
   }
   return null;
+}
+
+/** Quick check of the Gemini key and model: sends a tiny text prompt, logs the HTTP code and Google's message. No student data. */
+function testGemini() {
+  var model = String(getSetting_('Gemini model')).trim();
+  var res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { 'x-goog-api-key': prop_('GEMINI_API_KEY') },
+    payload: JSON.stringify({ contents: [{ parts: [{ text: 'Reply with the single word OK.' }] }] })
+  });
+  var body = safeJson_(res.getContentText()) || {};
+  log_('Model "' + model + '": HTTP ' + res.getResponseCode() + ' - ' +
+    (body.error ? String(body.error.message).substr(0, 200) : geminiText_(body)));
 }
