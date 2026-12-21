@@ -21,6 +21,7 @@ Set Project Settings > Time zone to Asia/Kolkata.
 6. Run `checkConnection`, then `runAll` by hand. Install the trigger with `installTrigger` only after the test passes.
 
 ## Assumptions to confirm
+- Package amount is GST-INCLUSIVE (Lists setting "Prices include GST" = Yes). The sheet's GST column is the tax part and Total equals the amount; the invoice is sent to Zoho as tax-inclusive.
 - Payments tab "Receipt / invoice no." is used as the marker that a payment is recorded in Zoho.
 - GST group tax is picked by matching the Lists "GST rate" to a Zoho `GST` group tax.
 - The Zoho contact keeps the Reg ID in its notes (custom fields are unavailable on the Free plan). Invoices show only the name.
