@@ -138,9 +138,8 @@ function processNewInvoice_(reg, pay, c, p, job, ratePct, branches) {
 
   // 7. write back only now that everything succeeded
   setCell_(reg.sheet, job.row, c.invNo, inv.invoice_number);
-  var sent = reg.sheet.getRange(job.row, c.sentOn);
-  sent.setValue(new Date());
-  sent.setNumberFormat('dd-mmm-yyyy hh:mm');
+  // written as India-time text so it is right whatever time zone the Apps Script project is set to
+  setCell_(reg.sheet, job.row, c.sentOn, fmtDate_(new Date(), 'dd-MMM-yyyy HH:mm'));
   clearError_(reg, c, job.row);
 }
 
