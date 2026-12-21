@@ -104,6 +104,7 @@ function processNewInvoice_(reg, pay, c, p, job, ratePct, branches) {
 
   validatePayments_(job.pays);
 
+  var inclusive = norm_(getSetting_('Prices include GST')) === 'yes';   // package amount already contains GST
   var place = prop_('ZOHO_PLACE_OF_SUPPLY', true) || 'MH';
   var taxId = branch.gst ? gstTaxId_(ratePct) : '';
 
@@ -116,7 +117,7 @@ function processNewInvoice_(reg, pay, c, p, job, ratePct, branches) {
     createInvoice_({
       customerId: contactId, regId: regId, date: fmtDate_(new Date()),
       itemId: prop_('ZOHO_ITEM_ID'), lineName: pkgName, rate: amount, taxId: taxId,
-      gstTreatment: gstTreatment, gstNo: gstNo, placeOfSupply: place
+      gstTreatment: gstTreatment, gstNo: gstNo, placeOfSupply: place, inclusive: inclusive
     });
   if (inv.status === 'void') throw new Error('The Zoho invoice for this Reg ID is void. Resolve it in Zoho, then Retry.');
 

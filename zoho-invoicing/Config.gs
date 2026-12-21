@@ -18,7 +18,7 @@
  *   (optional) ZOHO_PLACE_OF_SUPPLY  default MH
  *
  * Settings on the Lists tab (Setting / Value, columns L:M):
- *   GST rate, Default branch, Screenshot provider (gemini or claude), Gemini model, Claude model,
+ *   GST rate, Default branch, Prices include GST (Yes/No), Screenshot provider (gemini or claude), Gemini model, Claude model,
  *   Screenshot min confidence
  *   (setupSettings() adds any missing rows for you).
  */
@@ -165,6 +165,7 @@ function setupSettings() {
   var vc = findCol_(h, ['Value']);
   var wanted = [
     ['Default branch', 'Mumbai'],
+    ['Prices include GST', 'Yes'],
     ['Screenshot provider', 'gemini'],
     ['Gemini model', ''],
     ['Claude model', ''],

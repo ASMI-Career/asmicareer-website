@@ -200,7 +200,7 @@ function createInvoice_(spec) {
     reference_number: spec.regId,
     date: spec.date,
     due_date: spec.date,
-    is_inclusive_tax: false,               // sheet amounts are BEFORE GST; the org default is inclusive
+    is_inclusive_tax: spec.inclusive === true,   // from the Lists setting "Prices include GST"
     gst_treatment: spec.gstTreatment,
     place_of_supply: spec.placeOfSupply,
     line_items: [line]
