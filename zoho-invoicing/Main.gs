@@ -36,5 +36,5 @@ function removeTrigger() {
 function checkConnection() {
   var r = zoho_('GET', '/organizations/' + prop_('ZOHO_ORG_ID'));
   if (!r.ok) throw zohoFail_('Reading the organisation', r);
-  log_('Zoho OK. Plan: ' + r.body.organization.plan_name + '. Calls today: ' + callsToday_() + ' of ' + DAILY_ZOHO_CALL_CAP + ' allowed by this script.');
+  log_('Zoho OK. Organisation reachable and active: ' + (r.body.organization.is_org_active === true) + '. Calls today: ' + callsToday_() + ' of ' + DAILY_ZOHO_CALL_CAP + ' allowed by this script.');
 }
