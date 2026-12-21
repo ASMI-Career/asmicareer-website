@@ -224,3 +224,27 @@ function testGemini() {
   log_('Model "' + model + '": HTTP ' + res.getResponseCode() + ' - ' +
     (body.error ? String(body.error.message).substr(0, 200) : geminiText_(body)));
 }
+
+/**
+ * Re-reads the screenshot of the NEWEST registration, e.g. after fixing the model name.
+ * First clear that registration's earlier screenshot row on the Payments tab (a file already
+ * mentioned in a Payments note is never read twice).
+ */
+function retryLastScreenshot() {
+  var reg = readTable_('Registrations');
+  var kc = reg.col('Response key'), ic = reg.col('Reg ID');
+  var regId = '', key = '';
+  reg.rows.forEach(function (r) {
+    if (String(r[kc - 1]).trim()) { regId = String(r[ic - 1]).trim(); key = String(r[kc - 1]).trim(); }
+  });
+  if (!regId) { log_('No registration with a Response key found.'); return; }
+
+  var resp = readTable_(prop_('RESPONSE_TAB', true) || 'Form Responses 1');
+  var rc = { ts: resp.col('Timestamp'), student: resp.col('Student full name'), sMobile: resp.col('Student WhatsApp number'),
+             upload: findCol_(resp.headers, ['Upload Payment Screenshot'], true) };
+  var cell = '';
+  resp.rows.forEach(function (r) { if (responseKey_(r, rc) === key) cell = String(r[rc.upload - 1]); });
+  if (!cell.trim()) { log_('No screenshot link found for ' + regId + '.'); return; }
+  processScreenshots_(regId, cell, { regId: regId, files: [] });
+  PropertiesService.getScriptProperties().deleteProperty('INTAKE_CURRENT');
+}
