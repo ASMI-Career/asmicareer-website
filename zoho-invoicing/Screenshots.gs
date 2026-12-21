@@ -235,10 +235,10 @@ function retryLastScreenshot() {
   var kc = reg.col('Response key'), ic = reg.col('Reg ID');
   var regId = '', key = '';
   reg.rows.forEach(function (r) {
-    if (String(r[kc - 1]).trim()) { regId = String(r[ic - 1]).trim(); key = String(r[kc - 1]).trim(); }
+    if (String(r[kc - 1]).indexOf('|') > 0 && String(r[ic - 1]).trim()) { regId = String(r[ic - 1]).trim(); key = String(r[kc - 1]).trim(); }
   });
   if (!regId) {
-    var withKey = reg.rows.filter(function (r) { return String(r[kc - 1]).trim(); }).length;
+    var withKey = reg.rows.filter(function (r) { return String(r[kc - 1]).indexOf('|') > 0; }).length;
     var withId = reg.rows.filter(function (r) { return String(r[ic - 1]).trim(); }).length;
     log_('No registration with a Response key found. Registrations tab "' + reg.sheet.getName() + '" in file "' + reg.sheet.getParent().getName() +
       '": ' + reg.rows.length + ' rows read, ' + withId + ' with a Reg ID, ' + withKey + ' with a Response key (Reg ID column ' + ic + ', key column ' + kc + ').');

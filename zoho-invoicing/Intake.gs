@@ -42,7 +42,7 @@ function runIntake_() {
   var kc = findCol_(reg.headers, ['Response key'], true);
   if (!kc) throw new Error('Run setupColumns() once: Registrations needs a "Response key" column.');
   var done = {};
-  reg.rows.forEach(function (x) { var k = String(x[kc - 1]).trim(); if (k) done[k] = true; });
+  reg.rows.forEach(function (x) { var k = String(x[kc - 1]).trim(); if (k.indexOf('|') > 0) done[k] = true; });
 
   var state = safeJson_(p.getProperty('INTAKE_CURRENT') || '') || {};
   var pending = [];
