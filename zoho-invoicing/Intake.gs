@@ -35,6 +35,7 @@ function runIntake_() {
     sEmail: resp.col('Student email'), city: resp.col('City'),
     fName: resp.col("Father's name"), fMobile: resp.col("Father's WhatsApp number"), fEmail: resp.col("Father's email"),
     mName: resp.col("Mother's name"), mMobile: resp.col("Mother's WhatsApp number"), mEmail: resp.col("Mother's email"),
+    coaching: findCol_(resp.headers, ['Coaching Class'], true),
     upload: findCol_(resp.headers, ['Upload Payment Screenshot'], true)
   };
 
@@ -101,7 +102,8 @@ function addRegistration_(r, rc, key) {
     fName: reg.col('Father name'), fMobile: reg.col('Father mobile'),
     mName: reg.col('Mother name'), mMobile: reg.col('Mother mobile'),
     sEmail: reg.col('Student email'), fEmail: reg.col('Father email'), mEmail: reg.col('Mother email'),
-    city: reg.col('City'), key: reg.col('Response key')
+    city: reg.col('City'), key: reg.col('Response key'),
+    coaching: findCol_(reg.headers, ['Coaching class'], true)
   };
 
   var branchName = String(getSetting_('Default branch')).trim();
@@ -133,6 +135,7 @@ function addRegistration_(r, rc, key) {
   setCell_(sh, row, c.fEmail, String(r[rc.fEmail - 1]).trim());
   setCell_(sh, row, c.mEmail, String(r[rc.mEmail - 1]).trim());
   setCell_(sh, row, c.city, String(r[rc.city - 1]).trim());
+  if (c.coaching && rc.coaching) setCell_(sh, row, c.coaching, String(r[rc.coaching - 1]).trim());
   setCell_(sh, row, c.key, key);
   // Package, Package amount, Counsellor etc. are filled by staff. GST/Total/Received/Remaining/Status are formulas: untouched.
   return regId;
