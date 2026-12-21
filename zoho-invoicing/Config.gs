@@ -191,7 +191,7 @@ function setupSettings() {
 function setupColumns() {
   var sh = sheet_('Registrations');
   var h = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
-  var want = ['Bill to company name', 'GSTIN', 'Retry'];
+  var want = ['Bill to company name', 'GSTIN', 'Retry', 'Response key'];
   var col = sh.getLastColumn();
   want.forEach(function (w) {
     if (findCol_(h, [w], true)) return;

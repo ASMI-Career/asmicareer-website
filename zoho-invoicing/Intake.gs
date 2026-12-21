@@ -2,19 +2,21 @@
  * Intake.gs: copies each NEW form response into Registrations with a generated Reg ID
  * (e.g. MUM-2026-0001). The response tab is only ever READ, never edited.
  *
- * Which responses are new: a pointer (Script Property INTAKE_LAST_ROW) holds the last response row
- * already handled. Run setIntakeStart(n) once: n = the last response row to SKIP (1 = header only,
- * so every response is imported; use the current last row to skip responses already handled).
+ * Which responses are new: each imported response's key (time | name | mobile) is stored in
+ * Registrations "Response key". A response whose key is not there yet is new, wherever the form put it.
  */
 
 var MAX_RESPONSES_PER_RUN = 6;   // each one may include a screenshot call to Claude
 
-function setIntakeStart(lastRowToSkip) {
-  if (typeof lastRowToSkip !== 'number' || lastRowToSkip < 1) throw new Error('Pass a row number, 1 or more.');
-  var p = PropertiesService.getScriptProperties();
-  p.setProperty('INTAKE_LAST_ROW', String(lastRowToSkip));
-  p.deleteProperty('INTAKE_CURRENT');
-  log_('Intake will start after response row ' + lastRowToSkip + '.');
+function setIntakeStart() {
+  log_('No longer needed: intake now tracks each form response by a key stored in Registrations "Response key", so new responses are found wherever the form puts them.');
+}
+
+/** Stable identity of one form response (works even if new rows are inserted at the top). */
+function responseKey_(r, rc) {
+  var t = r[rc.ts - 1];
+  var ts = (t instanceof Date) ? Utilities.formatDate(t, TZ, 'yyyy-MM-dd HH:mm:ss') : String(t).trim();
+  return ts + '|' + norm_(r[rc.student - 1]) + '|' + cleanMobile_(r[rc.sMobile - 1]);
 }
 
 function cleanMobile_(v) {
@@ -25,14 +27,8 @@ function cleanMobile_(v) {
 
 function runIntake_() {
   var p = PropertiesService.getScriptProperties();
-  var lastDone = p.getProperty('INTAKE_LAST_ROW');
-  if (lastDone === null) throw new Error('Intake pointer not set. Run setIntakeStart(n) once.');
-  lastDone = parseInt(lastDone, 10);
-
   var respName = prop_('RESPONSE_TAB', true) || 'Form Responses 1';
   var resp = readTable_(respName);
-  var lastRow = resp.sheet.getLastRow();
-  if (lastRow <= lastDone) { log_('Intake: no new responses.'); return; }
 
   var rc = {
     ts: resp.col('Timestamp'), student: resp.col('Student full name'), sMobile: resp.col('Student WhatsApp number'),
@@ -42,24 +38,37 @@ function runIntake_() {
     upload: findCol_(resp.headers, ['Upload Payment Screenshot'], true)
   };
 
+  var reg = readTable_('Registrations');
+  var kc = findCol_(reg.headers, ['Response key'], true);
+  if (!kc) throw new Error('Run setupColumns() once: Registrations needs a "Response key" column.');
+  var done = {};
+  reg.rows.forEach(function (x) { var k = String(x[kc - 1]).trim(); if (k) done[k] = true; });
+
+  var state = safeJson_(p.getProperty('INTAKE_CURRENT') || '') || {};
+  var pending = [];
+  resp.rows.forEach(function (r, i) {
+    if (!String(r[rc.student - 1]).trim()) return;           // blank line
+    var key = responseKey_(r, rc);
+    if (!done[key] || key === state.key) pending.push({ r: r, key: key, t: toDate_(r[rc.ts - 1]), i: i });
+  });
+  if (!pending.length) { log_('Intake: no new responses.'); return; }
+  pending.sort(function (a, b) {                              // oldest first
+    var x = a.t ? a.t.getTime() : null, y = b.t ? b.t.getTime() : null;
+    if (x !== null && y !== null && x !== y) return x - y;
+    return b.i - a.i;                                         // no usable time: bottom row first
+  });
+
   var handled = 0;
-  for (var row = lastDone + 1; row <= lastRow && handled < MAX_RESPONSES_PER_RUN; row++) {
-    var r = resp.rows[row - 2];                 // rows[] starts at sheet row 2
-    var state = safeJson_(p.getProperty('INTAKE_CURRENT') || '') || {};
-    var regId;
+  for (var n = 0; n < pending.length && handled < MAX_RESPONSES_PER_RUN; n++) {
+    var item = pending[n], r = item.r, regId;
 
-    if (!String(r[rc.student - 1]).trim()) {    // blank line in the response tab: skip it
-      p.setProperty('INTAKE_LAST_ROW', String(row));
-      continue;
-    }
-
-    if (state.row === row && state.regId) {
-      regId = state.regId;                      // crashed part-way last time: do not register twice
+    if (state.key === item.key && state.regId) {
+      regId = state.regId;                                    // crashed part-way last time: do not register twice
     } else {
-      regId = addRegistration_(r, rc);
-      state = { row: row, regId: regId, files: [] };
+      regId = addRegistration_(r, rc, item.key);
+      state = { key: item.key, regId: regId, files: [] };
       p.setProperty('INTAKE_CURRENT', JSON.stringify(state));
-      log_('Intake: registered ' + regId + ' from response row ' + row);
+      log_('Intake: registered ' + regId);
     }
 
     try {
@@ -77,14 +86,14 @@ function runIntake_() {
       }
     }
 
-    p.setProperty('INTAKE_LAST_ROW', String(row));
     p.deleteProperty('INTAKE_CURRENT');
+    state = {};
     handled++;
   }
   log_('Intake: ' + handled + ' response(s) handled.');
 }
 
-function addRegistration_(r, rc) {
+function addRegistration_(r, rc, key) {
   var reg = readTable_('Registrations');
   var c = {
     regId: reg.col('Reg ID'), on: reg.col('Registered on'), source: reg.col('Source'), branch: reg.col('Branch'),
@@ -92,7 +101,7 @@ function addRegistration_(r, rc) {
     fName: reg.col('Father name'), fMobile: reg.col('Father mobile'),
     mName: reg.col('Mother name'), mMobile: reg.col('Mother mobile'),
     sEmail: reg.col('Student email'), fEmail: reg.col('Father email'), mEmail: reg.col('Mother email'),
-    city: reg.col('City')
+    city: reg.col('City'), key: reg.col('Response key')
   };
 
   var branchName = String(getSetting_('Default branch')).trim();
@@ -124,6 +133,7 @@ function addRegistration_(r, rc) {
   setCell_(sh, row, c.fEmail, String(r[rc.fEmail - 1]).trim());
   setCell_(sh, row, c.mEmail, String(r[rc.mEmail - 1]).trim());
   setCell_(sh, row, c.city, String(r[rc.city - 1]).trim());
+  setCell_(sh, row, c.key, key);
   // Package, Package amount, Counsellor etc. are filled by staff. GST/Total/Received/Remaining/Status are formulas: untouched.
   return regId;
 }

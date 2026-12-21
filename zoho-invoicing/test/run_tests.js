@@ -24,6 +24,8 @@ eq('gstin blank', run(`validateGstin_('')`), false);
 eq('contact name', run(`contactName_(2027, 'R', 'MED', ' Devang  Nar ', 'Student')`), '2027 R MED Devang Nar Student');
 eq('contact name no tag', run(`contactName_(2027, '', 'MED', 'Asha Nar', 'Mother')`), '2027 MED Asha Nar Mother');
 
+eq('response key', run(`responseKey_(['2026-12-21 15:14:00','x','TEST  Student Five','90000 00005'], {ts:1, student:3, sMobile:4})`), '2026-12-21 15:14:00|test student five|9000000005');
+
 // Reg IDs
 eq('regid first', run(`nextRegId_([], 'MUM', '2026')`), 'MUM-2026-0001');
 eq('regid next', run(`nextRegId_(['MUM-2026-0001','MUM-2026-0009','THA-2026-0050','', 'junk'], 'MUM', '2026')`), 'MUM-2026-0010');
