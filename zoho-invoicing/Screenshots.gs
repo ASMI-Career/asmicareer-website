@@ -237,7 +237,13 @@ function retryLastScreenshot() {
   reg.rows.forEach(function (r) {
     if (String(r[kc - 1]).trim()) { regId = String(r[ic - 1]).trim(); key = String(r[kc - 1]).trim(); }
   });
-  if (!regId) { log_('No registration with a Response key found.'); return; }
+  if (!regId) {
+    var withKey = reg.rows.filter(function (r) { return String(r[kc - 1]).trim(); }).length;
+    var withId = reg.rows.filter(function (r) { return String(r[ic - 1]).trim(); }).length;
+    log_('No registration with a Response key found. Registrations tab "' + reg.sheet.getName() + '" in file "' + reg.sheet.getParent().getName() +
+      '": ' + reg.rows.length + ' rows read, ' + withId + ' with a Reg ID, ' + withKey + ' with a Response key (Reg ID column ' + ic + ', key column ' + kc + ').');
+    return;
+  }
 
   var resp = readTable_(prop_('RESPONSE_TAB', true) || 'Form Responses 1');
   var rc = { ts: resp.col('Timestamp'), student: resp.col('Student full name'), sMobile: resp.col('Student WhatsApp number'),
