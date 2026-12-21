@@ -62,6 +62,12 @@ function runIntake_() {
       log_('Intake: registered ' + regId + ' from response row ' + row);
     }
 
+    try {
+      saveContacts_(regId);
+    } catch (e) {
+      log_('Contacts step failed for ' + regId + ': ' + String(e.message).substr(0, 80));
+    }
+
     if (rc.upload && String(r[rc.upload - 1]).trim()) {
       try {
         processScreenshots_(regId, String(r[rc.upload - 1]), state);

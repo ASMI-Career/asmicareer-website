@@ -28,3 +28,6 @@ Set Project Settings > Time zone to Asia/Kolkata.
 
 ## Tests
 `node test/run_tests.js` checks the pure logic (GSTIN checksum, Reg IDs, header matching, JSON parsing). It does not call Zoho or Claude.
+
+## Google Contacts (Contacts.gs)
+On registration, saves Student / Father / Mother as `<Year> <Tag> <Stream> <Name> <Relation>` (e.g. `2027 R MED Devang Nar Student`). Year, tag and stream come from Lists settings `Contact year`, `Contact tag`, `Contact stream` (run `setupSettings()` to add them). Needs the **People API** advanced service enabled in Apps Script (Services +). People without a valid 10-digit mobile are skipped. Not tested against the real People API from this environment.

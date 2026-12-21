@@ -169,7 +169,10 @@ function setupSettings() {
     ['Screenshot provider', 'gemini'],
     ['Gemini model', ''],
     ['Claude model', ''],
-    ['Screenshot min confidence', 0.8]
+    ['Screenshot min confidence', 0.8],
+    ['Contact year', 2027],
+    ['Contact tag', 'R'],
+    ['Contact stream', 'MED']
   ];
   var last = sh.getLastRow();
   var existing = last > 1 ? sh.getRange(2, sc, last - 1, 1).getValues().map(function (r) { return norm_(r[0]); }) : [];

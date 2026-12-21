@@ -3,7 +3,7 @@ const fs = require('fs'), vm = require('vm'), path = require('path');
 const dir = path.join(__dirname, '..');
 const ctx = { Logger: { log() {} }, Utilities: { formatDate: (d) => d.toISOString().slice(0, 10) }, console };
 vm.createContext(ctx);
-['Config.gs', 'Zoho.gs', 'Intake.gs', 'Screenshots.gs', 'Invoicing.gs', 'Main.gs'].forEach(f =>
+['Config.gs', 'Zoho.gs', 'Intake.gs', 'Screenshots.gs', 'Invoicing.gs', 'Contacts.gs', 'Main.gs'].forEach(f =>
   vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f }));
 let pass = 0, fail = 0;
 const eq = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); ok ? pass++ : (fail++, console.log('FAIL', name, 'got', got, 'want', want)); };
@@ -19,6 +19,10 @@ eq('gstin bad check char', run(`validateGstin_('${good.slice(0, 14)}${good[14] =
 eq('gstin too short', run(`validateGstin_('27AAPFU0939F1')`), false);
 eq('gstin bad format', run(`validateGstin_('ABAAPFU0939F1Z5')`), false);
 eq('gstin blank', run(`validateGstin_('')`), false);
+
+// Contact names
+eq('contact name', run(`contactName_(2027, 'R', 'MED', ' Devang  Nar ', 'Student')`), '2027 R MED Devang Nar Student');
+eq('contact name no tag', run(`contactName_(2027, '', 'MED', 'Asha Nar', 'Mother')`), '2027 MED Asha Nar Mother');
 
 // Reg IDs
 eq('regid first', run(`nextRegId_([], 'MUM', '2026')`), 'MUM-2026-0001');
