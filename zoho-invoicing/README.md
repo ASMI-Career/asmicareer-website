@@ -14,9 +14,9 @@ Set Project Settings > Time zone to Asia/Kolkata.
 
 ## Setup (test copy first)
 1. Make a COPY of the sheet. Put the copy's id in Script Property `SHEET_ID`.
-2. Script Properties: `RESPONSE_TAB`, `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_ORG_ID`, `ZOHO_ITEM_ID`, `ANTHROPIC_API_KEY`. Optional: `ZOHO_PLACE_OF_SUPPLY` (default `MH`).
+2. Script Properties: `RESPONSE_TAB`, `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_ORG_ID`, `ZOHO_ITEM_ID`, and later `GEMINI_API_KEY` (or `ANTHROPIC_API_KEY`). Optional: `ZOHO_PLACE_OF_SUPPLY` (default `MH`).
 3. New Self Client grant code with the write scopes listed at the top of `Zoho.gs`, saved as `ZOHO_GRANT_CODE`; run `exchangeGrantCode`.
-4. Run `setupSettings` (adds rows to Lists), then fill the **Claude model** value. Run `setupColumns` (adds Bill to company name, GSTIN, Retry).
+4. Run `setupSettings` (adds rows to Lists), then on the Lists tab set **Screenshot provider** (`gemini` or `claude`) and the matching model value. Run `setupColumns` (adds Bill to company name, GSTIN, Retry).
 5. Run `setIntakeStart(1)` on the test copy so every test response is imported.
 6. Run `checkConnection`, then `runAll` by hand. Install the trigger with `installTrigger` only after the test passes.
 

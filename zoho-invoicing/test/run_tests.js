@@ -39,6 +39,8 @@ eq('amount rupee', run(`toNum_('₹ 35,000')`), 35000);
 eq('amount blank', Number.isNaN(run(`toNum_('')`)), true);
 eq('file ids', run(`fileIdsFromCell_('https://drive.google.com/open?id=1AbCdEfGhIjKlMnOpQrStUvWxYz012, https://drive.google.com/open?id=1ZyXwVuTsRqPoNmLkJiHgFeDcBa98765')`), ['1AbCdEfGhIjKlMnOpQrStUvWxYz012', '1ZyXwVuTsRqPoNmLkJiHgFeDcBa98765']);
 eq('json fenced', run(`parseJsonLoose_('\`\`\`json\\n{"amount": 5000, "utr": "X1"}\\n\`\`\`')`), { amount: 5000, utr: 'X1' });
+eq('gemini text', run(`geminiText_({candidates:[{content:{parts:[{text:'{"a":1}'}]}}]})`), '{"a":1}');
+eq('gemini blocked', run(`geminiText_({promptFeedback:{blockReason:'X'}})`), '');
 eq('json bad', run(`parseJsonLoose_('cannot read')`), null);
 eq('mode upi', run(`zohoPaymentMode_('UPI')`), 'others');
 eq('mode cash', run(`zohoPaymentMode_('Cash')`), 'cash');

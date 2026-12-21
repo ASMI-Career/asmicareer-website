@@ -14,11 +14,12 @@
  *   RESPONSE_TAB         name of the form response tab, e.g. Form Responses 1
  *   ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET, ZOHO_REFRESH_TOKEN, ZOHO_ORG_ID
  *   ZOHO_ITEM_ID         Zoho item used on every invoice
- *   ANTHROPIC_API_KEY
+ *   GEMINI_API_KEY or ANTHROPIC_API_KEY (whichever provider you choose; only needed once screenshots are read)
  *   (optional) ZOHO_PLACE_OF_SUPPLY  default MH
  *
  * Settings on the Lists tab (Setting / Value, columns L:M):
- *   GST rate, Default branch, Claude model, Screenshot min confidence
+ *   GST rate, Default branch, Screenshot provider (gemini or claude), Gemini model, Claude model,
+ *   Screenshot min confidence
  *   (setupSettings() adds any missing rows for you).
  */
 
@@ -164,6 +165,8 @@ function setupSettings() {
   var vc = findCol_(h, ['Value']);
   var wanted = [
     ['Default branch', 'Mumbai'],
+    ['Screenshot provider', 'gemini'],
+    ['Gemini model', ''],
     ['Claude model', ''],
     ['Screenshot min confidence', 0.8]
   ];
@@ -177,7 +180,7 @@ function setupSettings() {
     sh.getRange(row, vc).setValue(w[1]);
     row++;
   });
-  Logger.log('Settings rows checked. Fill in the "Claude model" value on the Lists tab.');
+  Logger.log('Settings rows checked. Fill in the model value for your provider on the Lists tab.');
 }
 
 /** Adds missing columns (Bill to company name, GSTIN, Retry) to the right of Registrations. Run once. */

@@ -50,7 +50,7 @@ function handleScreenshot_(regId, fileId) {
 
   var file = DriveApp.getFileById(fileId);
   var url = file.getUrl();
-  var read = readScreenshotWithClaude_(file);   // {fields|null, reason}
+  var read = readScreenshot_(file);   // {fields|null, reason}
 
   var minConf = Number(getSetting_('Screenshot min confidence', true)) || DEFAULT_MIN_CONFIDENCE;
   var f = read.fields;
@@ -116,21 +116,28 @@ function nextPaymentId_(pay, pc) {
   return 'PAY-' + ('0000' + (max + 1)).slice(-4);
 }
 
-/** Sends the image to Claude. Returns {fields: object|null, reason}. Never throws for a bad image. */
-function readScreenshotWithClaude_(file) {
+var SCREENSHOT_PROMPT = 'This is a screenshot a parent uploaded as proof of a UPI/bank payment in India. ' +
+  'Read it and reply with JSON ONLY (no prose, no code fence) using exactly these keys: ' +
+  'amount (number in rupees, no symbol), utr (the UTR / UPI transaction id / reference number, string), ' +
+  'datetime (ISO 8601 with +05:30 offset if the time is shown, else date only), payer_name, payee_name, ' +
+  'app_name (e.g. Google Pay, PhonePe, Paytm, bank app), confidence (0 to 1: how sure you are that the amount and ' +
+  'UTR are read correctly). Use null for anything you cannot read. Never guess a digit.';
+
+/** Picks the provider from the Lists setting "Screenshot provider" (claude or gemini; blank = claude). */
+function readScreenshot_(file) {
   var blob = file.getBlob();
   var type = blob.getContentType();
   if (IMAGE_TYPES.indexOf(type) < 0) return { fields: null, reason: 'unsupported file type' };
   if (blob.getBytes().length > MAX_IMAGE_BYTES) return { fields: null, reason: 'image too large' };
+  var provider = norm_(getSetting_('Screenshot provider', true)) || 'claude';
+  if (provider === 'gemini') return readWithGemini_(blob, type);
+  if (provider === 'claude') return readWithClaude_(blob, type);
+  throw new Error('"Screenshot provider" must be claude or gemini.');
+}
 
+/** Claude API (vision). Returns {fields: object|null, reason}. */
+function readWithClaude_(blob, type) {
   var model = String(getSetting_('Claude model')).trim();
-  var prompt = 'This is a screenshot a parent uploaded as proof of a UPI/bank payment in India. ' +
-    'Read it and reply with JSON ONLY (no prose, no code fence) using exactly these keys: ' +
-    'amount (number in rupees, no symbol), utr (the UTR / UPI transaction id / reference number, string), ' +
-    'datetime (ISO 8601 with +05:30 offset if the time is shown, else date only), payer_name, payee_name, ' +
-    'app_name (e.g. Google Pay, PhonePe, Paytm, bank app), confidence (0 to 1: how sure you are that the amount and ' +
-    'UTR are read correctly). Use null for anything you cannot read. Never guess a digit.';
-
   var res = UrlFetchApp.fetch(ANTHROPIC_URL, {
     method: 'post',
     contentType: 'application/json',
@@ -141,7 +148,7 @@ function readScreenshotWithClaude_(file) {
       max_tokens: 400,
       messages: [{ role: 'user', content: [
         { type: 'image', source: { type: 'base64', media_type: type, data: Utilities.base64Encode(blob.getBytes()) } },
-        { type: 'text', text: prompt }
+        { type: 'text', text: SCREENSHOT_PROMPT }
       ] }]
     })
   });
@@ -153,6 +160,42 @@ function readScreenshotWithClaude_(file) {
     return { fields: null, reason: 'API error ' + code };
   }
   return { fields: parseJsonLoose_(body.content[0].text), reason: '' };
+}
+
+/** Gemini API (generateContent with an inline image). Returns {fields: object|null, reason}. */
+function readWithGemini_(blob, type) {
+  var model = String(getSetting_('Gemini model')).trim();
+  var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+  var res = UrlFetchApp.fetch(url, {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { 'x-goog-api-key': prop_('GEMINI_API_KEY') },
+    muteHttpExceptions: true,
+    payload: JSON.stringify({
+      contents: [{ parts: [
+        { inline_data: { mime_type: type, data: Utilities.base64Encode(blob.getBytes()) } },
+        { text: SCREENSHOT_PROMPT }
+      ] }],
+      generationConfig: { responseMimeType: 'application/json', temperature: 0 }
+    })
+  });
+  var code = res.getResponseCode();
+  if (code === 429) throw new RateLimitError_('Gemini API rate limit (HTTP 429).');
+  var body = safeJson_(res.getContentText());
+  var text = geminiText_(body);
+  if (code !== 200 || !text) {
+    log_('Gemini API call failed: HTTP ' + code);
+    return { fields: null, reason: 'API error ' + code };
+  }
+  return { fields: parseJsonLoose_(text), reason: '' };
+}
+
+/** Pulls the reply text out of a Gemini response; '' if there is none (e.g. blocked). Pure. */
+function geminiText_(body) {
+  try {
+    var parts = body.candidates[0].content.parts;
+    return parts.map(function (p) { return p.text || ''; }).join('').trim();
+  } catch (e) { return ''; }
 }
 
 /** Accepts plain JSON or JSON wrapped in a code fence / stray text. Returns null if not parseable. */
