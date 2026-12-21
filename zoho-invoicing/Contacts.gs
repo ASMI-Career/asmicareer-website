@@ -1,6 +1,7 @@
 /**
  * Contacts.gs: saves Student / Father / Mother to Google Contacts when a registration is created.
- * Name format:  <Year> <Tag> <Stream> <Person name> <Relation>   e.g.  2027 R MED Devang Nar Student
+ * Name format:  <Year> <Tag> <Stream> <STUDENT name> <Relation>   e.g.  2027 R MED Devang Nar Student / ... Father / ... Mother
+ * All three contacts carry the STUDENT's name, so a parent's saved name tells you whose parent it is.
  * Year, Tag and Stream come from the Lists tab settings: "Contact year", "Contact tag", "Contact stream".
  *
  * Needs the Google "People API" advanced service switched on (Apps Script: Services + > People API).
@@ -34,10 +35,11 @@ function saveContacts_(regId) {
   var p = PropertiesService.getScriptProperties();
   var saved = 0, skipped = 0;
   people.forEach(function (x) {
-    var rel = x[0], name = String(x[1] || '').trim(), mobile = cleanMobile_(x[2]);
+    var rel = x[0], ownName = String(x[1] || '').trim(), mobile = cleanMobile_(x[2]);
+    var name = String(people[0][1] || '').trim();        // the student's name goes on every contact
     var key = 'CONTACT_' + regId + '_' + rel;
     if (p.getProperty(key)) return;                       // already saved
-    if (!name || mobile.length !== 10) { skipped++; return; }
+    if (!ownName || !name || mobile.length !== 10) { skipped++; return; }
     var res = People.People.createContact({
       names: [{ givenName: contactName_(year, tag, stream, name, rel) }],
       phoneNumbers: [{ value: '+91' + mobile, type: 'mobile' }]

@@ -14,7 +14,7 @@ Status: Phase 2 (Zoho Books invoicing, payment screenshot reading, Google Contac
 2. Form answers land in the sheet tab `Form Responses 1`.
 3. A Google Apps Script (standalone project, runs every 5 minutes as `runAll`) does, in order:
    - **Intake:** copies each new response into `Registrations` with a Reg ID (MUM-2026-0001, 0002, ...).
-   - **Google Contacts:** saves Student, Father, Mother as `2027 R MED <name> <Student|Father|Mother>`.
+   - **Google Contacts:** saves Student, Father, Mother as `2027 R MED <student name> <Student|Father|Mother>` (the student's name on all three).
    - **Screenshot reading:** reads the uploaded screenshot with Google Gemini (model set on Lists tab) and adds a `Payments` row with Status `Pending verification`. Never auto-verified.
    - **Invoicing:** when staff set a payment to `Verified`, creates the Zoho Books contact and invoice (GST handled), records the payment, emails the invoice from Zoho, writes the invoice number back.
 4. Staff work in the sheet: fill Package and Package amount, check the payment in the bank/UPI app, set Status to Verified.
