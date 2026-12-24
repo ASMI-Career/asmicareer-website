@@ -1,0 +1,326 @@
+# Executed by v2_patch.py (shares its globals: ROOT, A, E, re, os, btn, mark, put, BR ...).
+# 1) builds new pages  2) defines extra(path, html) applied to every page.
+
+SHELL = open(f'{ROOT}/colleges/medical/index.html', encoding='utf-8').read()   # depth-2 page as template
+M0, M1 = SHELL.find('<main'), SHELL.find('</main>') + 7
+
+DRAFT = '<p class="asmi-draft container" style="display:block">First draft for review: wording and figures to be confirmed by the ASMI team.</p>'
+def page(path, title, body):
+    if body.startswith(DRAFT):
+        body = body[len(DRAFT):]; i = body.find('</section>') + 10; body = body[:i] + DRAFT + body[i:]
+    s = SHELL[:M0] + f'<main id="main" tabindex="-1">{body}</main>' + SHELL[M1:]
+    s = re.sub(r'<title>.*?</title>', f'<title>{title} – ASMI Career</title>', s, count=1, flags=re.S)
+    s = s.replace(' aria-current="page"', '')
+    os.makedirs(f'{ROOT}/{path}', exist_ok=True)
+    open(f'{ROOT}/{path}/index.html', 'w', encoding='utf-8').write(s)
+
+def hero(crumb, kicker, h1, hl, text, stats):
+    return (f'<section class="ph"><div class="container"><nav class="ph__crumbs" aria-label="Breadcrumb"><a href="/v2/">Home</a>'
+            f'<span aria-hidden="true">/</span>{crumb}</nav><div class="ph__grid ph__grid--side"><div class="ph__intro">'
+            f'<p class="kicker">{kicker}</p><h1 class="ph__title">{h1} <span class="ph__hl">{hl}</span></h1><p class="ph__text">{text}</p>'
+            f'<div class="ph__actions">{btn("/v2/book-free-session/", "Book free session", "btn btn--cta")}'
+            f'<a class="ph__link" href="https://wa.me/917410019074" target="_blank" rel="noopener">WhatsApp 74100 19074</a></div></div>'
+            '<ul class="ph__stats ph__stats--long">' + ''.join(
+                f'<li class="ph-stat ph-stat--{c}"><strong>{a}</strong><span>{b}</span></li>'
+                for c, (a, b) in zip(['teal', 'leaf', 'tint', 'white'], stats)) + '</ul></div></div></section>')
+
+def cards(kicker, title, text, items, wash=False, cols=3):
+    tones = ['leaf', 'tint', 'white']
+    return (f'<section class="pcards{" pcards--wash" if wash else ""}"><div class="container"><header class="pcards__head">'
+            f'<p class="kicker">{kicker}</p><h2 class="pcards__title">{title}</h2><p class="pcards__text">{text}</p></header>'
+            f'<ul class="pcards__list pcards__list--{cols}">' + ''.join(
+                f'<li class="ab-value ab-value--{tones[i % 3]}"><h3 class="ab-value__title">{t}</h3><p class="ab-value__text">{d}</p></li>'
+                for i, (t, d) in enumerate(items)) + '</ul></div></section>')
+
+def table(kicker, title, text, head, rows):
+    return (f'<section class="pcards"><div class="container"><header class="pcards__head"><p class="kicker">{kicker}</p>'
+            f'<h2 class="pcards__title">{title}</h2><p class="pcards__text">{text}</p></header><div class="asmi-table-wrap"><table class="asmi-table">'
+            '<thead><tr>' + ''.join(f'<th>{h}</th>' for h in head) + '</tr></thead><tbody>' +
+            ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows) + '</tbody></table></div></div></section>')
+
+def helps(title, items):
+    return (f'<section class="asmi-sec asmi-help"><div class="container"><p class="kicker">How ASMI assists</p><h2 class="pcards__title">{title}</h2>'
+            '<ol class="asmi-steps">' + ''.join(f'<li><strong>{t}</strong><span>{d}</span></li>' for t, d in items) + '</ol>'
+            f'<p class="asmi-help__cta">{btn("/v2/book-free-session/", "Book free session")} {btn("/v2/services/", "See all services", "btn btn--sm asmi-btn-ghost")}</p></div></section>')
+
+def crumbs(stream, name): return f'<a href="/v2/{stream}/">{stream.title()}</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span>'
+
+# ---------------- MEDICAL ----------------
+page('medical/career', 'Medical careers after Class 12', DRAFT +
+ hero(crumbs('medical', 'Career'), 'Medical · Career', 'Which medical career fits you,', 'before you choose a course',
+      'MBBS is not the only way to become a doctor or work in healthcare. Here are the main courses you can take with NEET, how long they take, and where they lead.',
+      [('8+', 'courses through NEET'), ('4.5 – 5.5 yrs', 'typical UG duration'), ('MD / MS', 'and super-speciality after'), ('Free', 'career guidance call')]) +
+ cards('Courses', 'Courses you can take with NEET', 'Each one is a different career, with different fees, duration and scope.', [
+    ('MBBS', 'Bachelor of Medicine and Surgery. 4.5 years + 1 year internship. Leads to practice as a doctor, then MD/MS/DNB.'),
+    ('BDS', 'Bachelor of Dental Surgery. 4 years + 1 year internship. Dental practice, then MDS.'),
+    ('BAMS', 'Ayurveda. 4.5 years + internship. Ayurvedic practice, hospitals, wellness and pharma; MD (Ayurveda) after.'),
+    ('BHMS', 'Homoeopathy. 4.5 years + internship. Clinical practice and MD (Homoeopathy).'),
+    ('BUMS', 'Unani medicine. 4.5 years + internship. Practice and PG in Unani.'),
+    ('BPTh', 'Physiotherapy. 4 years + internship. Hospitals, sports, rehab clinics; MPTh after.'),
+    ('BVSc &amp; AH', 'Veterinary science. 5.5 years including internship. Veterinary practice, government service, dairy and research.'),
+    ('B.Sc Nursing and allied', 'Nursing, BOTh, BASLP and paramedical courses, many admitted through NEET or state processes.'),
+    ('MD / MS / MDS', 'After graduation: NEET PG / MDS for specialisation; then DM / MCh super-speciality.')]) +
+ cards('Things to weigh', 'How to compare medical careers', 'What families should look at before choosing a course.', [
+    ('Your score and rank', 'Which courses and colleges are realistic for your NEET score and category.'),
+    ('Total cost', 'Government vs private vs deemed fees, hostel, deposits and service bonds.'),
+    ('Time to earning', 'UG + internship + PG: MBBS with specialisation is 9 – 11 years.'),
+    ('Scope and demand', 'Clinical practice, government service, research, abroad options.'),
+    ('Location', 'Home state quota advantages and other-state options.'),
+    ('Your interest', 'Patient care, surgery, rehab, animals, or research: what suits you.')], wash=True) +
+ helps('From confusion to a clear career choice', [
+    ('ASMI Career Aptitude Test', 'Emotional quotient, orientation style, interest, personality and aptitude, analysed to find best-fit careers.'),
+    ('One-on-one career session', 'A counsellor maps your score, budget and interest to courses and colleges.'),
+    ('Backup options', 'Personalised discussion of backup options in various fields, so one result never ends the plan.'),
+    ('Talk to students', 'Interaction with students already in the college to finalise your decision.')]))
+
+page('medical/entrance', 'NEET UG entrance exam', DRAFT +
+ hero(crumbs('medical', 'Entrance'), 'Medical · Entrance', 'NEET UG: one exam,', 'every medical seat in India',
+      'NEET UG, conducted by NTA, is the single entrance for MBBS, BDS, AYUSH, BVSc and more. Here is what to know, and how ASMI keeps your application error-free.',
+      [('1', 'exam for all medical seats'), ('720', 'marks · 180 questions'), ('+4 / −1', 'marking scheme'), ('22 lakh+', 'students appear')]) +
+ cards('The exam', 'NEET UG at a glance', 'Check the official NTA information bulletin every year: rules change.', [
+    ('Conducted by', 'National Testing Agency (NTA), once a year, usually in May. Pen and paper.'),
+    ('Subjects', 'Physics, Chemistry and Biology (Botany and Zoology).'),
+    ('Pattern', '180 questions, 720 marks, 3 hours; +4 for correct, −1 for wrong.'),
+    ('Eligibility', 'Class 12 with Physics, Chemistry, Biology and English; minimum marks as per category.'),
+    ('Application', 'Online on the NTA site, usually Feb – Mar, followed by a correction window.'),
+    ('Result', 'All India Rank and category rank; state merit lists are made from this.')]) +
+ cards('Mistakes to avoid', 'Where students lose marks before the exam', 'Small form errors can cost you a quota later.', [
+    ('Wrong category or domicile', 'Category and state details in the form decide the quotas you can claim later.'),
+    ('Missing the correction window', 'Errors not fixed in the correction window are very hard to fix later.'),
+    ('Photo and document issues', 'Rejected uploads and mismatched names delay or block applications.'),
+    ('Ignoring other exams', 'Some courses and institutes have separate processes; know them early.')], wash=True, cols=2) +
+ helps('Entrance exam support from ASMI', [
+    ('Entrance exam guidance', 'Detailed guidance about colleges in the exam, seats, general cutoffs and more.'),
+    ('Entrance exam counselling', 'Personalised counselling on which entrance exams to take.'),
+    ('Vigilant form filling', 'Exam forms filled and checked with you to avoid errors and rejections.'),
+    ('Alerts', 'WhatsApp / SMS alerts for applications, corrections, admit cards and results.'),
+    ('Mock tests', 'Mock test series for NEET and state exams, to see where you stand.')]))
+
+page('medical/admission', 'NEET UG admission and counselling', DRAFT +
+ hero(crumbs('medical', 'Admission'), 'Medical · Admission', 'After NEET, the real race:', 'rounds, quotas and deadlines',
+      'Your seat is decided in counselling, not on result day. Multiple authorities, quotas and rounds run in parallel. One wrong choice can cost a seat or a deposit.',
+      [('15% / 85%', 'All India / state quota'), ('4', 'rounds: R1, R2, R3, stray'), ('760+', 'medical colleges'), ('1', 'ASMI counsellor for all')]) +
+ table('Processes', 'Which counselling decides which seat', 'Most students should register in more than one process.',
+       ['Process', 'Run by', 'Seats', 'Who can apply'], [
+    ['All India Quota (AIQ)', 'MCC', '15% govt seats, AIIMS, JIPMER, central universities, ESIC, AFMC*', 'All NEET qualified students'],
+    ['Deemed universities', 'MCC', '100% seats incl. NRI quota', 'All NEET qualified students'],
+    ['Maharashtra state quota', 'State CET Cell', '85% govt seats, private and minority seats in MH', 'Maharashtra domicile (and as per rules)'],
+    ['Other states', 'Each state authority', 'State quota, open private seats', 'As per each state (many private seats open to all)'],
+    ['AYUSH (AIQ and state)', 'AACCC / state', 'BAMS, BHMS, BUMS seats', 'NEET qualified'],
+    ['NRI / management', 'MCC / states / colleges', 'NRI quota in private and deemed colleges', 'NRI / NRI-sponsored as per rules']]) +
+ cards('Where it goes wrong', 'Thousands of problems faced by students', 'From ASMI\'s experience of counselling since 2014.', [
+    ('Security deposit lost', 'Every year 1000+ students lose ₹2 lakh MBBS security deposits due to improper preference filling.'),
+    ('Earmarking and status retention', 'Students misunderstand these rules and lose the chance of upgradation.'),
+    ('Mop-up, stray and institute rounds', 'Many applicants don\'t know these rounds or how to use them.'),
+    ('Only MBBS/BDS registered', 'Students skip registering for BAMS, BPTh and other streams and lose backup options.'),
+    ('Only govt colleges filled', 'Misconception that filling private colleges hurts govt chances.'),
+    ('Document errors', 'Wrong category, missing certificates or domicile proof lead to rejection.')], wash=True) +
+ helps('ASMI takes care of your admission process end to end', [
+    ('Attend a session', 'Understand the admission process and cutoffs across India.'),
+    ('One-on-one guidance', 'Your chances, colleges, budget and quotas with an expert counsellor.'),
+    ('Document verification', 'We verify, scan and organise your documents into a PDF.'),
+    ('Perfect preferences', 'A preference list tailored to your rank, goals and budget, for every round.'),
+    ('Form filling', 'Registration and choice filling done with you, for every process.'),
+    ('Every round, analysed', 'After each allotment: upgrade, keep or exit, decided with you.'),
+    ('Admission secured', 'Fee structure, DD, documents and hostel for the final college.')]))
+
+# ---------------- ENGINEERING ----------------
+page('engineering/career', 'Engineering careers after Class 12', DRAFT +
+ hero(crumbs('engineering', 'Career'), 'Engineering · Career', 'Admission you will get.', 'The question is which branch, and where.',
+      'In engineering, getting a seat is not difficult; getting a good college with a suitable branch is. Here is how to think about branches and careers.',
+      [('8,600+', 'engineering colleges'), ('50+', 'branches to choose from'), ('IIT · NIT · IIIT', 'and top state colleges'), ('Free', 'career guidance call')]) +
+ cards('Branches', 'Popular branches and where they lead', 'Choose by interest and long-term demand, not only by the cutoff.', [
+    ('Computer Science and IT', 'Software, product, data, cybersecurity. Highest demand and the highest cutoffs.'),
+    ('AI, Data Science and ML', 'Newer specialisations of CS: analytics, ML engineering, research.'),
+    ('Electronics and Communication', 'Semiconductors, embedded, telecom, and many software roles too.'),
+    ('Electrical', 'Power, energy, EVs and core PSU jobs.'),
+    ('Mechanical', 'Manufacturing, automotive, design, robotics.'),
+    ('Civil', 'Infrastructure, construction, government and PSU jobs.'),
+    ('Chemical', 'Process industries, energy, pharma.'),
+    ('Architecture, Pharmacy, Pure sciences', 'B.Arch, B.Pharm, IISER / NISER / IISc: other paths for PCM / PCB students.'),
+    ('Higher studies', 'M.Tech via GATE, MS abroad, MBA: plan your branch with these in mind.')]) +
+ cards('Brand vs branch', 'College first or branch first?', 'The most common question we get, and there is no single right answer.', [
+    ('College first', 'A top college with a lower branch gives brand, peers and placement access.'),
+    ('Branch first', 'Your interest and career goal decide; pick the best college for that branch.'),
+    ('Look at real data', 'Placement records, branch change rules, minor degrees and fees.')], wash=True) +
+ helps('Choose the right branch with ASMI', [
+    ('ASMI Career Aptitude Test', 'Find best-fit careers from your interest, personality and aptitude.'),
+    ('One-on-one session', 'Branch and college options mapped to your rank, budget and goal.'),
+    ('College insights', 'Fees, location, ranking, facilities, and interaction with current students.')]))
+
+page('engineering/entrance', 'Engineering entrance exams', DRAFT +
+ hero(crumbs('engineering', 'Entrance'), 'Engineering · Entrance', 'JEE, CET and many more:', 'which exams should you take?',
+      'Unlike medical, engineering admission runs on many exams. The right mix of exams decides how many good options you have.',
+      [('100+', 'exams tracked'), ('2', 'JEE Main sessions'), ('1', 'ASMI plan for all exams'), ('Free', 'exam strategy call')]) +
+ table('Exams', 'Main engineering entrance exams', 'Dates and pattern: always confirm on the official website.',
+       ['Exam', 'For', 'Conducted by', 'When (usually)'], [
+    ['JEE Main', 'NITs, IIITs, GFTIs; qualifier for JEE Advanced', 'NTA', 'January and April (2 sessions)'],
+    ['JEE Advanced', 'IITs', 'One of the IITs', 'May'],
+    ['MHT CET (PCM)', 'Maharashtra engineering colleges', 'State CET Cell, Maharashtra', 'April – May'],
+    ['COMEDK UGET', 'Karnataka private colleges', 'COMEDK', 'May'],
+    ['BITSAT', 'BITS Pilani, Goa, Hyderabad', 'BITS', 'May – June'],
+    ['MET', 'Manipal Institute of Technology', 'MAHE', 'April – May'],
+    ['VITEEE', 'VIT Vellore, Chennai, AP, Bhopal', 'VIT', 'April'],
+    ['SRMJEEE', 'SRM Institute of Science and Technology', 'SRM', 'April and June (phases)'],
+    ['&amp; many more', 'State and private university exams', '', 'Tracked in the ASMI exam calendar']]) +
+ helps('Entrance exam support from ASMI', [
+    ('Which exams to take', 'Personalised counselling on the exams that fit your rank range and goals.'),
+    ('Vigilant form filling', 'Exam forms filled and checked to avoid errors and rejections.'),
+    ('Alerts for every exam', 'Application, correction, admit card and result alerts on WhatsApp.'),
+    ('Mock tests', 'Mock test series for JEE Main, MHT-CET, VITEEE, BITSAT and more.')]))
+
+page('engineering/admission', 'Engineering admission and counselling', DRAFT +
+ hero(crumbs('engineering', 'Admission'), 'Engineering · Admission', 'JoSAA, CSAB, CAP:', 'one plan for every process',
+      'Each exam has its own counselling with different rules, rounds and deposits. ASMI plans them together so one decision never costs you another seat.',
+      [('6', 'JoSAA rounds'), ('3+', 'CAP rounds + institute level'), ('Freeze / float / slide', 'decided with you'), ('1', 'ASMI counsellor for all')]) +
+ table('Processes', 'Which counselling decides which seat', 'Most students take part in two or more at the same time.',
+       ['Process', 'Seats', 'Exam used'], [
+    ['JoSAA', 'IITs, NITs, IIITs, GFTIs', 'JEE Advanced (IITs), JEE Main (others)'],
+    ['CSAB special rounds', 'Vacant NIT, IIIT and GFTI seats after JoSAA', 'JEE Main'],
+    ['Maharashtra CAP', 'COEP, VJTI, PICT, SPIT and all MH colleges', 'MHT CET / JEE Main'],
+    ['Institute-level rounds', 'Vacant and management seats in MH colleges', 'MHT CET / JEE Main'],
+    ['COMEDK', 'Karnataka private colleges', 'COMEDK UGET'],
+    ['BITS, VIT, Manipal, SRM', 'Their own campuses', 'BITSAT, VITEEE, MET, SRMJEEE']]) +
+ cards('Where it goes wrong', 'Thousands of problems faced by students', 'From ASMI\'s experience of counselling since 2014.', [
+    ('Wrong option chosen', 'An IITian rejecting his seat by selecting the wrong option made the pitfalls evident.'),
+    ('Documents', 'Thousands of students lose their seat due to missing documents and guidance.'),
+    ('Rules nobody reads', 'More than 70% of students don\'t know the minute rules of the admission process.'),
+    ('Category fee benefits', 'Some colleges don\'t give category fee benefits; students who can\'t pay are thrown out.'),
+    ('Missed deadlines', 'Students who don\'t check websites regularly miss deadlines and are out of the process.')], wash=True) +
+ helps('ASMI takes care of your engineering admission', [
+    ('One plan', 'All your processes mapped with deadlines and deposits.'),
+    ('Preference lists', 'College and branch list for every process and round.'),
+    ('Form filling', 'Registration and choice filling with you, CAP to institute rounds.'),
+    ('Every round', 'Freeze, float or slide; keep or upgrade; refunds tracked.'),
+    ('Reporting', 'Fees, documents and hostel for your final college.')]))
+
+# ---------------- SERVICES (restructured) ----------------
+SERVICES = [
+ ('Admission guidance', 'Start-to-end guidance for every admission process, with additional sessions before every round.'),
+ ('One-on-one counselling', 'Personal sessions on your marks, reservation, budget, city and college quality. No limit on sessions.'),
+ ('College preference list', 'A custom preference list for each process and every round, not just once.'),
+ ('Round-wise cutoff data', 'College-wise and round-wise cutoffs, plus ASMI\'s own data, so you know where you stand.'),
+ ('Admission form filling', 'Registration, preference and choice filling for every process, done with you.'),
+ ('Document verification', 'Every certificate checked, scanned and organised into one PDF.'),
+ ('WhatsApp / SMS alerts', 'Timelines, seat matrices, allotments and notices, sent instantly. Never miss a deadline.'),
+ ('Post-allotment assistance', 'Keep, upgrade or exit after each round; fees, DD, hostel and reporting.'),
+ ('Dedicated helpline', 'Student, father and mother numbers saved with us; priority answering on call and WhatsApp.'),
+ ('Free seminars and webinars', 'Cutoffs, quotas and rounds explained, then your questions answered.'),
+ ('Entrance exam guidance', 'Which exams to take, error-free exam forms, alerts and mock tests.'),
+ ('Career Aptitude Test', 'Find best-fit careers before choosing a course or exam.')]
+Y, N = '<span class="asmi-yes">✓</span>', '<span class="asmi-no">–</span>'
+COMPARE = [
+ ('Rank-to-college search and cutoffs', 'Top 3', 'Full', 'Full', 'Full'),
+ ('Exam calendar, alerts and seminars', 'Calendar', Y, Y, Y),
+ ('Preference list', N, 'Build your own', 'Built with counsellor, every round', 'Built with counsellor, every round'),
+ ('One-on-one counsellor', N, N, Y, Y),
+ ('Form filling (MCC + MH state)', N, N, Y, Y),
+ ('Document verification', N, N, Y, 'NRI documents incl. sponsorship'),
+ ('Post-allotment assistance', N, N, Y, Y),
+ ('Dedicated helpline (3 family numbers)', N, N, Y, Y),
+ ('NRI / management quota processes', N, N, N, Y),
+ ('Deemed university and offline registrations', N, N, 'MCC deemed', 'All incl. offline')]
+PKG = [('Free', '₹0', 'See where you stand.', '/v2/sign-up/'),
+       ('Basic · full tool', '₹4,999', 'The full ASMI tool for the season.', '/v2/packages/'),
+       ('Counsellor · 1-on-1', '₹15,999', 'A counsellor for every round.', '/v2/book-free-session/'),
+       ('NRI / Management quota', '₹60,000', 'Flat fee · No deadline · Same price anytime.', 'https://wa.me/917410019074?text=Hi%2C%20I%20want%20to%20know%20about%20the%20NRI%2FManagement%20Quota%20package.')]
+NRI = [('Medical admission guidance', 'Start-to-finish guidance for NRI and management quota admissions in private and deemed universities.'),
+       ('One-to-one counselling', 'Seat planning under NRI / management quota, budget mapping and university selection.'),
+       ('College preference list', 'Custom lists for deemed universities and private management seats, for every round.'),
+       ('Round-wise cutoff data', 'Actual closing ranks and merit lists for NRI and management seats, in real time.'),
+       ('WhatsApp admission alerts', 'NRI registration windows, eligibility changes and physical verification schedules.'),
+       ('Admission form filling', 'Deemed universities, offline registrations and NRI eligibility applications.'),
+       ('Document verification', 'NRI sponsorship letters, bank details and compliance certificates verified and organised.'),
+       ('Dedicated helpline', 'Student, father and mother numbers saved with us; priority answering.')]
+COVER = [('Medical', 'All India Quota (MBBS/BDS) · Maharashtra (MBBS/BDS/BAMS) · AIQ and MH AYUSH (BAMS/BHMS) · Veterinary (AIQ, MH) · Physiotherapy (MH, deemed) · Karnataka, Andhra Pradesh, Telangana, Uttar Pradesh, Kerala and other states · NRI / management · NEET PG (MD/MS)'),
+         ('Engineering', 'JoSAA (IIT/NIT/IIIT) · CSAB · Maharashtra CAP and institute rounds · COMEDK · BITS · VIT · Manipal · SRM · IIIT Hyderabad and Bangalore'),
+         ('Others', 'Architecture (JoSAA, MH, COMEDK) · Pharmacy (MH) · Pure sciences (IISER, NISER, IISc) · Agriculture and paramedical (MH)')]
+SERVICES_MAIN = (
+ '<section class="ph"><div class="container"><nav class="ph__crumbs" aria-label="Breadcrumb"><a href="/v2/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Services</span></nav>'
+ '<div class="ph__grid ph__grid--side"><div class="ph__intro"><p class="kicker">Our services</p><h1 class="ph__title">Everything we do, <span class="ph__hl">how we do it, and what each package includes</span></h1>'
+ '<p class="ph__text">From choosing a career to reporting at your college: guidance, counselling, preference lists, form filling, documents, alerts and post-allotment help, for medical, engineering and NRI admissions.</p>'
+ f'<div class="ph__actions">{btn("#asmi-compare", "Compare packages", "btn btn--cta")}<a class="ph__link" href="/v2/book-free-session/">Book a free session</a></div></div>'
+ '<ul class="ph__stats ph__stats--long"><li class="ph-stat ph-stat--teal"><strong>50,000+</strong><span>admissions since 2014</span></li><li class="ph-stat ph-stat--leaf"><strong>12</strong><span>services under one roof</span></li>'
+ '<li class="ph-stat ph-stat--tint"><strong>30+</strong><span>admission processes covered</span></li><li class="ph-stat ph-stat--white"><strong>6</strong><span>offices + online across India</span></li></ul></div></div></section>'
+ + cards('What we offer', 'Our services', 'Every service is part of one process: you just follow the plan and report to your allotted college.', SERVICES)
+ + helps('How we offer it: your path with ASMI', [
+    ('Kickstart your journey', 'Attend our session to understand the admission process and cutoffs across India.'),
+    ('Expert advice, tailored for you', 'Talk to ASMI about your admission chances and enrol for full support.'),
+    ('Stay in the loop', 'We add you to the ASMI group for real-time updates and immediate help.'),
+    ('One-on-one guidance', 'A session with your counsellor on admissions, colleges, budget and more.'),
+    ('Document verification', 'We verify, scan and give your documents as a PDF, with anything else required.'),
+    ('Post-results action plan', 'Next steps in our expert seminar, plus a detailed cutoff booklet.'),
+    ('Crafting perfect preferences', 'A preference list tailored to your goals and rank.'),
+    ('Round 1 ready', 'Hands-on support for registration and choice filling.'),
+    ('Analyse and strategise', 'After every result: reporting, upgrade and cutoff analysis.'),
+    ('Support for every round', 'However many rounds, we refine preferences with you.'),
+    ('Your admission, secured', 'Final college: fee structure and documents for reporting.')])
+ + '<section class="pcards pcards--wash" id="asmi-compare"><div class="container"><header class="pcards__head"><p class="kicker">Packages</p><h2 class="pcards__title">What each package includes</h2>'
+   '<p class="pcards__text">Same honest guidance in every plan; the difference is how much we do with you.</p></header><div class="asmi-pkgs">'
+ + ''.join(f'<div class="asmi-pkg{" asmi-pkg--nri" if "NRI" in n else ""}"><h3>{n}</h3><p class="asmi-pkg__price">{pr}</p><p>{t}</p>{btn(h, "Choose " + n.split(" ")[0])}</div>' for n, pr, t, h in PKG)
+ + '</div><div class="asmi-table-wrap"><table class="asmi-table asmi-table--compare"><thead><tr><th>Service</th>' + ''.join(f'<th>{n}</th>' for n, *_ in PKG) + '</tr></thead><tbody>'
+ + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in COMPARE)
+ + '</tbody></table></div><p class="asmi-note">Prices as on the finalised design / asmicareer.in; to be confirmed. Additional state form filling: ₹5,000 per state. All charges include GST.</p></div></section>'
+ + cards('NRI / Management quota package · ₹60,000', 'Complete medical admission counselling for NRI and management seats', 'Flat fee · No deadline · Same price anytime.', NRI, cols=2)
+ + table('Coverage', 'Admission processes we cover', 'If your process isn\'t listed, ask us: we track 100+ exams.', ['Stream', 'Processes'], [[a, b] for a, b in COVER]))
+
+def extra(p, s):
+    rel = os.path.relpath(p, ROOT)
+    # exam cards on home
+    s = s.replace('MBBS, BDS, AYUSH, BPTh, Vet, NEET PG', 'MBBS, BDS, BAMS, BHMS, BPTH, BVSC, MD/MS')
+    s = s.replace('JoSAA, CSAB, MHT-CET CAP, 100+ exams', 'JEE Mains, JEE Advanced, MHT CET, COMEDK, BITSAT, MET, VITEEE, SRMJEE &amp; many more')
+    # nav dropdowns
+    for stream in ('medical', 'engineering'):
+        sub = ''.join(f'<li><a href="/v2/{stream}/{k}/">{k.title()}</a></li>' for k in ('career', 'entrance', 'admission'))
+        s = re.sub(rf'<li class="nav__item"><a class="nav__link" href="([^"]*?){stream}/index\.html"([^>]*)>({stream.title()})</a></li>',
+                   lambda m: (f'<li class="nav__item has-sub"><a class="nav__link" href="{m.group(1)}{stream}/index.html"{m.group(2)}>{m.group(3)}</a>'
+                              f'<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-{stream}"><span class="screen-reader-text">{m.group(3)}: show sub-menu</span>'
+                              '<svg class="icon icon-chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'
+                              f'<ul class="nav__sub" id="nav-sub-{stream}"><li><a href="{m.group(1)}{stream}/index.html">{m.group(3)} overview</a></li>{sub}</ul></li>'), s)
+    # videos
+    VID = {'Why ASMI exists': 'https://youtu.be/nXFCWw24UdU',
+           'How NEET counselling works': 'https://www.youtube.com/watch?v=DM7i7CBk6dI',
+           'How engineering counselling works': 'https://youtu.be/l9Vj2-zJYb8'}
+    for t, u in VID.items():
+        s = s.replace(f'data-video="" data-video-title="{t}"', f'data-video="{u}" data-video-title="{t}"')
+    SHORTS = {'Varunchakravarti Bora': ('CZViC--CRWs', 'Varunchakravarti Bora', 'NEET AIR 1 · AIIMS Delhi'),
+              'Arinjay Desai': ('CZViC--CRWs', 'Varunchakravarti Bora', 'NEET AIR 1 · AIIMS Delhi'),
+              'A parent, Sangli': ('tZkb62DyiP0', 'Parent feedback', 'Medical admission with ASMI'),
+              'Vanshika Shah': ('ZNcJNQWsN_0', 'Medical topper', 'Testimonial'),
+              'Hriday Mathreja': ('CE_SeMFXMGE', 'Medical topper', 'Testimonial')}
+    def vid(m):
+        li = m.group(0); t = re.search(r'data-video-title="([^"]*)"', li)
+        if not t or t.group(1) not in SHORTS: return li
+        vid_, name, sub = SHORTS[t.group(1)]
+        cover = 'https://i.ytimg.com/vi/' + vid_ + '/oardefault.jpg" onerror="this.onerror=null;this.src=&#39;https://i.ytimg.com/vi/' + vid_ + '/hqdefault.jpg&#39;"'
+        li = re.sub(r'(<img class="proof-video__cover" src=")[^"]*"(?: onerror="[^"]*")?', lambda m: m.group(1) + cover, li)
+        li = re.sub(r'data-video="[^"]*" data-video-title="[^"]*"', f'data-video="https://youtube.com/shorts/{vid_}" data-video-title="{name}"', li)
+        li = re.sub(r'Play video: [^<]*', f'Play video: {name}', li)
+        return re.sub(r'<p class="proof-video__caption">.*?</p>', f'<p class="proof-video__caption"><strong>{name}</strong><span>{sub}</span></p>', li, flags=re.S)
+    s = re.sub(r' onerror="this\.onerror=null;this\.src=\\\'[^"]*"', '', s)
+    s = re.sub(r'<li class="proof-video".*?</li>', vid, s, flags=re.S)
+    # services page body
+    if rel == 'services/index.html':
+        s = put(s, 'services', r'(?<=<main id="main" tabindex="-1">).*?(?=<section class="proof")', SERVICES_MAIN)
+    return s
+
+EXTRA_CSS = '''
+.asmi-draft{margin:12px auto 0;padding:8px 14px;border-radius:10px;background:#FFF6D6;border:1px dashed #d9b400;font-size:13px;color:#6b5600}
+.asmi-table-wrap{overflow-x:auto;margin-top:24px;border-radius:16px;border:1px solid rgba(0,0,0,.08);background:#fff}
+.asmi-table{width:100%;border-collapse:collapse;font-size:15px}
+.asmi-table th,.asmi-table td{padding:12px 16px;text-align:left;border-bottom:1px solid rgba(0,0,0,.06);vertical-align:top}
+.asmi-table thead th{background:#006167;color:#fff;font-family:var(--f-head,Poppins);font-weight:600}
+.asmi-table td:first-child{font-weight:600;color:#222344}
+.asmi-table--compare td:not(:first-child),.asmi-table--compare th:not(:first-child){text-align:center}
+.asmi-yes{color:#0a8f5a;font-weight:700}.asmi-no{color:#aaa}
+.asmi-steps{list-style:none;counter-reset:s;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:24px 0}
+.asmi-steps li{counter-increment:s;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:18px 18px 18px 62px;position:relative}
+.asmi-steps li:before{content:counter(s);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:#FEDF2C;color:#222344;display:grid;place-items:center;font-weight:700}
+.asmi-steps strong{display:block;color:#006167;margin-bottom:4px}
+.asmi-help__cta{display:flex;gap:10px;flex-wrap:wrap}
+.asmi-pkgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:24px}
+.asmi-pkg{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:18px;padding:20px}
+.asmi-pkg h3{margin:0;font-size:17px}.asmi-pkg__price{font-family:var(--f-head,Poppins);font-size:28px;font-weight:700;color:#006167;margin:6px 0}
+.asmi-pkg--nri{border:2px solid #006167;background:#F8FFF4}
+.asmi-note{font-size:13px;opacity:.7;margin-top:10px}
+'''
