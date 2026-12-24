@@ -314,7 +314,9 @@ def extra(p, s):
     if rel.startswith('exam-calendar/'):
         which = rel.split('/')[1] if rel.count('/') == 2 else 'all'
         s = put(s, 'cal', r'(?<=<div class="ec__list" data-ec-pane="list">).*?(?=</div>\s*<template data-ecal-tpl>)', calendar(which))
-        s = re.sub(r'<template data-ecal-tpl>.*?</template>', '', s, flags=re.S)
+        s = re.sub(r'<template data-ecal-tpl>.*?</template>', lambda m: calendar_grid(which), s, flags=re.S)
+        if '<template data-ecal-tpl>' not in s:
+            s = s.replace('<!--/asmi:cal--></div>', '<!--/asmi:cal--></div>' + calendar_grid(which), 1)
     s = s.replace('₹15,999', '₹35,000').replace('15999', '35000')
     # services page body
     if rel == 'services/index.html':
@@ -326,6 +328,65 @@ TYPES = {'APPLICATION DEADLINE': ('application', 'Application'), 'APPLICATION': 
          'ALLOTMENT': ('result', 'Allotment'), 'MERIT LIST': ('result', 'Merit list'), 'SEAT MATRIX': ('counselling', 'Seat matrix'),
          'NOTICE': ('counselling', 'Notice'), 'ASMI SEMINAR': ('counselling', 'ASMI seminar')}
 MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+def cal_rows(which):
+    start = TODAY[:8] + '01'
+    rows = []
+    for f, stream in (('events.json', 'med'), ('engineeringEvents.json', 'eng')):
+        for e in json.load(open(f'public/data/{f}')):
+            if (e.get('expiry_date') or e['date'])[:10] < start: continue
+            st = {'engineering': 'eng', 'medical': 'med'}.get(e.get('stream'), stream)
+            if 'PCM' in e['title']: st = 'eng'
+            if 'PCB' in e['title']: st = 'med'
+            rows.append((e['date'][:10], st, e))
+    rows += [r for r in EXTRA_EVENTS if r[0] >= start]
+    if which != 'all': rows = [r for r in rows if r[1] == which[:3]]
+    return sorted(rows, key=lambda r: r[0])
+
+def calendar_grid(which):
+    import calendar as _c
+    rows = cal_rows(which)
+    months = sorted({r[0][:7] for r in rows})
+    if not months: return ''
+    by = {}
+    for r in rows: by.setdefault(r[0][:7], []).append(r)
+    out = '<template data-ecal-tpl><div class="ecal" data-ec-pane="calendar" data-ecal hidden><div class="ecal__bar">'
+    out += '<button class="ecal__step" type="button" data-ecal-step="-1" aria-label="Previous month">‹</button><ol class="ecal__months" aria-label="Months">'
+    for i, ym in enumerate(months):
+        y, m = ym.split('-')
+        out += (f'<li><button class="ecal__mon has-dates" type="button" data-ecal-go="{ym}" aria-pressed="{"true" if i == 0 else "false"}">'
+                f'<span class="ecal__mon-name">{MON[int(m)-1][:3]}</span><span class="ecal__mon-year">{y if i == 0 or m == "01" else ""}</span>'
+                f'<span class="ecal__mon-n">{len(by[ym])} date{"s" if len(by[ym]) > 1 else ""}</span></button></li>')
+    out += '</ol><button class="ecal__step" type="button" data-ecal-step="1" aria-label="Next month">›</button></div>'
+    for i, ym in enumerate(months):
+        y, m = map(int, ym.split('-'))
+        days = {}
+        for d, st, e in by[ym]: days.setdefault(int(d[8:]), []).append(e)
+        out += (f'<div class="ecal__page" data-ecal-month="{ym}" aria-labelledby="ecal-{ym}"{"" if i == 0 else " hidden"}>'
+                f'<h2 class="ecal__title" id="ecal-{ym}">{MON[m-1]} {y}' + (' <span class="ec-month__now">This month</span>' if ym == TODAY[:7] else '') + '</h2>'
+                '<div class="ecal__grid" aria-hidden="true">' + ''.join(f'<span class="ecal__wd">{w}</span>' for w in ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun')))
+        first, n = _c.monthrange(y, m)
+        out += '<span class="ecal__day is-off"></span>' * first
+        for d in range(1, n + 1):
+            today = f'{ym}-{d:02d}' == TODAY
+            if d in days:
+                chips = ''.join(f'<span class="ecal-chip ecal-chip--{TYPES.get(e["tag"], ("counselling",))[0]}" title="{E(e["title"])}">{E(e["title"])}</span>' for e in days[d][:2])
+                more = f'<span class="ecal-chip">+{len(days[d]) - 2} more</span>' if len(days[d]) > 2 else ''
+                out += f'<span class="ecal__day has-dates{" is-today" if today else ""}" data-ecal-day="{d}"><span class="ecal__num">{d}</span>{chips}{more}</span>'
+            else:
+                out += f'<span class="ecal__day{" is-today" if today else ""}"><span class="ecal__num">{d}</span></span>'
+        out += '<span class="ecal__day is-off"></span>' * ((7 - (first + n) % 7) % 7)
+        out += ('</div><ul class="ecal__legend" aria-hidden="true">' + ''.join(f'<li><i class="ecal__dot ecal__dot--{k}"></i>{v}</li>' for k, v in
+                (('application', 'Application'), ('admitcard', 'Admit card'), ('exam', 'Exam'), ('result', 'Result / allotment'), ('counselling', 'Counselling'))) + '</ul><ul class="ecal__agenda">')
+        for d, st, e in by[ym]:
+            cls, lab = TYPES.get(e['tag'], ('counselling', e['tag'].title()))
+            tent = 'tentative' in (e['title'] + e.get('display_date', '')).lower()
+            out += (f'<li class="ecal-ag ecal-ag--{cls}" data-ecal-day="{int(d[8:])}"><span class="ecal-ag__when">{int(d[8:])} {MON[m-1][:3]}</span><div class="ecal-ag__body">'
+                    f'<p class="ec-item__meta"><span class="ec-item__type">{lab}</span><span class="ec-item__stream">{"Medical" if st == "med" else "Engineering"}</span>'
+                    f'<span class="ec-item__status {"is-expected" if tent else "is-official"}">{"Tentative" if tent else "Confirmed"}</span></p>'
+                    f'<h3 class="ecal-ag__title">{E(e["title"])}</h3><p class="ec-item__text">{E(e.get("display_date") or "")}</p></div></li>')
+        out += '</ul></div>'
+    return out + '</div></template>'
+
 def calendar(which):
     start = TODAY[:8] + '01'
     rows = []
