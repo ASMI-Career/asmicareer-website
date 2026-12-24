@@ -1,0 +1,36 @@
+
+.topbar__dates{flex:1;flex-wrap:nowrap}
+.topbar__week.asmi-ticker{display:flex;align-items:center;gap:10px;min-width:0;flex:1;overflow:hidden}
+.asmi-ticker__vp{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.asmi-ticker__track{display:inline-flex;gap:32px;white-space:nowrap;animation:asmiTick 90s linear infinite;padding-left:8px}
+.asmi-ticker:hover .asmi-ticker__track{animation-play-state:paused}
+@keyframes asmiTick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.asmi-ticker__track{animation:none}}
+.asmi-tick{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+.asmi-tick:hover{text-decoration:underline}
+.asmi-tick__date{font-weight:600;color:#FEDF2C}
+.asmi-tag{display:inline-block;font-size:10px;line-height:1;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:999px}
+.asmi-tag.asmi-tag--med,.topbar .asmi-tag.asmi-tag--med{background:#FCE4EC!important;color:#AD1457!important;padding:4px 8px!important;border-radius:999px!important}
+.asmi-tag.asmi-tag--eng,.topbar .asmi-tag.asmi-tag--eng{background:#E3F2FD!important;color:#1565C0!important;padding:4px 8px!important;border-radius:999px!important}
+@media (max-width:760px){.topbar__week.asmi-ticker{display:flex}.topbar__week.asmi-ticker .topbar__label{display:none}}
+.asmi-topper__meta{font-size:12px;opacity:.85}
+.topper--top .asmi-topper__meta{color:rgba(255,255,255,.8)}
+.asmi-review__sub{display:block;font-size:12px;opacity:.75;margin-bottom:2px}
+.review .asmi-tag{margin-left:auto;align-self:flex-start}
+.review__text p{font-size:.95rem}
+.asmi-thanks{margin-top:20px;padding:20px 22px;border-radius:18px;background:#E8F5F1;border:1px solid rgba(0,97,103,.15)}
+.asmi-thanks h3{margin:0 0 6px;font-family:var(--f-head,Poppins);color:#006167}
+.asmi-thanks p{margin:0 0 12px}
+.asmi-thanks__btns{display:flex;flex-wrap:wrap;gap:10px;margin:0!important}
+.asmi-btn-ghost{background:#fff;border:1px solid #006167;color:#006167}
+.asmi-sec{padding:72px 0}
+.asmi-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:24px 0}
+.asmi-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.asmi-why{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.asmi-why li{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:14px;padding:16px}
+.asmi-why strong{display:block;color:#006167;margin-bottom:4px}
+.asmi-people{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px}
+.asmi-people figure{margin:0;width:220px;text-align:center}
+.asmi-people img{width:160px;height:160px;border-radius:50%;object-fit:cover}
+.asmi-people figcaption strong{display:block;margin-top:10px}
+.asmi-people figcaption span{font-size:14px;opacity:.7}
