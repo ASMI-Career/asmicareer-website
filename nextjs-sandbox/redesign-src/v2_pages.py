@@ -99,7 +99,7 @@ page('medical/entrance', 'NEET UG entrance exam', DRAFT +
 page('medical/admission', 'NEET UG admission and counselling', DRAFT +
  hero(crumbs('medical', 'Admission'), 'Medical · Admission', 'After NEET, the real race:', 'rounds, quotas and deadlines',
       'Your seat is decided in counselling, not on result day. Multiple authorities, quotas and rounds run in parallel. One wrong choice can cost a seat or a deposit.',
-      [('15% / 85%', 'All India / state quota'), ('4', 'rounds: R1, R2, R3, stray'), ('760+', 'medical colleges'), ('1', 'ASMI counsellor for all')]) +
+      [('15% / 85%', 'All India / state quota'), ('4', 'rounds: R1, R2, R3, stray'), ('860', 'medical colleges'), ('1', 'ASMI counsellor for all')]) +
  table('Processes', 'Which counselling decides which seat', 'Most students should register in more than one process.',
        ['Process', 'Run by', 'Seats', 'Who can apply'], [
     ['All India Quota (AIQ)', 'MCC', '15% govt seats, AIIMS, JIPMER, central universities, ESIC, AFMC*', 'All NEET qualified students'],
@@ -286,12 +286,16 @@ def extra(p, s):
     SHORTS = {'Varunchakravarti Bora': ('CZViC--CRWs', 'Varunchakravarti Bora', 'NEET AIR 1 · AIIMS Delhi'),
               'Arinjay Desai': ('CZViC--CRWs', 'Varunchakravarti Bora', 'NEET AIR 1 · AIIMS Delhi'),
               'A parent, Sangli': ('tZkb62DyiP0', 'Parent feedback', 'Medical admission with ASMI'),
-              'Vanshika Shah': ('ZNcJNQWsN_0', 'Medical topper', 'Testimonial'),
-              'Hriday Mathreja': ('CE_SeMFXMGE', 'Medical topper', 'Testimonial')}
+              'Vanshika Shah': ('ZNcJNQWsN_0', 'Rishi Balse', 'NEET AIR 6 · KEM Mumbai'),
+              'Hriday Mathreja': ('CE_SeMFXMGE', 'Palak Shah', 'NEET AIR 94 · AIIMS Delhi')}
     def vid(m):
         li = m.group(0); t = re.search(r'data-video-title="([^"]*)"', li)
-        if not t or t.group(1) not in SHORTS: return li
-        vid_, name, sub = SHORTS[t.group(1)]
+        hit = next((v for v in SHORTS.values() if v[0] in li), None)
+        if t and t.group(1) in SHORTS and not hit: hit = SHORTS[t.group(1)]
+        if not hit: return li
+        if hit[0] == 'ZNcJNQWsN_0': hit = SHORTS['Vanshika Shah']
+        if hit[0] == 'CE_SeMFXMGE': hit = SHORTS['Hriday Mathreja']
+        vid_, name, sub = hit
         cover = 'https://i.ytimg.com/vi/' + vid_ + '/oardefault.jpg" onerror="this.onerror=null;this.src=&#39;https://i.ytimg.com/vi/' + vid_ + '/hqdefault.jpg&#39;"'
         li = re.sub(r'(<img class="proof-video__cover" src=")[^"]*"(?: onerror="[^"]*")?', lambda m: m.group(1) + cover, li)
         li = re.sub(r'data-video="[^"]*" data-video-title="[^"]*"', f'data-video="https://youtube.com/shorts/{vid_}" data-video-title="{name}"', li)
@@ -299,10 +303,64 @@ def extra(p, s):
         return re.sub(r'<p class="proof-video__caption">.*?</p>', f'<p class="proof-video__caption"><strong>{name}</strong><span>{sub}</span></p>', li, flags=re.S)
     s = re.sub(r' onerror="this\.onerror=null;this\.src=\\\'[^"]*"', '', s)
     s = re.sub(r'<li class="proof-video".*?</li>', vid, s, flags=re.S)
+    # names fixed after the first run (titles changed by an earlier run)
+    s = s.replace('data-video-title="Medical topper"', 'data-video-title="Medical topper"')
+    # Why ASMI exists: cover from the video itself
+    s = re.sub(r'(<div class="why-film"[^>]*>\s*<img src=")[^"]*("[^>]*?)(?: style="[^"]*")?>', r'\1https://i.ytimg.com/vi/nXFCWw24UdU/hqdefault.jpg\2 style="object-fit:cover">', s)
+    # rank result page
+    if rel == 'rank-result/index.html' and 'asmi-rr.js' not in s:
+        s = s.replace('</body>', '<script src="/v2/asmi-in/asmi-rr.js?v=2" defer></script></body>')
+    # exam calendar from asmicareer.in
+    if rel.startswith('exam-calendar/'):
+        which = rel.split('/')[1] if rel.count('/') == 2 else 'all'
+        s = put(s, 'cal', r'(?<=<div class="ec__list" data-ec-pane="list">).*?(?=</div>\s*<template data-ecal-tpl>)', calendar(which))
+        s = re.sub(r'<template data-ecal-tpl>.*?</template>', '', s, flags=re.S)
     # services page body
     if rel == 'services/index.html':
         s = put(s, 'services', r'(?<=<main id="main" tabindex="-1">).*?(?=<section class="proof")', SERVICES_MAIN)
     return s
+
+TYPES = {'APPLICATION DEADLINE': ('application', 'Application'), 'APPLICATION': ('application', 'Application'), 'CORRECTION WINDOW': ('application', 'Correction'),
+         'REGISTRATION DEADLINE': ('application', 'Registration'), 'ADMIT CARD': ('admitcard', 'Admit card'), 'EXAM DATE': ('exam', 'Exam'),
+         'ALLOTMENT': ('result', 'Allotment'), 'MERIT LIST': ('result', 'Merit list'), 'SEAT MATRIX': ('counselling', 'Seat matrix'),
+         'NOTICE': ('counselling', 'Notice'), 'ASMI SEMINAR': ('counselling', 'ASMI seminar')}
+MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+def calendar(which):
+    start = TODAY[:8] + '01'
+    rows = []
+    for f, stream in (('events.json', 'med'), ('engineeringEvents.json', 'eng')):
+        for e in json.load(open(f'public/data/{f}')):
+            d = (e.get('expiry_date') or e['date'])[:10]
+            if d < start: continue
+            st = {'engineering': 'eng', 'medical': 'med'}.get(e.get('stream'), stream)
+            if 'PCM' in e['title']: st = 'eng'
+            if 'PCB' in e['title']: st = 'med'
+            rows.append((e['date'][:10], st, e))
+    rows += [r for r in EXTRA_EVENTS if r[0] >= start]
+    if which != 'all': rows = [r for r in rows if r[1] == which[:3]]
+    rows.sort(key=lambda r: r[0])
+    out, cur = '', None
+    for d, st, e in rows:
+        ym = d[:7]
+        if ym != cur:
+            if cur: out += '</ul></div>'
+            y, m = ym.split('-'); now = ym == TODAY[:7]
+            out += (f'<div class="ec-month"><h2 class="ec-month__title" id="ec-{ym}">{MON[int(m)-1]} {y}'
+                    + (' <span class="ec-month__now">This month</span>' if now else '') + '</h2><ul class="ec-month__list">')
+            cur = ym
+        cls, lab = TYPES.get(e['tag'], ('counselling', e['tag'].title()))
+        tent = 'tentative' in (e['title'] + e.get('display_date', '')).lower()
+        link = e.get('link') or ''
+        if link.startswith('/'): link = 'https://asmicareer.in' + link
+        y, m, dd = d.split('-')
+        out += (f'<li class="ec-item ec-item--{cls}"><span class="ec-item__icon" aria-hidden="true"></span><div class="ec-item__body">'
+                f'<p class="ec-item__meta"><span class="ec-item__type">{lab}</span><span class="ec-item__stream">{"Medical" if st == "med" else "Engineering"}</span></p>'
+                f'<h3 class="ec-item__title">{E(e["title"])}</h3><p class="ec-item__text">{E(e.get("display_date") or "")}'
+                + (f' · <a href="{E(link)}" target="_blank" rel="noopener">Official link</a>' if link else '')
+                + (f' · <a href="{E(e["pdf"])}" target="_blank" rel="noopener">Notice PDF</a>' if e.get('pdf') else '')
+                + f'</p></div><div class="ec-item__when"><strong>{int(dd)} {MON[int(m)-1][:3]} {y}</strong>'
+                f'<span class="ec-item__status {"is-expected" if tent else "is-official"}">{"Tentative" if tent else "Confirmed"}</span></div></li>')
+    return out + ('</ul></div>' if cur else '<p class="ec__note">No upcoming dates yet. New notifications are added as they come out.</p>')
 
 EXTRA_CSS = '''
 .asmi-draft{margin:12px auto 0;padding:8px 14px;border-radius:10px;background:#FFF6D6;border:1px dashed #d9b400;font-size:13px;color:#6b5600}

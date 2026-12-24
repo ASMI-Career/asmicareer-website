@@ -27,6 +27,9 @@ for f, stream in (('events.json', 'med'), ('engineeringEvents.json', 'eng')):
         if 'PCM' in e['title']: s = 'eng'
         if 'PCB' in e['title'] or 'NEET' in e['title']: s = 'med'
         evs.append((e['date'][:10], s, e))
+EXTRA_EVENTS = [('2026-12-23', 'eng', {'tag': 'APPLICATION', 'title': 'BITSAT 2027 — Application form live by 23 Dec 2026 (tentative)',
+                 'date': '2026-12-23', 'display_date': '23rd December 2026 (tentative)', 'link': 'https://admissions.bits-pilani.ac.in/FD/FD.html'})]
+evs += [e for e in EXTRA_EVENTS if e[0] >= TODAY or True]
 evs.sort(key=lambda x: x[0])
 def fmt(d):
     y, m, dd = d.split('-'); return f"{int(dd)} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(m)-1]}"
@@ -55,20 +58,20 @@ TOP = [(1, 'Varunchakravarti Bora', 720, 'AIIMS Delhi', 'varunchakravarti-bora')
        (1622, 'Amit Honmore', 700, 'AIIMS Bhopal', 'amit-honmore'),
        # from ASMI brochures 2021-2023
        (6, 'Rishi Balse', 710, 'KEM Mumbai', 'toppers/rishi-balse.webp'),
-       (53, 'Shaun Dsuza', 710, 'KEM Mumbai', 'toppers/shaun-dsuza.webp'),
+       (53, 'Shaun DSouza', 710, 'KEM Mumbai', 'toppers/shaun-dsuza.webp'),
        (82, 'Harshkumar Singh', 706, 'AIIMS Delhi', 'toppers/harshkumar-singh.webp'),
        (94, 'Palak Shah', 705, 'AIIMS Delhi', 'toppers/palak-shah.webp'),
        (364, 'Uzair Rulani', 697, 'AIIMS Bhopal', 'toppers/uzair-rulani.webp'),
        (406, 'Anushka Thakur', 695, 'KEM Mumbai', 'toppers/anushka-thakur.webp'),
        (433, 'Gauri Bendre', 695, 'KEM Mumbai', 'toppers/gauri-bendre.webp'),
        (484, 'Kaushik Thakur', 695, 'BJ Pune', 'toppers/kaushik-thakur.webp'),
-       ('NEET 2021', 'Aditya Rasal', 707, 'AIIMS Delhi', 'toppers/aditya-rasal.webp'),
-       ('NEET 2022', 'Juzer Malbari', 700, 'KEM Mumbai', 'toppers/juzer-malbari.webp'),
-       ('NEET 2022', 'Varad Jadhav', 700, 'AIIMS Delhi', 'toppers/varad-jadhav.webp'),
-       ('NEET 2021', 'Tanya Talreja', 697, 'KEM Mumbai', 'toppers/tanya-talreja.webp'),
-       ('NEET 2021', 'Aadya Deshpande', 692, 'KEM Mumbai', 'toppers/aadya-deshpande.webp'),
-       ('NEET 2022', 'Rajesh Madvaikar', 685, 'AFMC Pune', 'toppers/rajesh-madvaikar.webp'),
-       ('NEET 2022', 'Viraj Mohite', 675, 'KEM Mumbai', 'toppers/viraj-mohite.webp')]
+       ('NEET', 'Aditya Rasal', 707, 'AIIMS Delhi', 'toppers/aditya-rasal.webp'),
+       ('NEET', 'Juzer Malbari', 700, 'KEM Mumbai', 'toppers/juzer-malbari.webp'),
+       ('NEET', 'Varad Jadhav', 700, 'AIIMS Delhi', 'toppers/varad-jadhav.webp'),
+       ('NEET', 'Tanya Talreja', 697, 'KEM Mumbai', 'toppers/tanya-talreja.webp'),
+       ('NEET', 'Aadya Deshpande', 692, 'KEM Mumbai', 'toppers/aadya-deshpande.webp'),
+       ('NEET', 'Rajesh Madvaikar', 685, 'AFMC Pune', 'toppers/rajesh-madvaikar.webp'),
+       ('NEET', 'Viraj Mohite', 675, 'KEM Mumbai', 'toppers/viraj-mohite.webp')]
 TOP.sort(key=lambda t: (not isinstance(t[0], int), t[0] if isinstance(t[0], int) else -t[2]))
 ENG_TOP = [('IIT Bombay', 'Atharv Kurde', 'toppers/atharv-kurde.webp'), ('IIT Bombay', 'Gayatri Moghe', 'toppers/gayatri-moghe.webp'),
            ('IIT Delhi', 'Ishaan Lakhotia', 'toppers/ishaan-lakhotia.webp'), ('IIT Madras', 'Naseer Jamadar', 'toppers/naseer-jamadar.webp')]
@@ -76,8 +79,8 @@ def toppers(extra=''):
     return ''.join(
         f'<li class="topper{" topper--top" if isinstance(air,int) and air < 100 else ""}"{extra}>'
         f'<img class="topper__face" src="{A}/{img if '/' in img else 'testimonials/'+img+'.jpg'}" width="48" height="48" alt="" loading="lazy">'
-        f'<span class="topper__air">{"AIR "+str(air) if isinstance(air,int) else air}</span><span class="topper__name">{n}</span>'
-        f'<span class="asmi-topper__meta">{sc}/720 · {c}</span></li>' for air, n, sc, c, img in TOP)
+        f'<span class="topper__air">{"AIR "+str(air) if isinstance(air,int) else "NEET "+YEAR.get(n,"")}</span><span class="topper__name">{n}</span>'
+        f'<span class="asmi-topper__meta">{sc}/720 · {c}{" · " + YEAR[n] if n in YEAR else ""}</span></li>' for air, n, sc, c, img in TOP)
 MED_T = [('Varunchakravarti Bora', 'NEET 2023 AIR 1 · AIIMS Delhi', 'varunchakravarti-bora',
           'After scoring 720 in NEET, I mistakenly chose only the All India Quota. I contacted Anish Sir, and with his excellent guidance, we reset the quota and added AIIMS Delhi. I advise all NEET aspirants to undergo proper counselling with ASMI Career when applying for Medical Admission.'),
          ('Renuka Bhandari', 'Armed Forces Medical College, Pune', 'renuka-bhandari',
@@ -110,12 +113,20 @@ def reviews(lst, stream):
                 else f'<span class="review__face" aria-hidden="true">{"".join(w[0] for w in n.split()[:2])}</span>')
         out += (f'<li class="review"><span class="review__mark" aria-hidden="true">“</span>'
                 f'<blockquote class="review__text"><p>{E(q)}</p></blockquote><p class="review__by">{face}'
-                f'<span class="review__who"><strong>{E(n)}</strong><span class="asmi-review__sub">{E(sub)}</span>'
+                f'<span class="review__who"><strong>{E(n)}</strong><span class="asmi-review__sub">{E(sub)}{" · " + YEAR[n] if n in YEAR and YEAR[n] not in sub else ""}</span>'
                 f'<span class="review__stars" aria-label="5 stars">{STAR*5}</span></span>'
                 f'<span class="asmi-tag asmi-tag--{stream}">{"Medical" if stream=="med" else "Engineering"}</span></p></li>')
     return out
 
-RESULTS = [(n, (f'NEET AIR {a}' if isinstance(a, int) else a) + f' · {sc}/720', c, '2023' if a == 1 else (a[-4:] if isinstance(a, str) else '')) for a, n, sc, c, _ in TOP] + [(n, 'JEE', c, '') for c, n, _ in ENG_TOP] + [
+YEAR = {}
+for y, names in {'2024': ['Umayma Malbari', 'Soham Gaykar', 'Maulik Patel', 'Sammed Patil', 'Satyajit Jagtap', 'Kartik Satpute', 'Amit Honmore', 'Renuka Bhandari', 'Aditi Sawant', 'Shivansh Siingh'],
+                 '2023': ['Varunchakravarti Bora', 'Shaun DSouza', 'Harshkumar Singh', 'Palak Shah', 'Uzair Rulani', 'Anushka Thakur', 'Gauri Bendre', 'Kaushik Thakur'],
+                 '2022': ['Rishi Balse', 'Juzer Malbari', 'Varad Jadhav', 'Rajesh Madvaikar', 'Viraj Mohite', 'Gayatri Moghe', 'Ishaan Lakhotia'],
+                 '2021': ['Manasi Gaud', 'Ekantika Bajaj', 'Manasi Boraste', 'Anushka Khokale', 'Sakshi Sharma', 'Aditya Ranade', 'Aaditya Deshpande', 'Omar Raza', 'Shashwat Singh'],
+                 '2020': ['Aditya Rasal', 'Tanya Talreja', 'Aadya Deshpande', 'Atharv Kurde', 'Naseer Jamadar']}.items():
+    for n in names: YEAR[n] = y
+for n in ('Harsh Raju Ahire', 'Aditya Rajkumar Patil', 'Aditya Vikram Farate'): YEAR[n] = '2025'
+RESULTS = [(n, (f'NEET AIR {a}' if isinstance(a, int) else 'NEET') + f' · {sc}/720', c, YEAR.get(n, '')) for a, n, sc, c, _ in TOP] + [(n, 'JEE', c, '') for c, n, _ in ENG_TOP] + [
     ('Renuka Bhandari', 'NEET', 'Armed Forces Medical College, Pune', ''), ('Aditi Sawant', 'NEET (OCI)', 'AIIMS Delhi', ''),
     ('Shivansh Siingh', 'NEET · 691/720', 'Seth GS Medical College, Mumbai', ''),
     ('Harsh Raju Ahire', 'JEE Advanced', 'IIT Bombay, Mechanical', '2025'), ('Aditya Rajkumar Patil', 'JEE Advanced', 'IIT Madras, Civil', '2025'),
@@ -197,15 +208,18 @@ for d, _, fs in os.walk(ROOT):
                 f'<ul class="ss-toppers">{toppers()}</ul>')
         s = re.sub(r'(<h2 class="ss-block__title">NEET toppers we counselled</h2>)', r'\1', s)
         if 'marquee--reviews' in s or '<!--asmi:rev-med-->' in s:
+            rel = os.path.relpath(p, ROOT).split(os.sep)[0]
+            A1, A2 = (MED_T[:5], MED_T[5:]) if rel == 'medical' else (ENG_T[:3], ENG_T[3:]) if rel == 'engineering' else (MED_T, ENG_T)
+            s1, s2 = ('med', 'med') if rel == 'medical' else ('eng', 'eng') if rel == 'engineering' else ('med', 'eng')
             s = put(s, 'rev-med', r'(?<=<div class="marquee marquee--reviews">)\s*<ul class="marquee__track">.*?</ul>',
-                    f'<ul class="marquee__track">{reviews(MED_T, "med")}</ul>')
+                    f'<ul class="marquee__track">{reviews(A1, s1)}</ul>')
             s = put(s, 'rev-eng', r'(?<=<div class="marquee marquee--reviews marquee--reverse">)\s*<ul class="marquee__track">.*?</ul>',
-                    f'<ul class="marquee__track">{reviews(ENG_T, "eng")}</ul>')
+                    f'<ul class="marquee__track">{reviews(A2, s2)}</ul>')
             s = s.replace('<p class="proof__label" data-reveal>What families say on Google</p>',
                           '<p class="proof__label" data-reveal>Straight from our students</p>')
         if '<ul class="ss-reviews"' in s or '<!--asmi:ss-rev-->' in s:
             s = put(s, 'ss-rev', r'<ul class="ss-reviews"[^>]*>.*?</ul>',
-                    '<ul class="ss-reviews">' + reviews(MED_T, 'med') + reviews(ENG_T, 'eng') + '</ul>')
+                    '<ul class="ss-reviews">' + ('' if '/engineering/' in p else reviews(MED_T, 'med')) + ('' if '/medical/' in p else reviews(ENG_T, 'eng')) + '</ul>')
             s = s.replace('<h2 class="ss-block__title">What families say</h2>', '<h2 class="ss-block__title">Straight from our students</h2>')
         s = put(s, 'ss-table', r'<tbody>.*?</tbody>', '<tbody>' + ''.join(
             f'<tr data-row-year="{y}"><th scope="row">{n}</th><td>{ex}</td><td>{c}</td><td>{y or "–"}</td></tr>' for n, ex, c, y in RESULTS) + '</tbody>') if 'ss-results__table' in s else s
@@ -246,6 +260,9 @@ a.asmi-branch-wa{display:inline-flex;align-items:center;gap:5px;padding:4px 10px
 a.asmi-branch-wa:hover{background:#1ebe5a}
 .branch__meta{flex-wrap:wrap;gap:8px}
 .asmi-topper__meta{font-size:12px;opacity:.85}
+.proof__toppers .marquee__track{animation-duration:160s!important}
+.ss-toppers{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ss-toppers .topper{width:auto!important;max-width:none!important}
 .topper--top a.asmi-branch-wa{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#25D366;color:#fff!important;font-size:13px;font-weight:600;text-decoration:none}
 a.asmi-branch-wa:hover{background:#1ebe5a}
 .branch__meta{flex-wrap:wrap;gap:8px}

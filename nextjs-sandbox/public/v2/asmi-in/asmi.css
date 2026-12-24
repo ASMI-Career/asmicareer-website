@@ -17,6 +17,9 @@ a.asmi-branch-wa{display:inline-flex;align-items:center;gap:5px;padding:4px 10px
 a.asmi-branch-wa:hover{background:#1ebe5a}
 .branch__meta{flex-wrap:wrap;gap:8px}
 .asmi-topper__meta{font-size:12px;opacity:.85}
+.proof__toppers .marquee__track{animation-duration:160s!important}
+.ss-toppers{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ss-toppers .topper{width:auto!important;max-width:none!important}
 .topper--top a.asmi-branch-wa{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#25D366;color:#fff!important;font-size:13px;font-weight:600;text-decoration:none}
 a.asmi-branch-wa:hover{background:#1ebe5a}
 .branch__meta{flex-wrap:wrap;gap:8px}
