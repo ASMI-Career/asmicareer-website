@@ -222,7 +222,7 @@ COMPARE = [
  ('Deemed university and offline registrations', N, N, 'MCC deemed', 'All incl. offline')]
 PKG = [('Free', '₹0', 'See where you stand.', '/v2/sign-up/'),
        ('Basic · full tool', '₹4,999', 'The full ASMI tool for the season.', '/v2/packages/'),
-       ('Counsellor · 1-on-1', '₹15,999', 'A counsellor for every round.', '/v2/book-free-session/'),
+       ('Counsellor · 1-on-1', '₹35,000', 'A counsellor for every round.', '/v2/book-free-session/'),
        ('NRI / Management quota', '₹60,000', 'Flat fee · No deadline · Same price anytime.', 'https://wa.me/917410019074?text=Hi%2C%20I%20want%20to%20know%20about%20the%20NRI%2FManagement%20Quota%20package.')]
 NRI = [('Medical admission guidance', 'Start-to-finish guidance for NRI and management quota admissions in private and deemed universities.'),
        ('One-to-one counselling', 'Seat planning under NRI / management quota, budget mapping and university selection.'),
@@ -315,6 +315,7 @@ def extra(p, s):
         which = rel.split('/')[1] if rel.count('/') == 2 else 'all'
         s = put(s, 'cal', r'(?<=<div class="ec__list" data-ec-pane="list">).*?(?=</div>\s*<template data-ecal-tpl>)', calendar(which))
         s = re.sub(r'<template data-ecal-tpl>.*?</template>', '', s, flags=re.S)
+    s = s.replace('₹15,999', '₹35,000').replace('15999', '35000')
     # services page body
     if rel == 'services/index.html':
         s = put(s, 'services', r'(?<=<main id="main" tabindex="-1">).*?(?=<section class="proof")', SERVICES_MAIN)
