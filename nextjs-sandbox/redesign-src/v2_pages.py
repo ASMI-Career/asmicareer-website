@@ -264,6 +264,54 @@ SERVICES_MAIN = (
  + cards('NRI / Management quota package · ₹60,000', 'Complete medical admission counselling for NRI and management seats', 'Flat fee · No deadline · Same price anytime.', NRI, cols=2)
  + table('Coverage', 'Admission processes we cover', 'If your process isn\'t listed, ask us: we track 100+ exams.', ['Stream', 'Processes'], [[a, b] for a, b in COVER]))
 
+# ---------------- SERVICES x PACKAGES (merged page) ----------------
+MCOLS = ['Free · ₹0', 'Basic · ₹4,999', 'Counsellor · ₹35,000', 'NRI / Mgmt · ₹60,000', 'Institutes']
+MATRIX = [
+ ('Admission guidance', 'How each admission process works, what to do and when.',
+  ['Free seminars and webinars', 'Process videos for your exams', 'Start-to-end, with a session before every round', 'Start-to-end for NRI and management seats', 'Seminars at your institute']),
+ ('One-on-one counselling', 'Your marks, category, budget, city and college quality, discussed personally.',
+  [N, N, 'Your own counsellor · no limit on sessions', 'NRI specialist · no limit on sessions', 'On request']),
+ ('College preference list', 'The ordered list of colleges you submit in each process.',
+  [N, 'Build your own in the tool + PDF', 'Built with you, for every process and every round', 'Deemed + private management lists, every round', 'Tool for every student']),
+ ('Round-wise cutoff data', 'Closing ranks by college, round and category.',
+  ['Your count + top 3 colleges', 'Every college in India, with fees and bonds', 'Full data + ASMI cutoff booklet', 'NRI and management closing ranks', 'Full data']),
+ ('Admission form filling', 'Registration, choice filling and locking on the official portals.',
+  [N, 'Step-by-step form-filling videos (you fill)', 'Filled with you on screen share · MCC + Maharashtra', 'Deemed, offline and NRI eligibility forms', 'On request']),
+ ('Document verification', 'Certificates checked before they cost you a seat.',
+  [N, 'Document checklist', 'Checked, scanned and organised into one PDF', 'Including NRI sponsorship and bank documents', N]),
+ ('WhatsApp / SMS alerts', 'Registration windows, seat matrices, results and reporting dates.',
+  ['Exam calendar', 'Alerts for your processes', 'Alerts + ASMI group for instant help', 'NRI windows and verification schedules', Y]),
+ ('Post-allotment assistance', 'After each round: keep, upgrade or exit; fees, DD, hostel and reporting.',
+  [N, N, Y, Y, N]),
+ ('Dedicated helpline', 'Someone who already knows your case.',
+  [N, 'WhatsApp + AI doubt help', 'Priority line · student, father and mother numbers saved', 'Priority line · 3 family numbers', 'One contact person at ASMI']),
+ ('Entrance exam guidance', 'Which exams to take and error-free exam forms.',
+  ['Exam calendar', 'Exam alerts', 'Exam form check with your counsellor', N, 'Seminars']),
+ ('Career Aptitude Test', 'Best-fit careers before choosing a course.',
+  [N, N, 'On request', N, 'On request']),
+]
+MERGED = (
+ '<section class="asmi-mx" id="services-in-packages"><div class="container"><header class="pcards__head"><p class="kicker">Services in each package</p>'
+ '<h2 class="pcards__title">How every ASMI service is covered</h2><p class="pcards__text">Same honest guidance in every plan. The difference is how much we do <em>with</em> you: '
+ 'Basic gives you the tools to do it yourself; Counsellor and NRI have an ASMI counsellor doing it alongside you, every round.</p></header>'
+ '<div class="asmi-table-wrap"><table class="asmi-table asmi-mx__table"><thead><tr><th>Service</th>' + ''.join(f'<th{" class=is-top" if "Counsellor" in c else ""}>{c}</th>' for c in MCOLS) + '</tr></thead><tbody>'
+ + ''.join(f'<tr><th scope="row"><strong>{n}</strong><span>{d}</span></th>' + ''.join(f'<td{" class=is-top" if i == 2 else ""}>{v}</td>' for i, v in enumerate(vals)) + '</tr>' for n, d, vals in MATRIX)
+ + '</tbody></table></div><p class="asmi-note">Additional state form filling: ₹5,000 per state. All charges include GST. Service-to-package mapping is a first draft for ASMI to confirm.</p></div></section>'
+ + helps('How we deliver it: your path with a counsellor', [
+    ('Kickstart your journey', 'Attend our session to understand the admission process and cutoffs across India.'),
+    ('Expert advice, tailored for you', 'Talk to ASMI about your admission chances and enrol for full support.'),
+    ('Stay in the loop', 'We add you to the ASMI group for real-time updates and immediate help.'),
+    ('One-on-one guidance', 'A session with your counsellor on admissions, colleges, budget and more.'),
+    ('Document verification', 'We verify, scan and give your documents as a PDF, with anything else required.'),
+    ('Post-results action plan', 'Next steps in our expert seminar, plus a detailed cutoff booklet.'),
+    ('Crafting perfect preferences', 'A preference list tailored to your goals and rank.'),
+    ('Round 1 ready', 'Hands-on support for registration and choice filling.'),
+    ('Analyse and strategise', 'After every result: reporting, upgrade and cutoff analysis.'),
+    ('Support for every round', 'However many rounds, we refine preferences with you.'),
+    ('Your admission, secured', 'Final college: fee structure and documents for reporting.')])
+ + cards('NRI / Management quota package · ₹60,000', 'Complete medical admission counselling for NRI and management seats', 'Flat fee · No deadline · Same price anytime. ' + btn(PKG[3][3], 'Ask about the NRI package', 'btn btn--cta'), NRI, cols=2)
+ + table('Coverage', 'Admission processes we cover', 'If your process isn\'t listed, ask us: we track 100+ exams.', ['Stream', 'Processes'], [[a, b] for a, b in COVER]))
+
 def extra(p, s):
     rel = os.path.relpath(p, ROOT)
     # exam cards on home
@@ -319,8 +367,18 @@ def extra(p, s):
             s = s.replace('<!--/asmi:cal--></div>', '<!--/asmi:cal--></div>' + calendar_grid(which), 1)
     s = s.replace('₹15,999', '₹35,000').replace('15999', '35000')
     # services page body
-    if rel == 'services/index.html':
-        s = put(s, 'services', r'(?<=<main id="main" tabindex="-1">).*?(?=<section class="proof")', SERVICES_MAIN)
+    if rel == 'services/index.html':   # merged into packages
+        s = re.sub(r'<head>', '<head><meta http-equiv="refresh" content="0; url=/v2/packages/#services-in-packages"><link rel="canonical" href="/v2/packages/">', s, count=1) if 'http-equiv="refresh"' not in s else s
+        s = put(s, 'services', r'(?<=<main id="main" tabindex="-1">).*?(?=<section class="proof")',
+                '<section class="ph"><div class="container"><p>Services and packages are now on one page. <a href="/v2/packages/#services-in-packages">Open Services &amp; packages</a>.</p></div></section>')
+    if rel == 'packages/index.html':
+        s = put(s, 'merged', r'<section class="cmp".*?</section>', MERGED)
+        s = s.replace('<span aria-current="page">Packages</span>', '<span aria-current="page">Services &amp; packages</span>')
+        s = s.replace('>NEET and JEE counselling packages<', '>Services and packages<')
+        s = re.sub(r'<title>[^<]*</title>', '<title>Services &amp; packages · NEET and JEE counselling – ASMI Career</title>', s, count=1)
+    # nav + footer labels
+    s = re.sub(r'(<a[^>]*href="[^"]*packages/(?:index\.html)?"[^>]*>)Packages<', r'\1Services &amp; Packages<', s)
+    s = re.sub(r'href="([^"]*?)services/index\.html"', r'href="\1packages/index.html#services-in-packages"', s)
     return s
 
 TYPES = {'APPLICATION DEADLINE': ('application', 'Application'), 'APPLICATION': ('application', 'Application'), 'CORRECTION WINDOW': ('application', 'Correction'),
@@ -425,6 +483,13 @@ def calendar(which):
     return out + ('</ul></div>' if cur else '<p class="ec__note">No upcoming dates yet. New notifications are added as they come out.</p>')
 
 EXTRA_CSS = '''
+.asmi-mx{padding:72px 0}
+.asmi-mx__table th[scope=row]{min-width:230px;text-align:left}
+.asmi-mx__table th[scope=row] span{display:block;font-weight:400;font-size:13px;opacity:.7;margin-top:2px}
+.asmi-mx__table td{font-size:14px;min-width:150px;vertical-align:top}
+.asmi-mx__table .is-top{background:rgba(0,95,90,.07)}
+.asmi-mx__table thead th.is-top{background:#0b5b57;color:#fff}
+
 .asmi-draft{margin:12px auto 0;padding:8px 14px;border-radius:10px;background:#FFF6D6;border:1px dashed #d9b400;font-size:13px;color:#6b5600}
 .asmi-table-wrap{overflow-x:auto;margin-top:24px;border-radius:16px;border:1px solid rgba(0,0,0,.08);background:#fff}
 .asmi-table{width:100%;border-collapse:collapse;font-size:15px}
