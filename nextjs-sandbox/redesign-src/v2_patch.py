@@ -182,6 +182,23 @@ def put(s, name, pattern, body, flags=re.S):
 
 exec(open(os.path.join(os.path.dirname(__file__), 'v2_pages.py'), encoding='utf-8').read())
 CSS_LINK = '<link rel="stylesheet" href="/v2/asmi-in/asmi.css?v=' + str(int(os.path.getmtime(__file__))) + '">'
+# ---------- WhatsApp prefilled messages (CRM matches on exact wording; edit only here) ----------
+from urllib.parse import quote
+def encodeURIComponent(t): return quote(t, safe="-_.!~*'()")   # same output as JavaScript's encodeURIComponent
+WA_MESSAGES = {
+    'float': 'Hi ASMI, I visited your website and need help with admissions.',
+    'downloads_updates': 'Hi ASMI, I want free exam updates on WhatsApp.',
+}
+def wa_messages(rel, s):
+    # floating button on every page: keep its number, set the text
+    s = re.sub(r'(<a class="wa-float" href="https://wa\.me/)(\d+)(?:\?text=[^"]*)?"',
+               lambda m: f'{m.group(1)}{m.group(2)}?text={encodeURIComponent(WA_MESSAGES["float"])}"', s)
+    # downloads page (/downloads/ only): the "WhatsApp me updates" button
+    if rel == 'downloads/index.html':
+        s = re.sub(r'(<a class="btn btn--cta btn--on-dark" href="https://wa\.me/)(\d+)(?:\?text=[^"]*)?("[^>]*data-track-place="downloads">)',
+                   lambda m: f'{m.group(1)}{m.group(2)}?text={encodeURIComponent(WA_MESSAGES["downloads_updates"])}{m.group(3)}', s)
+    return s
+
 changed = 0
 for d, _, fs in os.walk(ROOT):
     for f in fs:
@@ -191,6 +208,7 @@ for d, _, fs in os.walk(ROOT):
         s = s.replace('</head>', CSS_LINK + '</head>', 1)
         s = s.replace('91XXXXXXXXXX', '917410019074')
         s = extra(p, s)
+        s = wa_messages(os.path.relpath(p, ROOT).replace(os.sep, '/'), s)
         s = put(s, 'ticker', r'<span class="topbar__week">.*?</span>\s*</span>(?=\s*<a class="topbar__calendar")', TICKER)
         s = re.sub(r'<a class="asmi-branch-wa"[^>]*>.*?</a>', '', s, flags=re.S)
         for city, n in BR.items():
