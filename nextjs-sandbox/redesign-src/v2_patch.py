@@ -193,12 +193,30 @@ WA_MESSAGES = {
     'float': 'Hi ASMI, I visited your website and need help with admissions.',
     'downloads_updates': 'Hi ASMI, I want free exam updates on WhatsApp.',
     'neet_booklet': 'Hi ASMI, please send me the free NEET cutoff booklet, round-wise.',
+    'exam_updates': 'Hi ASMI, I want free exam updates on WhatsApp.',
+    'general': 'Hi ASMI, I visited your website and need help with admissions.',
 }
+# reminder / update buttons whose old text is replaced by WA_MESSAGES['exam_updates'] (CRM Reminders flow)
+WA_TO_EXAM_UPDATES = [
+    'Hi ASMI, please send me counselling date reminders.',                                  # "Get reminders"
+    'Hi ASMI, please send me new medical cutoff PDFs and lists after every round.',         # downloads/medical "WhatsApp me updates"
+    'Hi ASMI, please send me new engineering cutoff PDFs and lists after every round.',     # downloads/engineering "WhatsApp me updates"
+    'Hi ASMI, please send me exam and counselling date reminders.',                         # exam-calendar "WhatsApp reminders"
+    'Hi ASMI, please send me medical exam and counselling date reminders.',
+    'Hi ASMI, please send me engineering exam and counselling date reminders.',
+    'Hi ASMI, please send me new NEET / JEE notices and dates on WhatsApp.',                # news "Get alerts on WhatsApp"
+]
 def wa_link(number, msg): return f'https://wa.me/{number}?text={encodeURIComponent(msg)}'
 def wa_messages(rel, s):
     # floating button on every page
     s = re.sub(r'<a class="wa-float" href="https://wa\.me/\d+(?:\?text=[^"]*)?"',
                lambda m: f'<a class="wa-float" href="{wa_link(TEST_BUTTONS_NUMBER, WA_MESSAGES["float"])}"', s)
+    # message-only changes (numbers kept as they are)
+    for old_msg in WA_TO_EXAM_UPDATES:
+        s = re.sub(r'(href="https://wa\.me/\d+)\?text=' + re.escape(encodeURIComponent(old_msg)) + '"',
+                   lambda m: f'{m.group(1)}?text={encodeURIComponent(WA_MESSAGES["exam_updates"])}"', s)
+    # every WhatsApp button with no prefilled text gets the general message
+    s = re.sub(r'(href="https://wa\.me/\d+)"', lambda m: f'{m.group(1)}?text={encodeURIComponent(WA_MESSAGES["general"])}"', s)
     # TEST: every WhatsApp button goes to the CRM test number (messages untouched)
     if USE_CRM_TEST_NUMBER:
         s = re.sub(r'https://wa\.me/\d+', f'https://wa.me/{CRM_TEST_NUMBER}', s)
