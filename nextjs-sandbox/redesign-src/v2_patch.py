@@ -185,18 +185,28 @@ CSS_LINK = '<link rel="stylesheet" href="/v2/asmi-in/asmi.css?v=' + str(int(os.p
 # ---------- WhatsApp prefilled messages (CRM matches on exact wording; edit only here) ----------
 from urllib.parse import quote
 def encodeURIComponent(t): return quote(t, safe="-_.!~*'()")   # same output as JavaScript's encodeURIComponent
+WA_NUMBER = '917410019074'          # main ASMI WhatsApp number (all other buttons)
+CRM_TEST_NUMBER = '918591219077'    # CRM test number, LOCAL TESTING ONLY
+USE_CRM_TEST_NUMBER = True          # switch back: set to False (or set CRM_TEST_NUMBER = WA_NUMBER)
+TEST_BUTTONS_NUMBER = CRM_TEST_NUMBER if USE_CRM_TEST_NUMBER else WA_NUMBER
 WA_MESSAGES = {
     'float': 'Hi ASMI, I visited your website and need help with admissions.',
     'downloads_updates': 'Hi ASMI, I want free exam updates on WhatsApp.',
+    'neet_booklet': 'Hi ASMI, please send me the free NEET cutoff booklet, round-wise.',
 }
+def wa_link(number, msg): return f'https://wa.me/{number}?text={encodeURIComponent(msg)}'
 def wa_messages(rel, s):
-    # floating button on every page: keep its number, set the text
-    s = re.sub(r'(<a class="wa-float" href="https://wa\.me/)(\d+)(?:\?text=[^"]*)?"',
-               lambda m: f'{m.group(1)}{m.group(2)}?text={encodeURIComponent(WA_MESSAGES["float"])}"', s)
-    # downloads page (/downloads/ only): the "WhatsApp me updates" button
-    if rel == 'downloads/index.html':
-        s = re.sub(r'(<a class="btn btn--cta btn--on-dark" href="https://wa\.me/)(\d+)(?:\?text=[^"]*)?("[^>]*data-track-place="downloads">)',
-                   lambda m: f'{m.group(1)}{m.group(2)}?text={encodeURIComponent(WA_MESSAGES["downloads_updates"])}{m.group(3)}', s)
+    # floating button on every page
+    s = re.sub(r'<a class="wa-float" href="https://wa\.me/\d+(?:\?text=[^"]*)?"',
+               lambda m: f'<a class="wa-float" href="{wa_link(TEST_BUTTONS_NUMBER, WA_MESSAGES["float"])}"', s)
+    if rel == 'downloads/index.html':   # /downloads/ only
+        # "WhatsApp me updates" button
+        s = re.sub(r'(<a class="btn btn--cta btn--on-dark" href=")https://wa\.me/\d+(?:\?text=[^"]*)?("[^>]*data-track-place="downloads">)',
+                   lambda m: f'{m.group(1)}{wa_link(TEST_BUTTONS_NUMBER, WA_MESSAGES["downloads_updates"])}{m.group(2)}', s)
+        # "NEET cutoff booklet, round-wise" resource button (message unchanged)
+        neet_q = '?text=' + encodeURIComponent(WA_MESSAGES['neet_booklet'])
+        s = re.sub(r'(class="dl-item__wa" href=")https://wa\.me/\d+' + re.escape(neet_q) + '"',
+                   lambda m: f'{m.group(1)}{wa_link(TEST_BUTTONS_NUMBER, WA_MESSAGES["neet_booklet"])}"', s)
     return s
 
 changed = 0
