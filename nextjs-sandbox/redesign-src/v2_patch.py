@@ -199,6 +199,9 @@ def wa_messages(rel, s):
     # floating button on every page
     s = re.sub(r'<a class="wa-float" href="https://wa\.me/\d+(?:\?text=[^"]*)?"',
                lambda m: f'<a class="wa-float" href="{wa_link(TEST_BUTTONS_NUMBER, WA_MESSAGES["float"])}"', s)
+    # TEST: every WhatsApp button goes to the CRM test number (messages untouched)
+    if USE_CRM_TEST_NUMBER:
+        s = re.sub(r'https://wa\.me/\d+', f'https://wa.me/{CRM_TEST_NUMBER}', s)
     if rel == 'downloads/index.html':   # /downloads/ only
         # "WhatsApp me updates" button
         s = re.sub(r'(<a class="btn btn--cta btn--on-dark" href=")https://wa\.me/\d+(?:\?text=[^"]*)?("[^>]*data-track-place="downloads">)',
