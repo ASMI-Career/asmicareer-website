@@ -340,7 +340,7 @@
 
     const OPEN_STATES = [
       'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Dadra Nagar Haveli', 'Delhi', 'Gujarat', 'Haryana', 'Himachal Pradesh',
-      'Jharkhand', 'Karnataka', 'Kerala', 'Manipur', 'Meghalaya', 'Pondicherry',
+      'Jammu Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Manipur', 'Meghalaya', 'Pondicherry',
       'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'
     ];
     const OPEN_STATE_CATS = {
@@ -352,6 +352,7 @@
       'Dadra_Nagar_Haveli': ['MQ'],
       'Delhi': ['UR', 'EWS', 'OBC', 'SC', 'ST', 'PWD', 'DEF', 'ARMY'],
       'Gujarat': ['MBBS_UR', 'MBBS_EWS', 'MBBS_SEBC', 'MBBS_SC', 'MBBS_ST', 'MBBS_MQ', 'MBBS_NRI', 'BDS_UR', 'BDS_EWS', 'BDS_SEBC', 'BDS_SC', 'BDS_ST', 'BDS_MQ', 'BDS_NRI'],
+      'Jammu_Kashmir': ['OM', 'EWS', 'OBC', 'SC', 'ST1', 'ST2', 'RBA', 'ALC', 'STK', 'STL', 'PVT_OPEN', 'PVT_MGMT', 'PVT_HM', 'PVT_PB', 'PVT_NRI'],
       'Haryana': ['MQ_MINORITY', 'MGT'],
       'Himachal_Pradesh': ['MANAGEMENT_QUOTA', 'NRI_QUOTA'],
       'Jharkhand': ['MQ', 'NRI'],
@@ -444,7 +445,7 @@
           subtitleEl.textContent = 'Maharashtra State Quota  Govt & Private  MBBS seats';
         } else if (c === 'OPEN') {
           titleEl.textContent = 'Open States — Management Quota';
-          subtitleEl.textContent = '21 states  MQ & NRI quota  MBBS seats';
+          subtitleEl.textContent = '22 states  MQ & NRI quota  MBBS seats';
         }
       }
 
@@ -598,7 +599,7 @@
       const cards = [
         { id: 'MCC', title: 'MCC AIQ', subtitle: 'All India Quota  Govt colleges' },
         { id: 'MH', title: 'MH State', subtitle: 'Maharashtra CAP  Govt & Private' },
-        { id: 'OPEN', title: 'Open States', subtitle: '21 states  MQ & NRI quota' }
+        { id: 'OPEN', title: 'Open States', subtitle: '22 states  MQ & NRI quota' }
       ];
 
       container.innerHTML = cards.map(c => {

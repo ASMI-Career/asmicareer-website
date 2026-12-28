@@ -1,0 +1,47 @@
+{
+  "counselling": "OPEN",
+  "state": "Jammu Kashmir",
+  "year": 2026,
+  "quota": "PVT_OPEN",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Acharya Shri Chander College of Medical Sciences (ASCOMS), Jammu",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 60,
+          "AIR": 51673,
+          "SML": 616
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 61494,
+          "SML": 731
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": 63267,
+          "SML": 755
+        },
+        "Mop Up Round": {
+          "Intake": null,
+          "AIR": 59724,
+          "SML": 714
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": 66368,
+          "SML": 805
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": 67354,
+          "SML": 820
+        }
+      }
+    }
+  ]
+}
