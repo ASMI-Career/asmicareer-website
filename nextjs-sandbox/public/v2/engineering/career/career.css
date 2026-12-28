@@ -1,0 +1,4 @@
+.mc-art svg .eg-spin{animation:eg-spin 9s linear infinite}
+.mc-art svg .eg-rev{animation-direction:reverse;animation-duration:6s}
+@keyframes eg-spin{to{transform:rotate(360deg)}}
+.mc-art svg .eg-spin *{transform-box:view-box;transform-origin:0 0}

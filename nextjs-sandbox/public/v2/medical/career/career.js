@@ -23,12 +23,13 @@
   const boxes = all('.mc-checks input');
   boxes.forEach(box => box.addEventListener('change', () => {
     const n = boxes.filter(x => x.checked).length;
+    const text = document.querySelector('.mc-score').dataset;
     document.querySelector('[data-n]').textContent = n;
     document.querySelector('.mc-bar i').style.width = (n / boxes.length * 100) + '%';
     document.querySelector('[data-msg]').textContent =
       n === 0 ? 'Tick the lines that sound like you.' :
       n <= 2 ? 'Worth exploring other fields too before you decide.' :
-      n <= 4 ? 'Medical could suit you. Talk through the unticked lines with a counsellor.' :
-      'Strong signs of interest. Next step: understand NEET.';
+      n <= 4 ? text.mid || 'Medical could suit you. Talk through the unticked lines with a counsellor.' :
+      text.strong || 'Strong signs of interest. Next step: understand NEET.';
   }));
 })();
