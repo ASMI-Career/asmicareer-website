@@ -1,0 +1,646 @@
+{
+  "counselling": "OPEN",
+  "state": "Andhra Pradesh",
+  "year": 2026,
+  "quota": "Government Quota MBBS AU OC_F",
+  "colleges": [
+    {
+      "code": "ASRA",
+      "name": "Alluri Seetharama Raju Academy of Medical Sciences, Eluru",
+      "establishment": 2000,
+      "fees": "16500",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 8,
+          "AIR": 51543,
+          "SML": 1264
+        },
+        "Round 2": {
+          "Intake": 11,
+          "AIR": 58936,
+          "SML": 1496
+        },
+        "Round 3": {
+          "Intake": 13,
+          "AIR": 63078,
+          "SML": 1629
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "AMCV",
+      "name": "Andhra Medical College, Visakhapatnam",
+      "establishment": null,
+      "fees": "",
+      "type": "Government",
+      "rounds": {
+        "Round 1": {
+          "Intake": 22,
+          "AIR": 9518,
+          "SML": 147
+        },
+        "Round 2": {
+          "Intake": 23,
+          "AIR": 13163,
+          "SML": 217
+        },
+        "Round 3": {
+          "Intake": 5,
+          "AIR": 13824,
+          "SML": 235
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "PSIM",
+      "name": "Dr. Pinnamaneni Siddhartha Institute of Medical Sciences, Gannavaram",
+      "establishment": 2002,
+      "fees": "16500",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 6,
+          "AIR": 57698,
+          "SML": 1458
+        },
+        "Round 2": {
+          "Intake": 2,
+          "AIR": 58955,
+          "SML": 1498
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 61267,
+          "SML": 1570
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GSLR",
+      "name": "GSL Medical College, Rajahmundry",
+      "establishment": 2002,
+      "fees": "16500",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 4,
+          "AIR": 54537,
+          "SML": 1350
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": 56446,
+          "SML": 1423
+        },
+        "Round 3": {
+          "Intake": 5,
+          "AIR": 63120,
+          "SML": 1632
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GVPT",
+      "name": "Gayatri Vidya Parishad Institute of Health Care and Medical Technology, Visakhapatnam",
+      "establishment": 2016,
+      "fees": "16500",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 6,
+          "AIR": 70757,
+          "SML": 1920
+        },
+        "Round 2": {
+          "Intake": 2,
+          "AIR": 71138,
+          "SML": 1934
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 73176,
+          "SML": 2006
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GMCE",
+      "name": "Government Medical College, Eluru",
+      "establishment": 2024,
+      "fees": "",
+      "type": "Government",
+      "rounds": {
+        "Round 1": {
+          "Intake": 3,
+          "AIR": 43921,
+          "SML": 1015
+        },
+        "Round 2": {
+          "Intake": 2,
+          "AIR": 46319,
+          "SML": 1106
+        },
+        "Round 3": {
+          "Intake": 5,
+          "AIR": 55387,
+          "SML": 1391
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GMCM",
+      "name": "Government Medical College, Machilipatnam",
+      "establishment": 2024,
+      "fees": "",
+      "type": "Government",
+      "rounds": {
+        "Round 1": {
+          "Intake": 3,
+          "AIR": 44745,
+          "SML": 1052
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": 51543,
+          "SML": 1264
+        },
+        "Round 3": {
+          "Intake": 7,
+          "AIR": 58903,
+          "SML": 1494
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GMCO",
+      "name": "Government Medical College, Ongole",
+      "establishment": null,
+      "fees": "",
+      "type": "Government",
+      "rounds": {
+        "Round 1": {
+          "Intake": 4,
+          "AIR": 33628,
+          "SML": 705
+        },
+        "Round 2": {
+          "Intake": 8,
+          "AIR": 40961,
+          "SML": 924
+        },
+        "Round 3": {
+          "Intake": 5,
+          "AIR": 43608,
+          "SML": 1003
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GMCP",
+      "name": "Government Medical College, Paderu",
+      "establishment": 2024,
+      "fees": "",
+      "type": "Government",
+      "rounds": {
+        "Round 1": {
+          "Intake": 4,
+          "AIR": 47403,
+          "SML": 1145
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": 57037,
+          "SML": 1440
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 60365,
+          "SML": 1548
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GMPD",
+      "name": "Government Medical College, Piduguralla",
+      "establishment": null,
+      "fees": "",
+      "type": "Government",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 47402,
+          "SML": 1144
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 55387,
+          "SML": 1391
+        },
+        "Round 3": {
+          "Intake": 3,
+          "AIR": 64273,
+          "SML": 1676
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GMCR",
+      "name": "Government Medical College, Rajahmundry",
+      "establishment": 2024,
+      "fees": "",
+      "type": "Government",
+      "rounds": {
+        "Round 1": {
+          "Intake": 6,
+          "AIR": 40951,
+          "SML": 923
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": 42735,
+          "SML": 975
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 45740,
+          "SML": 1090
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GMCS",
+      "name": "Government Medical College, Srikakulam",
+      "establishment": null,
+      "fees": "",
+      "type": "Government",
+      "rounds": {
+        "Round 1": {
+          "Intake": 6,
+          "AIR": 35333,
+          "SML": 754
+        },
+        "Round 2": {
+          "Intake": 13,
+          "AIR": 41042,
+          "SML": 931
+        },
+        "Round 3": {
+          "Intake": 11,
+          "AIR": 44358,
+          "SML": 1025
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GMCV",
+      "name": "Government Medical College, Vizianagaram",
+      "establishment": 2024,
+      "fees": "",
+      "type": "Government",
+      "rounds": {
+        "Round 1": {
+          "Intake": 3,
+          "AIR": 42731,
+          "SML": 973
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": 48455,
+          "SML": 1178
+        },
+        "Round 3": {
+          "Intake": 3,
+          "AIR": 52388,
+          "SML": 1292
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GEMS",
+      "name": "Great Eastern Medical School and Hospital, Srikakulam",
+      "establishment": 2010,
+      "fees": "16500",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 58336,
+          "SML": 1481
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": 64846,
+          "SML": 1698
+        },
+        "Round 3": {
+          "Intake": 3,
+          "AIR": 73024,
+          "SML": 2004
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GMCG",
+      "name": "Guntur Medical College, Guntur",
+      "establishment": null,
+      "fees": "",
+      "type": "Government",
+      "rounds": {
+        "Round 1": {
+          "Intake": 12,
+          "AIR": 15480,
+          "SML": 272
+        },
+        "Round 2": {
+          "Intake": 10,
+          "AIR": 22758,
+          "SML": 426
+        },
+        "Round 3": {
+          "Intake": 15,
+          "AIR": 26147,
+          "SML": 518
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "KATR",
+      "name": "Katuri Medical College and Hospital, Guntur",
+      "establishment": 2002,
+      "fees": "16500",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 4,
+          "AIR": 61055,
+          "SML": 1557
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": 63397,
+          "SML": 1645
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 68371,
+          "SML": 1825
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "KONA",
+      "name": "Konasema Institute of Medical Sciences and Research Foundation, Amalapuram",
+      "establishment": 2005,
+      "fees": "16500",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 8,
+          "AIR": 64503,
+          "SML": 1689
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": 67750,
+          "SML": 1792
+        },
+        "Round 3": {
+          "Intake": 7,
+          "AIR": 72518,
+          "SML": 1984
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "MAHA",
+      "name": "Maharaja Institute of Medical Sciences, Vizianagaram",
+      "establishment": 2002,
+      "fees": "16500",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 5,
+          "AIR": 68371,
+          "SML": 1825
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": 71434,
+          "SML": 1949
+        },
+        "Round 3": {
+          "Intake": 5,
+          "AIR": 77010,
+          "SML": 2141
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "NRVP",
+      "name": "NRI Institute of Medical Sciences, Visakhapatnam",
+      "establishment": 2012,
+      "fees": "16500",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 7,
+          "AIR": 64560,
+          "SML": 1691
+        },
+        "Round 2": {
+          "Intake": 6,
+          "AIR": 69833,
+          "SML": 1873
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 75772,
+          "SML": 2096
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "NRIM",
+      "name": "NRI Medical College, Chinakakani",
+      "establishment": 2003,
+      "fees": "16500",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 6,
+          "AIR": 46668,
+          "SML": 1124
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": 48912,
+          "SML": 1191
+        },
+        "Round 3": {
+          "Intake": 3,
+          "AIR": 51232,
+          "SML": 1259
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "RMCK",
+      "name": "Rangaraya Medical College, Kakinada",
+      "establishment": null,
+      "fees": "",
+      "type": "Government",
+      "rounds": {
+        "Round 1": {
+          "Intake": 20,
+          "AIR": 23188,
+          "SML": 437
+        },
+        "Round 2": {
+          "Intake": 8,
+          "AIR": 24515,
+          "SML": 481
+        },
+        "Round 3": {
+          "Intake": 7,
+          "AIR": 26826,
+          "SML": 528
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "SMCV",
+      "name": "Siddhartha Medical College, Vijayawada",
+      "establishment": null,
+      "fees": "",
+      "type": "Government",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 26074,
+          "SML": 514
+        },
+        "Round 2": {
+          "Intake": 5,
+          "AIR": 30310,
+          "SML": 616
+        },
+        "Round 3": {
+          "Intake": 14,
+          "AIR": 34039,
+          "SML": 713
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}

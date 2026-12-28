@@ -1,0 +1,37 @@
+{
+  "counselling": "OPEN",
+  "state": "Andhra Pradesh",
+  "year": 2026,
+  "quota": "Government Quota MBBS SVU MINORITY_G",
+  "colleges": [
+    {
+      "code": "FIMS",
+      "name": "Fathima Institute of Medical Sciences, Kadapa (Muslim Minority)",
+      "establishment": 2010,
+      "fees": "16500",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 42,
+          "AIR": 161986,
+          "SML": 5529
+        },
+        "Round 2": {
+          "Intake": 8,
+          "AIR": 162636,
+          "SML": 5553
+        },
+        "Round 3": {
+          "Intake": 15,
+          "AIR": 172717,
+          "SML": 5925
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}

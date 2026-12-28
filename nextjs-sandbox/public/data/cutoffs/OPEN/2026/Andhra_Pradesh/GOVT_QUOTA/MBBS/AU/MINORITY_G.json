@@ -1,0 +1,37 @@
+{
+  "counselling": "OPEN",
+  "state": "Andhra Pradesh",
+  "year": 2026,
+  "quota": "Government Quota MBBS AU MINORITY_G",
+  "colleges": [
+    {
+      "code": "NIMR",
+      "name": "Nimra Institute of Medical Sciences, Ibrahimpatnam (Muslim Minority)",
+      "establishment": 2016,
+      "fees": "16500",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 85,
+          "AIR": 239346,
+          "SML": 7890
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": 240934,
+          "SML": 7928
+        },
+        "Round 3": {
+          "Intake": 9,
+          "AIR": 246370,
+          "SML": 8115
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}

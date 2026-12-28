@@ -344,7 +344,7 @@
       'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'
     ];
     const OPEN_STATE_CATS = {
-      'Andhra_Pradesh': ['COUNSELOR', 'NRI', 'GOV_NRI'],
+      'Andhra_Pradesh': ['COUNSELOR', 'NRI', 'GOV_NRI', 'GOVT_QUOTA'],
       'Bihar': ['UR_PVT', 'MM', 'SM', 'NRI'],
       'Chhattisgarh': ['MGMT_UR', 'MGMT_UR_FEM', 'NRI_UR', 'NRI_UR_FEM'],
       'Dadra_Nagar_Haveli': ['MQ'],
@@ -491,6 +491,42 @@
        selectedCategory = OPEN_STATE_CATS[folder][0];
        renderFilters();
        loadData();
+    }
+
+    // Andhra Pradesh Government (Competent Authority) Quota: course / local area / category files, listed in GOVT_QUOTA/index.json
+    const apGq = { course: 'MBBS', area: 'AU', cell: 'OC_G', index: {} };
+    const isApGq = () => selectedCounselling === 'OPEN' && selectedState === 'Andhra Pradesh' && selectedCategory === 'GOVT_QUOTA';
+    const apCellLabel = c => c === 'PH' ? 'PH (PwD)' : c.replace(/^(BC)([A-E])/, '$1-$2').replace(/_G$/, ' General').replace(/_F$/, ' Female');
+    async function apGqUrl() {
+      const base = `/data/cutoffs/OPEN/${currentYear}/Andhra_Pradesh/GOVT_QUOTA`;
+      if (!apGq.index[currentYear]) {
+        try { const r = await fetch(`${base}/index.json`); if (r.ok) apGq.index[currentYear] = await r.json(); } catch (e) {}
+      }
+      const idx = apGq.index[currentYear];
+      if (idx) {
+        const areas = Object.keys(idx[apGq.course]);
+        if (!areas.includes(apGq.area)) apGq.area = areas[0];
+        const cells = idx[apGq.course][apGq.area];
+        if (!cells.includes(apGq.cell)) apGq.cell = cells[0];
+      }
+      return `${base}/${apGq.course}/${apGq.area}/${apGq.cell}.json`;
+    }
+    function setApGq(key, value) {
+      apGq[key] = value;
+      renderFilters();
+      loadData();
+    }
+    function apGqPills() {
+      const idx = apGq.index[currentYear];
+      if (!idx) return '';
+      const row = (title, key, values, label) => `<p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-4 mb-3">${title}</p><div class="flex flex-wrap gap-2">` + values.map(v => {
+        const cls = apGq[key] === v ? 'bg-[#1A0040] text-white shadow-lg shadow-[#1A0040]/15' : 'bg-gray-50 text-gray-700 hover:bg-[#1A0040]/[0.08] hover:text-[#1A0040]';
+        return `<button class="px-4 py-2 rounded-full ${cls} text-sm font-bold transition-all" onclick="setApGq('${key}','${v}')">${label(v)}</button>`;
+      }).join('') + `</div>`;
+      const AREA = { AU: 'AU Region', SVU: 'SVU Region', UR: 'Unreserved' };
+      return row('Course', 'course', Object.keys(idx), v => v)
+        + row('Local Area', 'area', Object.keys(idx[apGq.course]), v => AREA[v] || v)
+        + row('Seat Category', 'cell', idx[apGq.course][apGq.area] || [], apCellLabel);
     }
 
     function setCategory(cat) {
@@ -695,10 +731,11 @@
              cats.forEach(cat => {
                 const isSel = selectedCategory === cat;
                 const cls = isSel ? 'bg-[#1A0040] text-white shadow-lg shadow-[#1A0040]/15' : 'bg-gray-50 text-gray-700 hover:bg-[#1A0040]/[0.08] hover:text-[#1A0040]';
-                const label = (isDeemed && DEEMED_CAT_LABELS[cat]) ? DEEMED_CAT_LABELS[cat] : cat.replace(/_/g, ' ');
+                const label = cat === 'GOVT_QUOTA' ? 'Government Quota' : (isDeemed && DEEMED_CAT_LABELS[cat]) ? DEEMED_CAT_LABELS[cat] : cat.replace(/_/g, ' ');
                 html += `<button class="px-4 py-2 rounded-full ${cls} text-sm font-bold transition-all" onclick="setCategory('${cat}')">${label}</button>`;
              });
              html += `</div>`;
+             if (isApGq()) html += apGqPills();
           }
       }
 
@@ -738,6 +775,7 @@
       } else if (selectedCounselling === 'OPEN') {
          const folder = selectedState.replace(/ /g, '_');
          url = `/data/cutoffs/OPEN/${currentYear}/${folder}/${selectedCategory}.json`;
+         if (isApGq()) { url = await apGqUrl(); renderFilters(); }
          errMsg = selectedState;
       } else if (selectedCounselling === 'MH') {
          url = `/data/cutoffs/MH/${currentYear}/${mhQuota}/${mhCategory}/${mhSubType}.json`;

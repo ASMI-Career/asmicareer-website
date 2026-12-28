@@ -1,0 +1,66 @@
+{
+  "counselling": "OPEN",
+  "state": "Andhra Pradesh",
+  "year": 2026,
+  "quota": "Government Quota MBBS UR BCC_G",
+  "colleges": [
+    {
+      "code": "GMCA",
+      "name": "Government Medical College, Anantapur",
+      "establishment": null,
+      "fees": "",
+      "type": "Government",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 70248,
+          "SML": 1901
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GMCR",
+      "name": "Government Medical College, Rajahmundry",
+      "establishment": 2024,
+      "fees": "",
+      "type": "Government",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 61738,
+          "SML": 1591
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}

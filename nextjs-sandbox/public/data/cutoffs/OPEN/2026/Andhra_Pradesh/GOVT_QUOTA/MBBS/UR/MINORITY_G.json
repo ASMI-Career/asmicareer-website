@@ -1,0 +1,66 @@
+{
+  "counselling": "OPEN",
+  "state": "Andhra Pradesh",
+  "year": 2026,
+  "quota": "Government Quota MBBS UR MINORITY_G",
+  "colleges": [
+    {
+      "code": "FIMS",
+      "name": "Fathima Institute of Medical Sciences, Kadapa (Muslim Minority)",
+      "establishment": 2010,
+      "fees": "16500",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 7,
+          "AIR": 150849,
+          "SML": 5126
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 110011,
+          "SML": 3513
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 126082,
+          "SML": 4175
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "NIMR",
+      "name": "Nimra Institute of Medical Sciences, Ibrahimpatnam (Muslim Minority)",
+      "establishment": 2016,
+      "fees": "16500",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 15,
+          "AIR": 145583,
+          "SML": 4930
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": 3,
+          "AIR": 119201,
+          "SML": 3890
+        },
+        "Stray Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}
