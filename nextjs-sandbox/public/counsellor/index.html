@@ -581,7 +581,7 @@
     const COUNSELLING_CARDS = {
       MCC:   { title: 'MCC AIQ', subtitle: 'All India Quota · Govt colleges' },
       MH:    { title: 'MH State', subtitle: 'Maharashtra CAP · Govt & Private' },
-      OPEN:  { title: 'Open States', subtitle: '23 states · MQ & NRI quota' },
+      OPEN:  { title: 'Open States', subtitle: '21 states · MQ & NRI quota' },
       AACCC: { title: 'AACCC', subtitle: 'Central AYUSH counselling · Rounds 1-3 · 2026' },
       DEEMED_BPTH: { title: 'Deemed BPTH', subtitle: 'Deemed universities · BPTH' },
       VCI:   { title: 'VCI', subtitle: 'Veterinary Council · 15% AIQ' },
@@ -700,8 +700,8 @@
     };
 
     const OPEN_STATES = [
-      'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Dadra Nagar Haveli', 'Delhi', 'Gujarat', 'Haryana', 'Himachal Pradesh',
-      'Jammu Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Manipur', 'Meghalaya', 'Pondicherry',
+      'Andhra Pradesh', 'Bihar', 'Chhattisgarh', 'Dadra Nagar Haveli', 'Gujarat', 'Haryana', 'Himachal Pradesh',
+      'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Manipur', 'Meghalaya', 'Pondicherry',
       'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'
     ];
     // Veterinary (BVSc) open-state data: separate state list + quota keys, stored under OPEN_BVSC/
@@ -709,24 +709,36 @@
     const OPEN_VET_QUOTAS = { 'Himachal Pradesh': ['GOVT'], 'Punjab': ['GOVT', 'PRIVATE'], 'Telangana': ['GOVT'], 'Pondicherry': ['GOVT'], 'Madhya Pradesh': ['GOVT'], 'Rajasthan': ['BOYS', 'GIRLS'], 'Uttar Pradesh': ['IVRI_BAREILLY_REGULAR', 'IVRI_BAREILLY_PAYMENT', 'BHU_MIRZAPUR'] }; // others default to PRIVATE
     const OPEN_VET_CATS = Object.fromEntries(OPEN_VET_STATES.map(s => [s.replace(/ /g, '_'), OPEN_VET_QUOTAS[s] || ['PRIVATE']])); // per-state seat-type pills (Govt / Private colleges)
     const openStates = () => selectedGroup === 'VET' ? OPEN_VET_STATES : OPEN_STATES;
-    const openCats = folder => (selectedGroup === 'VET' ? OPEN_VET_CATS : OPEN_STATE_CATS)[folder];
+    const openCats = folder => stateScope ? STATE_QUOTA_CATS[folder] : (selectedGroup === 'VET' ? OPEN_VET_CATS : OPEN_STATE_CATS)[folder];
     const openRoot = () => selectedGroup === 'AYUSH' ? 'OPEN_AYUSH' : selectedGroup === 'VET' ? 'OPEN_BVSC' : 'OPEN';
-    const OPEN_STATE_CATS = {
+    // State Quota (domicile required): picked from the dropdown on the State Quota card.
+    // Data files stay under cutoffs/OPEN/; only the grouping differs. Open States = no domicile needed.
+    const STATE_QUOTA_CATS = {
       'Arunachal_Pradesh': ['MBBS_APST', 'MBBS_NON_APST', 'MBBS_PWD', 'BDS_APST', 'BDS_NON_APST'],
-      'Andhra_Pradesh': ['COUNSELOR', 'NRI', 'GOV_NRI', 'GOVT_QUOTA', 'MGMT_QUOTA'],
+      'Andhra_Pradesh': ['GOVT_QUOTA'],
       'Assam': ['MBBS_UR', 'MBBS_EWS', 'MBBS_OBC', 'MBBS_SC', 'MBBS_ST_PLAINS', 'MBBS_ST_HILLS', 'MBBS_PWD', 'BDS_UR', 'BDS_EWS', 'BDS_OBC', 'BDS_SC', 'BDS_ST_PLAINS', 'BDS_ST_HILLS', 'BDS_PWD'],
+      'Delhi': ['UR', 'EWS', 'OBC', 'SC', 'ST', 'PWD', 'DEF', 'ARMY'],
+      'Gujarat': ['MBBS_UR', 'MBBS_EWS', 'MBBS_SEBC', 'MBBS_SC', 'MBBS_ST', 'MBBS_MQ', 'BDS_UR', 'BDS_EWS', 'BDS_SEBC', 'BDS_SC', 'BDS_ST', 'BDS_MQ'],
+      'Jammu_Kashmir': ['OM', 'EWS', 'OBC', 'SC', 'ST1', 'ST2', 'RBA', 'ALC', 'STK', 'STL', 'PVT_OPEN', 'PVT_MGMT', 'PVT_HM', 'PVT_PB', 'PVT_NRI'],
+      'Madhya_Pradesh': ['UR', 'EWS', 'OBC', 'SC', 'ST'],
+      'Uttar_Pradesh': ['GOVT_BC', 'GOVT_SC_OP', 'GOVT_SC_GL'],
+    };
+    const STATE_QUOTA_STATES = ['Maharashtra', ...Object.keys(STATE_QUOTA_CATS).map(f => f.replace(/_/g, ' ')).sort()];
+    let stateQuota = 'Maharashtra';
+    let stateScope = false; // true while another state's quota is shown (selectedCounselling is 'OPEN' then)
+
+    const OPEN_STATE_CATS = {
+      'Andhra_Pradesh': ['COUNSELOR', 'NRI', 'GOV_NRI', 'MGMT_QUOTA'],
       'Bihar': ['UR_PVT', 'MM', 'SM', 'NRI'],
       'Chhattisgarh': ['MGMT_UR', 'MGMT_UR_FEM', 'NRI_UR', 'NRI_UR_FEM'],
       'Dadra_Nagar_Haveli': ['MQ'],
-      'Delhi': ['UR', 'EWS', 'OBC', 'SC', 'ST', 'PWD', 'DEF', 'ARMY'],
-      'Gujarat': ['MBBS_UR', 'MBBS_EWS', 'MBBS_SEBC', 'MBBS_SC', 'MBBS_ST', 'MBBS_MQ', 'MBBS_NRI', 'BDS_UR', 'BDS_EWS', 'BDS_SEBC', 'BDS_SC', 'BDS_ST', 'BDS_MQ', 'BDS_NRI'],
-      'Jammu_Kashmir': ['OM', 'EWS', 'OBC', 'SC', 'ST1', 'ST2', 'RBA', 'ALC', 'STK', 'STL', 'PVT_OPEN', 'PVT_MGMT', 'PVT_HM', 'PVT_PB', 'PVT_NRI'],
+      'Gujarat': ['MBBS_NRI', 'BDS_NRI'],
       'Haryana': ['MQ_MINORITY', 'MGT'],
       'Himachal_Pradesh': ['MANAGEMENT_QUOTA', 'NRI_QUOTA'],
       'Jharkhand': ['MQ', 'NRI'],
       'Karnataka': ['MQ', 'NRI', 'OTH', 'RC8'],
       'Kerala': ['MQ'],
-      'Madhya_Pradesh': ['UR', 'EWS', 'OBC', 'SC', 'ST', 'NRI'],
+      'Madhya_Pradesh': ['NRI'],
       'Manipur': ['MQ', 'NRI'],
       'Meghalaya': ['MQ', 'NRI'],
       'Pondicherry': ['MQ', 'NRI'],
@@ -734,7 +746,7 @@
       'Tamil_Nadu': ['OPEN', 'NRI'],
       'Telangana': ['MQ', 'NRI'],
       'Tripura': ['AIQ'],
-      'Uttar_Pradesh': ['MQ', 'MINORITY', 'GOVT_BC', 'GOVT_SC_OP', 'GOVT_SC_GL'],
+      'Uttar_Pradesh': ['MQ', 'MINORITY'],
       'Uttarakhand': ['AIQ'],
       'West_Bengal': ['MQ', 'NRI']
     };
@@ -794,12 +806,35 @@
     }
 
     function setGroup(g) {
+      stateQuota = 'Maharashtra';
+      stateScope = false;
       if (g === selectedGroup) return;
       selectedGroup = g;
       setCounselling(COURSE_GROUPS.find(x => x.id === g).cards[0]);
     }
 
+    function setStateQuota(st) {
+      stateQuota = st;
+      if (st === 'Maharashtra') { setCounselling('MH'); return; }
+      stateScope = true;
+      selectedCounselling = 'OPEN';
+      selectedState = st;
+      selectedCategory = STATE_QUOTA_CATS[st.replace(/ /g, '_')][0];
+      selectedStates = [];
+      const titleEl = document.getElementById('counselling-title');
+      const subtitleEl = document.getElementById('counselling-subtitle');
+      if (titleEl) titleEl.textContent = `State Quota — ${st}`;
+      if (subtitleEl) subtitleEl.textContent = `${st} domicile candidates only`;
+      const typeFilters = document.getElementById('inst-type-filters');
+      if (typeFilters) typeFilters.innerHTML = '<button class="px-4 py-2 rounded-full bg-[#6A0DAD] text-white text-sm font-bold">All</button>';
+      renderCounsellingCards();
+      renderFilters();
+      loadData();
+    }
+
     function setCounselling(c) {
+      if (c === 'MH' && stateQuota !== 'Maharashtra' && selectedGroup === 'MED') { setStateQuota(stateQuota); return; }
+      stateScope = false;
       selectedCounselling = c;
       selectedStates = [];
       const grp = COURSE_GROUPS.find(x => x.id === selectedGroup);
@@ -844,7 +879,7 @@
           subtitleEl.textContent = `Maharashtra State Quota · Govt & Private · ${courseLabel} seats`;
         } else if (c === 'OPEN') {
           titleEl.textContent = 'Open States — Management Quota';
-          subtitleEl.textContent = selectedGroup === 'VET' ? OPEN_VET_STATES.length + ' states · Govt & Private colleges · BVSc seats' : '23 states · MQ & NRI quota · MBBS seats';
+          subtitleEl.textContent = selectedGroup === 'VET' ? OPEN_VET_STATES.length + ' states · Govt & Private colleges · BVSc seats' : '21 states · MQ & NRI quota · MBBS seats';
         } else if (c === 'MAFSU') {
           titleEl.textContent = 'MAFSU — BVSc Round 1 2026 Allotment';
           subtitleEl.textContent = 'Closing Region Merit / State Merit / NEET marks of candidates allotted in Round 1 · Intake = seats in that category bucket';
@@ -1060,7 +1095,19 @@
       container.className = 'grid grid-cols-1 gap-3 ' + (cards.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3');
 
       container.innerHTML = cards.map(c => {
-        const isSel = selectedCounselling === c.id;
+        const isSel = c.id === 'MH' ? (selectedCounselling === 'MH' || stateScope) : (selectedCounselling === c.id && !(c.id === 'OPEN' && stateScope));
+        if (c.id === 'MH' && selectedGroup === 'MED') {
+          const box = isSel ? 'border-2 border-[#1A0040] bg-[#FDECE7]' : 'border border-gray-200 bg-gray-50 hover:bg-white hover:border-[#1A0040]/30';
+          return `
+            <div class="text-left p-4 rounded-2xl ${box} transition-all cursor-pointer" onclick="setCounselling('MH')">
+              <span class="text-[11px] font-bold uppercase tracking-widest ${isSel ? 'text-[#1A0040]' : 'text-gray-400'}">${isSel ? 'Selected' : 'Select'}</span>
+              <p class="text-sm font-bold text-gray-950 mt-1">State Quota</p>
+              <select aria-label="State quota state" class="mt-1 w-full text-xs font-bold rounded-lg border border-gray-200 bg-white px-2 py-1" onclick="event.stopPropagation()" onchange="setStateQuota(this.value)">
+                ${STATE_QUOTA_STATES.map(st => `<option value="${st}" ${st === stateQuota ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </div>
+          `;
+        }
         if (isSel) {
           return `
             <button class="text-left p-4 rounded-2xl border-2 border-[#1A0040] bg-[#FDECE7] transition-all" onclick="setCounselling('${c.id}')">
@@ -1173,7 +1220,7 @@
          VCI_CATS.forEach(cat => { html += `<button class="px-4 py-2 rounded-full ${pill(selectedCategory === cat)} text-sm font-bold transition-all" onclick="setCategory('${cat}')">${cat}</button>`; });
          html += `</div>`;
          html += stateFilterHtml(true);
-      } else if (selectedCounselling === 'OPEN') {
+      } else if (selectedCounselling === 'OPEN' && !stateScope) {
          html += `<p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">State</p>`;
          html += `<div class="flex flex-wrap gap-2 mb-6">`;
          openStates().forEach(st => {
@@ -2885,7 +2932,7 @@
       const sectionDefs = [
         { ctype: 'MCC',  heading: 'MCC AIQ Preferences' },
         { ctype: 'MH',   heading: 'MH State Preferences' },
-        { ctype: 'OPEN', heading: 'Open States Preferences' },
+        { ctype: 'OPEN', heading: 'Open States & Other State Quota Preferences' },
       ];
 
       const chanceColor = {
@@ -2924,7 +2971,7 @@
       const name = STUDENT?.name || 'Student';
       const rankDisplay = RANK ? `#${RANK.toLocaleString('en-IN')}` : '—';
       const category = selectedCategory || mhCategory || '—';
-      const counsellingLabel = selectedCounselling === 'MCC' ? 'MCC AIQ' : selectedCounselling === 'MH' ? 'MH State' : 'Open States';
+      const counsellingLabel = selectedCounselling === 'MCC' ? 'MCC AIQ' : selectedCounselling === 'MH' ? 'MH State' : stateScope ? `${stateQuota} State Quota` : 'Open States';
 
       const sectionsHtml = sections.map(sec => `
         <div style="margin-top:18px;margin-bottom:6px;padding-bottom:4px;border-bottom:2px solid #1a0040;font-size:13px;font-weight:900;color:#1a0040;">
