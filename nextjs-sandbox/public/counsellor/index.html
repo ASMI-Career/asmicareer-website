@@ -581,7 +581,7 @@
     const COUNSELLING_CARDS = {
       MCC:   { title: 'MCC AIQ', subtitle: 'All India Quota · Govt colleges' },
       MH:    { title: 'MH State', subtitle: 'Maharashtra CAP · Govt & Private' },
-      OPEN:  { title: 'Open States', subtitle: '18 states · MQ & NRI quota' },
+      OPEN:  { title: 'Open States', subtitle: '19 states · MQ & NRI quota' },
       AACCC: { title: 'AACCC', subtitle: 'Central AYUSH counselling · Rounds 1-3 · 2026' },
       DEEMED_BPTH: { title: 'Deemed BPTH', subtitle: 'Deemed universities · BPTH' },
       VCI:   { title: 'VCI', subtitle: 'Veterinary Council · 15% AIQ' },
@@ -700,7 +700,7 @@
     };
 
     const OPEN_STATES = [
-      'Andhra Pradesh', 'Arunachal Pradesh', 'Bihar', 'Chhattisgarh', 'Dadra Nagar Haveli', 'Haryana', 'Himachal Pradesh',
+      'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Dadra Nagar Haveli', 'Haryana', 'Himachal Pradesh',
       'Jharkhand', 'Karnataka', 'Kerala', 'Manipur', 'Meghalaya', 'Pondicherry',
       'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'
     ];
@@ -714,6 +714,7 @@
     const OPEN_STATE_CATS = {
       'Arunachal_Pradesh': ['MBBS_APST', 'MBBS_NON_APST', 'MBBS_PWD', 'BDS_APST', 'BDS_NON_APST'],
       'Andhra_Pradesh': ['COUNSELOR', 'NRI', 'GOV_NRI', 'GOVT_QUOTA', 'MGMT_QUOTA'],
+      'Assam': ['MBBS_UR', 'MBBS_EWS', 'MBBS_OBC', 'MBBS_SC', 'MBBS_ST_PLAINS', 'MBBS_ST_HILLS', 'MBBS_PWD', 'BDS_UR', 'BDS_EWS', 'BDS_OBC', 'BDS_SC', 'BDS_ST_PLAINS', 'BDS_ST_HILLS', 'BDS_PWD'],
       'Bihar': ['UR_PVT', 'MM', 'SM', 'NRI'],
       'Chhattisgarh': ['MGMT_UR', 'MGMT_UR_FEM', 'NRI_UR', 'NRI_UR_FEM'],
       'Dadra_Nagar_Haveli': ['MQ'],
@@ -839,7 +840,7 @@
           subtitleEl.textContent = `Maharashtra State Quota · Govt & Private · ${courseLabel} seats`;
         } else if (c === 'OPEN') {
           titleEl.textContent = 'Open States — Management Quota';
-          subtitleEl.textContent = selectedGroup === 'VET' ? OPEN_VET_STATES.length + ' states · Govt & Private colleges · BVSc seats' : '18 states · MQ & NRI quota · MBBS seats';
+          subtitleEl.textContent = selectedGroup === 'VET' ? OPEN_VET_STATES.length + ' states · Govt & Private colleges · BVSc seats' : '19 states · MQ & NRI quota · MBBS seats';
         } else if (c === 'MAFSU') {
           titleEl.textContent = 'MAFSU — BVSc Round 1 2026 Allotment';
           subtitleEl.textContent = 'Closing Region Merit / State Merit / NEET marks of candidates allotted in Round 1 · Intake = seats in that category bucket';
