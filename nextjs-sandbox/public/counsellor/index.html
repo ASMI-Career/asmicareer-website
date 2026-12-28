@@ -712,7 +712,7 @@
     const openCats = folder => (selectedGroup === 'VET' ? OPEN_VET_CATS : OPEN_STATE_CATS)[folder];
     const openRoot = () => selectedGroup === 'AYUSH' ? 'OPEN_AYUSH' : selectedGroup === 'VET' ? 'OPEN_BVSC' : 'OPEN';
     const OPEN_STATE_CATS = {
-      'Andhra_Pradesh': ['COUNSELOR', 'NRI', 'GOV_NRI', 'GOVT_QUOTA'],
+      'Andhra_Pradesh': ['COUNSELOR', 'NRI', 'GOV_NRI', 'GOVT_QUOTA', 'MGMT_QUOTA'],
       'Bihar': ['UR_PVT', 'MM', 'SM', 'NRI'],
       'Chhattisgarh': ['MGMT_UR', 'MGMT_UR_FEM', 'NRI_UR', 'NRI_UR_FEM'],
       'Dadra_Nagar_Haveli': ['MQ'],
@@ -915,16 +915,25 @@
        loadData();
     }
 
-    // Andhra Pradesh Government (Competent Authority) Quota: course / local area / category files, listed in GOVT_QUOTA/index.json
-    const apGq = { course: 'MBBS', area: 'AU', cell: 'OC_G', index: {} };
-    const isApGq = () => selectedCounselling === 'OPEN' && selectedState === 'Andhra Pradesh' && selectedCategory === 'GOVT_QUOTA';
+    // Andhra Pradesh quota trees (files listed in <quota>/index.json):
+    // Government Quota = course / local area / category; Management Quota = course / seat type
+    const apGq = { quota: '', course: 'MBBS', area: 'AU', cell: 'OC_G', type: 'B1', index: {} };
+    const AP_TREE_QUOTAS = { GOVT_QUOTA: 'Government Quota', MGMT_QUOTA: 'Management Quota' };
+    const isApGq = () => selectedCounselling === 'OPEN' && selectedState === 'Andhra Pradesh' && !!AP_TREE_QUOTAS[selectedCategory];
     const apCellLabel = c => c === 'PH' ? 'PH (PwD)' : c.replace(/^(BC)([A-E])/, '$1-$2').replace(/_G$/, ' General').replace(/_F$/, ' Female');
-    async function apGqUrl() {
-      const base = `/data/cutoffs/OPEN/${currentYear}/Andhra_Pradesh/GOVT_QUOTA`;
-      if (!apGq.index[currentYear]) {
-        try { const r = await fetch(`${base}/index.json`); if (r.ok) apGq.index[currentYear] = await r.json(); } catch (e) {}
+    const AP_TYPE_LABELS = { B1: 'B1 (All India)', B2: 'B2 (AP Local)', C: 'C (NRI)', C_LAPSED: 'C Lapsed NRI', GOVT_SF: 'Govt Self-Finance', GOVT_NRI: 'Govt NRI', GOVT_NRI_LAPSED: 'Govt NRI Lapsed', NRI_CONVERTED: 'NRI Converted' };
+    async function apGqUrl(quota = selectedCategory) {
+      const base = `/data/cutoffs/OPEN/${currentYear}/Andhra_Pradesh/${quota}`;
+      const key = `${currentYear}/${quota}`;
+      apGq.quota = quota;
+      if (!apGq.index[key]) {
+        try { const r = await fetch(`${base}/index.json`); if (r.ok) apGq.index[key] = await r.json(); } catch (e) {}
       }
-      const idx = apGq.index[currentYear];
+      const idx = apGq.index[key];
+      if (quota === 'MGMT_QUOTA') {
+        if (idx && !idx[apGq.course].includes(apGq.type)) apGq.type = idx[apGq.course][0];
+        return `${base}/${apGq.course}/${apGq.type}.json`;
+      }
       if (idx) {
         const areas = Object.keys(idx[apGq.course]);
         if (!areas.includes(apGq.area)) apGq.area = areas[0];
@@ -939,14 +948,16 @@
       loadData();
     }
     function apGqPills() {
-      const idx = apGq.index[currentYear];
+      const idx = apGq.index[`${currentYear}/${selectedCategory}`];
       if (!idx) return '';
       const row = (title, key, values, label) => `<p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-4 mb-3">${title}</p><div class="flex flex-wrap gap-2">` + values.map(v => {
         const cls = apGq[key] === v ? 'bg-[#1A0040] text-white shadow-lg shadow-[#1A0040]/15' : 'bg-gray-50 text-gray-700 hover:bg-[#1A0040]/[0.08] hover:text-[#1A0040]';
         return `<button class="px-4 py-2 rounded-full ${cls} text-sm font-bold transition-all" onclick="setApGq('${key}','${v}')">${label(v)}</button>`;
       }).join('') + `</div>`;
       const AREA = { AU: 'AU Region', SVU: 'SVU Region', UR: 'Unreserved' };
-      return row('Course', 'course', Object.keys(idx), v => v)
+      const course = row('Course', 'course', Object.keys(idx), v => v);
+      if (selectedCategory === 'MGMT_QUOTA') return course + row('Seat Type', 'type', idx[apGq.course] || [], v => AP_TYPE_LABELS[v] || v);
+      return course
         + row('Local Area', 'area', Object.keys(idx[apGq.course]), v => AREA[v] || v)
         + row('Seat Category', 'cell', idx[apGq.course][apGq.area] || [], apCellLabel);
     }
@@ -1240,7 +1251,7 @@
              cats.forEach(cat => {
                 const isSel = selectedCategory === cat;
                 const cls = isSel ? 'bg-[#1A0040] text-white shadow-lg shadow-[#1A0040]/15' : 'bg-gray-50 text-gray-700 hover:bg-[#1A0040]/[0.08] hover:text-[#1A0040]';
-                const label = cat === 'GOVT_QUOTA' ? 'Government Quota' : (isDeemed && DEEMED_CAT_LABELS[cat]) ? DEEMED_CAT_LABELS[cat] : cat.replace(/_/g, ' ');
+                const label = AP_TREE_QUOTAS[cat] ? AP_TREE_QUOTAS[cat] : (isDeemed && DEEMED_CAT_LABELS[cat]) ? DEEMED_CAT_LABELS[cat] : cat.replace(/_/g, ' ');
                 html += `<button class="px-4 py-2 rounded-full ${cls} text-sm font-bold transition-all" onclick="setCategory('${cat}')">${label}</button>`;
              });
              html += `</div>`;
@@ -2653,7 +2664,7 @@
         const folder = (currentData.state || selectedState).replace(/ /g, '_');
         for (const cat of scope.categories) {
           try {
-            const res = await fetch(cat === 'GOVT_QUOTA' ? await apGqUrl() : `/data/cutoffs/${openRoot()}/${currentYear}/${folder}/${cat}.json`);
+            const res = await fetch(AP_TREE_QUOTAS[cat] ? await apGqUrl(cat) : `/data/cutoffs/${openRoot()}/${currentYear}/${folder}/${cat}.json`);
             if (!res.ok) continue;
             const data = await res.json();
             const section = pdfSectionForData(data, cat, scope.rounds);
