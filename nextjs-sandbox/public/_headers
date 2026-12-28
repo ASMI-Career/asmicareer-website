@@ -1,2 +1,8 @@
 /tools/*
   Cache-Control: no-cache, must-revalidate
+
+/presentations/branches-2027
+  X-Robots-Tag: noindex
+
+/presentations/branches-2027.html
+  X-Robots-Tag: noindex
