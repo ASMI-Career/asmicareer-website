@@ -1,0 +1,61 @@
+{
+  "counselling": "OPEN",
+  "state": "Delhi",
+  "year": 2026,
+  "quota": "UR",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Dr. BSA Hospital Medical College, Rohini",
+      "establishment": null,
+      "fees": null,
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 40,
+          "AIR": 4096,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 6052,
+          "SML": null
+        },
+        "Round 3 (Reported)": {
+          "Intake": null,
+          "AIR": 7080,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "NDMC Medical College at Hindu Rao Hospital, Delhi",
+      "establishment": null,
+      "fees": null,
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 18,
+          "AIR": 4982,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 6517,
+          "SML": null
+        },
+        "Round 3 (Reported)": {
+          "Intake": null,
+          "AIR": 7372,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}

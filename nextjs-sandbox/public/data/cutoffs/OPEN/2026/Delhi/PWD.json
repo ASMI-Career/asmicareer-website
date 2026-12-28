@@ -1,0 +1,85 @@
+{
+  "counselling": "OPEN",
+  "state": "Delhi",
+  "year": 2026,
+  "quota": "PWD",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Dr. BSA Hospital Medical College, Rohini",
+      "establishment": null,
+      "fees": null,
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 4,
+          "AIR": 666746,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 817864,
+          "SML": null
+        },
+        "Round 3 (Reported)": {
+          "Intake": null,
+          "AIR": 825957,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "NDMC Medical College at Hindu Rao Hospital, Delhi",
+      "establishment": null,
+      "fees": null,
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 950951,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 375165,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Army College of Medical Sciences, Delhi Cantt",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 974410,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 993576,
+          "SML": null
+        },
+        "Round 3 (Reported)": {
+          "Intake": null,
+          "AIR": 993576,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}
