@@ -1,0 +1,480 @@
+{
+  "counselling": "OPEN",
+  "state": "Gujarat",
+  "year": 2026,
+  "quota": "MBBS_NRI",
+  "colleges": [
+    {
+      "code": "SOLMED",
+      "name": "GMERS Medical College, Sola, Ahmedabad",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": 1306,
+          "SML": 46
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 1662,
+          "SML": 57
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GMED",
+      "name": "GMERS Medical College, Gandhinagar",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": 2841,
+          "SML": 95
+        }
+      }
+    },
+    {
+      "code": "GOTMED",
+      "name": "GMERS Medical College, Gotri, Vadodara",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": 3184,
+          "SML": 112
+        }
+      }
+    },
+    {
+      "code": "VALMED",
+      "name": "GMERS Medical College, Valsad",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": 3225,
+          "SML": 113
+        }
+      }
+    },
+    {
+      "code": "JUMED",
+      "name": "GMERS Medical College, Junagadh",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "HIMMED",
+      "name": "GMERS Medical College, Himmatnagar",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": null,
+          "SML": 78
+        }
+      }
+    },
+    {
+      "code": "MORMED",
+      "name": "GMERS Medical College, Morbi",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 15,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "PATMED",
+      "name": "GMERS Medical College, Dharpur, Patan",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "NAVMED",
+      "name": "GMERS Medical College, Navsari",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 15,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "VADMED",
+      "name": "GMERS Medical College, Vadnagar",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "PORMED",
+      "name": "GMERS Medical College, Porbandar",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 15,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "RAJMED",
+      "name": "GMERS Medical College, Rajpipla",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 15,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GODHMED",
+      "name": "GMERS Medical College, Godhra",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 15,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "NHL",
+      "name": "Smt. NHL Municipal Medical College, Ahmedabad",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 38,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GCSMED",
+      "name": "GCS Medical College, Ahmedabad",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": 3265,
+          "SML": 114
+        }
+      }
+    },
+    {
+      "code": "NAMOMED",
+      "name": "Narendra modi medical College",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "SMC",
+      "name": "Surat Municipal Institute of Medical Education & Research (SMIMER), Surat",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 38,
+          "AIR": 3139,
+          "SML": 111
+        }
+      }
+    },
+    {
+      "code": "CUMED",
+      "name": "C. U. Shah Medical College, Surendranagar",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 23,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "PLMED",
+      "name": "Banas Medical College & Research Institute, Palanpur",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "VISMED",
+      "name": "Nootan Medical College & Research Centre, Visnagar",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "KMED",
+      "name": "Pramukhswami Medical College, Karamsad",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 23,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "BHUMED",
+      "name": "Gujarat Adani Institute of Medical Sciences, Bhuj",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 23,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "MKMED",
+      "name": "Dr. M. K. Shah Medical College and Research Centre, Ahmedabad",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 38,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "KIRMED",
+      "name": "Kiran Medical College Surat",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 10,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "BHARMED",
+      "name": "Dr. Kiran C. Patel Medical College & Research Institute, Bharuch",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "NDMED",
+      "name": "Dr. N. D. Desai Faculty of Medical Science and Research, Nadiad",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "AMRMED",
+      "name": "Shantabaa Medical College, Amreli",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "SALMED",
+      "name": "SAL institute of Medical Sciences, Ahmedabad",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 23,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "MPKBMED",
+      "name": "Matushri Prabhaben Khodabhai Boghara Medical College & Research Centre Atkot Rajkot",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 23,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "ANAMED",
+      "name": "Ananya College of Medicine & Research, Kalol, Gandhinagar",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 23,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "BHAGMED",
+      "name": "Bhagyoday Medical College",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 15,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "PRMED",
+      "name": "Parul Institute of Medical Sciences & Research, Post. Limda, Dist. Vadodara",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "SWAMED",
+      "name": "Swaminarayan Institute of Medical Sciences & Reasearch, Kalol, Gandhinagar",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 30,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}

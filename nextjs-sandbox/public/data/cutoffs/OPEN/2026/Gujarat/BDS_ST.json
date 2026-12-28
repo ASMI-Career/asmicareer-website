@@ -1,0 +1,450 @@
+{
+  "counselling": "OPEN",
+  "state": "Gujarat",
+  "year": 2026,
+  "quota": "BDS_ST",
+  "colleges": [
+    {
+      "code": "AD",
+      "name": "Government Dental College and Hospital, Ahmedabad",
+      "establishment": null,
+      "fees": null,
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 16,
+          "AIR": null,
+          "SML": 1033
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": 1032.5
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": 1032.5
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 1032.5
+        },
+        "Special Stray Round": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "JD",
+      "name": "Government Dental College and Hospital, Jamnagar",
+      "establishment": null,
+      "fees": null,
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 16,
+          "AIR": 640943,
+          "SML": 1175
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 640943,
+          "SML": 1175
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": 640943,
+          "SML": 1175
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 640943,
+          "SML": 1175
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": 640943,
+          "SML": 1175
+        },
+        "Round 6": {
+          "Intake": null,
+          "AIR": 640943,
+          "SML": 1175
+        }
+      }
+    },
+    {
+      "code": "SD",
+      "name": "Siddhpur Dental College and Hospital, Siddhpur",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 16,
+          "AIR": 1067082,
+          "SML": 2134
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 1110591,
+          "SML": 2190
+        },
+        "Stray Round": {
+          "Intake": 4,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "MPD",
+      "name": "Manubhai Patel Dental College & Hospital, Vadodara",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 5,
+          "AIR": 677315,
+          "SML": 1273
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": 1380.5
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": 1882.5
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 1882.5
+        },
+        "Special Stray Round": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "AMCD",
+      "name": "AMC Dental College and Hospital, Ahmedabad",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 14,
+          "AIR": 913453,
+          "SML": 1875
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 913453,
+          "SML": 1875
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": 1048328,
+          "SML": 2113
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": 1048328,
+          "SML": 2113
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": 1048328,
+          "SML": 2113
+        },
+        "Round 6": {
+          "Intake": null,
+          "AIR": 1048328,
+          "SML": 2113
+        }
+      }
+    },
+    {
+      "code": "AHD",
+      "name": "Ahmedabad Dental College and Hospital, Bhadaj",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 12,
+          "AIR": 835840,
+          "SML": 1693
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 835840,
+          "SML": 1693
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": 997203,
+          "SML": 2038
+        },
+        "Stray Round": {
+          "Intake": 2,
+          "AIR": 997203,
+          "SML": 2038
+        },
+        "Special Stray Round": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "DAMD",
+      "name": "Vaidik Dental College & Research Centre, Daman",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 836352,
+          "SML": 1694
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 859446,
+          "SML": 1750
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": 859446,
+          "SML": 1750
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": 859446,
+          "SML": 1750
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": 859446,
+          "SML": 1750
+        },
+        "Round 6": {
+          "Intake": null,
+          "AIR": 859446,
+          "SML": 1750
+        }
+      }
+    },
+    {
+      "code": "BOPD",
+      "name": "College of Dental Sciences & Research Centre, Bopal",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 11,
+          "AIR": 980531,
+          "SML": 2010
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 980531,
+          "SML": 2010
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": 1189556,
+          "SML": 2277
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 1189556,
+          "SML": 2277
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": 1189556,
+          "SML": 2277
+        },
+        "Round 6": {
+          "Intake": null,
+          "AIR": 1189556,
+          "SML": 2277
+        }
+      }
+    },
+    {
+      "code": "ND",
+      "name": "Dharamsinh Desai Institute of Dental Sciences, Nadiad",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 11,
+          "AIR": 948771,
+          "SML": 1954
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 964739,
+          "SML": 1984
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": 1125040,
+          "SML": 2204
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": 1125040,
+          "SML": 2204
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": 1125040,
+          "SML": 2204
+        },
+        "Round 6": {
+          "Intake": null,
+          "AIR": 1125040,
+          "SML": 2204
+        }
+      }
+    },
+    {
+      "code": "UKD",
+      "name": "Karnavati School of Dentistry, Uvarsad",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 11,
+          "AIR": 873052,
+          "SML": 1787
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 883684,
+          "SML": 1814
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": 1100158,
+          "SML": 2178
+        },
+        "Stray Round": {
+          "Intake": 5,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GD",
+      "name": "Goenka Research Institute of Dental Science, Piplaj",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 11,
+          "AIR": 1040506,
+          "SML": 2103
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 1040506,
+          "SML": 2103
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": 1169673,
+          "SML": 2260
+        },
+        "Stray Round": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "AMRD",
+      "name": "College of Dental Science and Hospital, Amargadh",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 11,
+          "AIR": 1104303,
+          "SML": 2183
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": 2195.5
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "VD",
+      "name": "Narsinhbhai Patel Dental College & Hospital, Visnagar",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 12,
+          "AIR": 1079781,
+          "SML": 2154
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 1096448,
+          "SML": 2173
+        },
+        "Stray Round": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}
