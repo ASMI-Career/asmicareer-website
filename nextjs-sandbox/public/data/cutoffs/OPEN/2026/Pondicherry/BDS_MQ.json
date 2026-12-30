@@ -1,0 +1,95 @@
+{
+  "counselling": "OPEN",
+  "state": "Pondicherry",
+  "year": 2026,
+  "quota": "BDS_MQ",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Mahatma Gandhi Post Graduate Institute of Dental Sciences, Puducherry",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 50,
+          "AIR": 237964,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 49,
+          "AIR": 1186575,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": 55,
+          "AIR": 1186575,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Mahe Institute of Dental Sciences, Mahe",
+      "establishment": null,
+      "fees": "650000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 65,
+          "AIR": 325771,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 36,
+          "AIR": 1190904,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": 46,
+          "AIR": 1190904,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": 26,
+          "AIR": 1131715,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Sri Venkateswara Dental College, Puducherry",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 2": {
+          "Intake": 15,
+          "AIR": 1040606,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": 28,
+          "AIR": 1185873,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": 11,
+          "AIR": 1146739,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": 10,
+          "AIR": 1124931,
+          "SML": null
+        },
+        "Special Stray Round 2": {
+          "Intake": 6,
+          "AIR": 1165794,
+          "SML": null
+        }
+      }
+    }
+  ]
+}

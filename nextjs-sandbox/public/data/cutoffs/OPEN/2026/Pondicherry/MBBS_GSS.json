@@ -1,0 +1,80 @@
+{
+  "counselling": "OPEN",
+  "state": "Pondicherry",
+  "year": 2026,
+  "quota": "MBBS_GSS",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Indira Gandhi Medical College and Research Institute, Puducherry (Government College)",
+      "establishment": 2010,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 12,
+          "AIR": 1174039,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 12,
+          "AIR": 1174039,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": 12,
+          "AIR": 1174039,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Pondicherry Institute of Medical Sciences & Research, Pondicherry (Christian Minority)",
+      "establishment": 2000,
+      "fees": "450000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 11,
+          "AIR": 1143958,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 11,
+          "AIR": 1143958,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": 11,
+          "AIR": 1129066,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Sri Manakula Vinayagar Medical College & Hospital, Pondicherry",
+      "establishment": 2006,
+      "fees": "450000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 809261,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": 1156513,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 1192194,
+          "SML": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "counselling": "OPEN",
+  "state": "Pondicherry",
+  "year": 2026,
+  "quota": "BDS_FF",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Mahatma Gandhi Post Graduate Institute of Dental Sciences, Puducherry",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 563658,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 661108,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 661108,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Mahe Institute of Dental Sciences, Mahe",
+      "establishment": null,
+      "fees": "325000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 586895,
+          "SML": null
+        }
+      }
+    }
+  ]
+}

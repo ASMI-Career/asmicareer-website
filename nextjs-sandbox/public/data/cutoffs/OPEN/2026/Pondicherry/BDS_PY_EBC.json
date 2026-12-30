@@ -1,0 +1,51 @@
+{
+  "counselling": "OPEN",
+  "state": "Pondicherry",
+  "year": 2026,
+  "quota": "BDS_PY_EBC",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Mahatma Gandhi Post Graduate Institute of Dental Sciences, Puducherry",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 233070,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 333980,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 362292,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Sri Venkateswara Dental College, Puducherry",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 624882,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 624882,
+          "SML": null
+        }
+      }
+    }
+  ]
+}

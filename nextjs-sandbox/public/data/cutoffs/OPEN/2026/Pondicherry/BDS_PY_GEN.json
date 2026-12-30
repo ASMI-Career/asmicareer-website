@@ -1,0 +1,90 @@
+{
+  "counselling": "OPEN",
+  "state": "Pondicherry",
+  "year": 2026,
+  "quota": "BDS_PY_GEN",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Mahatma Gandhi Post Graduate Institute of Dental Sciences, Puducherry",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 15,
+          "AIR": 228649,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 15,
+          "AIR": 313457,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": 18,
+          "AIR": 330850,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Mahe Institute of Dental Sciences, Mahe",
+      "establishment": null,
+      "fees": "325000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 17,
+          "AIR": 339270,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 17,
+          "AIR": 593748,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": 34,
+          "AIR": 1166877,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": 2,
+          "AIR": 1008588,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": 1,
+          "AIR": 941017,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Sri Venkateswara Dental College, Puducherry",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 2": {
+          "Intake": 18,
+          "AIR": 416882,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": 18,
+          "AIR": 507860,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": 2,
+          "AIR": 724448,
+          "SML": null
+        }
+      }
+    }
+  ]
+}
