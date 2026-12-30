@@ -1,0 +1,41 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "BDS_NRI",
+  "colleges": [
+    {
+      "code": "200245",
+      "name": "Government Dental College, Patiala",
+      "establishment": 1956,
+      "fees": "USD 44000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 623264,
+          "SML": 4468
+        }
+      }
+    },
+    {
+      "code": "PB203",
+      "name": "Dasmesh Institute of Research and Dental Sciences, Faridkot",
+      "establishment": null,
+      "fees": "USD 44000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 955871,
+          "SML": 0
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 904127,
+          "SML": 3056
+        }
+      }
+    }
+  ]
+}

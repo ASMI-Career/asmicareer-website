@@ -1,0 +1,60 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "BDS_GOVT_SPORTS",
+  "colleges": [
+    {
+      "code": "200248",
+      "name": "Government Dental College, Amritsar",
+      "establishment": 1952,
+      "fees": "80000",
+      "type": "Govt",
+      "rounds": {
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 639543,
+          "SML": 3056
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 639543,
+          "SML": 2534
+        }
+      }
+    },
+    {
+      "code": "PB205",
+      "name": "Adesh Institute of Dental Sciences and Research, Bathinda",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 589508,
+          "SML": 2931
+        }
+      }
+    },
+    {
+      "code": "PB215",
+      "name": "Shaheed Kartar Singh Sarabha Dental College, Sarabha, Ludhiana",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 765585,
+          "SML": 3354
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 765585,
+          "SML": 2818
+        }
+      }
+    }
+  ]
+}

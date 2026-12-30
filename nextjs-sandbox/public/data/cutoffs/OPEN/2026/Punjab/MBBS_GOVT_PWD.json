@@ -1,0 +1,112 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "MBBS_GOVT_PWD",
+  "colleges": [
+    {
+      "code": "200244",
+      "name": "Government Medical College, Patiala",
+      "establishment": 1953,
+      "fees": "202000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 3,
+          "AIR": 902949,
+          "SML": 5351
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 902949,
+          "SML": 3611
+        }
+      }
+    },
+    {
+      "code": "200246",
+      "name": "Government Medical College, Amritsar",
+      "establishment": 1943,
+      "fees": "202000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 4,
+          "AIR": 886798,
+          "SML": 5309
+        },
+        "Round 2": {
+          "Intake": 2,
+          "AIR": 999287,
+          "SML": 3762
+        }
+      }
+    },
+    {
+      "code": "200247",
+      "name": "Guru Gobind Singh Medical College, Faridkot",
+      "establishment": 1973,
+      "fees": "202000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 810041,
+          "SML": 5118
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 810041,
+          "SML": 2909
+        }
+      }
+    },
+    {
+      "code": "200572",
+      "name": "Dr. B.R. Ambedkar State Institute of Medical Sciences, Mohali",
+      "establishment": 2021,
+      "fees": "202000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 4,
+          "AIR": 922965,
+          "SML": 5402
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 290271,
+          "SML": 1634
+        }
+      }
+    },
+    {
+      "code": "904354",
+      "name": "ESIC Medical College, Ludhiana",
+      "establishment": 2025,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 655949,
+          "SML": 3102
+        }
+      }
+    },
+    {
+      "code": "PB101",
+      "name": "Dayanand Medical College and Hospital, Ludhiana",
+      "establishment": null,
+      "fees": "469000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 355412,
+          "SML": 3226
+        }
+      }
+    }
+  ]
+}

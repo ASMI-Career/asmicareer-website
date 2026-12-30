@@ -1,0 +1,65 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "MBBS_GOVT_JK",
+  "colleges": [
+    {
+      "code": "PB104",
+      "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+      "establishment": null,
+      "fees": "470000",
+      "type": "Private",
+      "rounds": {
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 307267,
+          "SML": 2066
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 343706,
+          "SML": 1816
+        }
+      }
+    },
+    {
+      "code": "PB105",
+      "name": "Gian Sagar Medical College and Hospital, Banur",
+      "establishment": null,
+      "fees": "469000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 71090,
+          "SML": 971
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 216375,
+          "SML": 1593
+        }
+      }
+    },
+    {
+      "code": "PB106",
+      "name": "Punjab Institute of Medical Sciences, Jalandhar",
+      "establishment": null,
+      "fees": "469000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 32000,
+          "SML": 437
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 105215,
+          "SML": 924
+        }
+      }
+    }
+  ]
+}

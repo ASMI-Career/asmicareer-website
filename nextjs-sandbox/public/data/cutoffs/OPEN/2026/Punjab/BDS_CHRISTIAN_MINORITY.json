@@ -1,0 +1,32 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "BDS_CHRISTIAN_MINORITY",
+  "colleges": [
+    {
+      "code": "PB201",
+      "name": "Christian Dental College, Ludhiana",
+      "establishment": null,
+      "fees": "220000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 14,
+          "AIR": 927221,
+          "SML": 5414
+        },
+        "Round 2": {
+          "Intake": 11,
+          "AIR": 804330,
+          "SML": 3437
+        },
+        "Round 3": {
+          "Intake": 8,
+          "AIR": 720653,
+          "SML": 2716
+        }
+      }
+    }
+  ]
+}

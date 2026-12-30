@@ -1,0 +1,61 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "MBBS_OPEN_QUOTA",
+  "colleges": [
+    {
+      "code": "PB102",
+      "name": "Christian Medical College, Ludhiana",
+      "establishment": null,
+      "fees": "660000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 16,
+          "AIR": 36474,
+          "SML": 501
+        },
+        "Round 2": {
+          "Intake": 16,
+          "AIR": 39309,
+          "SML": 298
+        },
+        "Round 3": {
+          "Intake": 10,
+          "AIR": 53030,
+          "SML": 330
+        }
+      }
+    },
+    {
+      "code": "PB103",
+      "name": "Sri Guru Ram Das Institute of Medical Sciences and Research, Amritsar",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 24,
+          "AIR": 80632,
+          "SML": 1075
+        },
+        "Round 2": {
+          "Intake": 25,
+          "AIR": 90934,
+          "SML": 809
+        },
+        "Round 3": {
+          "Intake": 40,
+          "AIR": 143423,
+          "SML": 960
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 125454,
+          "SML": 127
+        }
+      }
+    }
+  ]
+}

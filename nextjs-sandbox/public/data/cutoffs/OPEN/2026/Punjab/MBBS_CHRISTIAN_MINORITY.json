@@ -1,0 +1,37 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "MBBS_CHRISTIAN_MINORITY",
+  "colleges": [
+    {
+      "code": "PB102",
+      "name": "Christian Medical College, Ludhiana",
+      "establishment": null,
+      "fees": "660000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 64,
+          "AIR": 787196,
+          "SML": 5038
+        },
+        "Round 2": {
+          "Intake": 15,
+          "AIR": 506159,
+          "SML": 2694
+        },
+        "Round 3": {
+          "Intake": 9,
+          "AIR": 362601,
+          "SML": 1872
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 379405,
+          "SML": 404
+        }
+      }
+    }
+  ]
+}

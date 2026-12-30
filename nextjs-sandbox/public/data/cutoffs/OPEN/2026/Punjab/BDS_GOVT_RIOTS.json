@@ -1,0 +1,60 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "BDS_GOVT_RIOTS",
+  "colleges": [
+    {
+      "code": "200248",
+      "name": "Government Dental College, Amritsar",
+      "establishment": 1952,
+      "fees": "80000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 636450,
+          "SML": 4511
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 636450,
+          "SML": 3047
+        }
+      }
+    },
+    {
+      "code": "PB205",
+      "name": "Adesh Institute of Dental Sciences and Research, Bathinda",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 786868,
+          "SML": 2854
+        }
+      }
+    },
+    {
+      "code": "PB207",
+      "name": "National Dental College, Dera Bassi",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 904842,
+          "SML": 5356
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 904842,
+          "SML": 3613
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "MBBS_MGMT_DEFENCE",
+  "colleges": [
+    {
+      "code": "PB101",
+      "name": "Dayanand Medical College and Hospital, Ludhiana",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 394438,
+          "SML": 3451
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 49130,
+          "SML": 419
+        }
+      }
+    },
+    {
+      "code": "PB104",
+      "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+      "establishment": null,
+      "fees": "1207000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 260577,
+          "SML": 2623
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 260577,
+          "SML": 1843
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 260577,
+          "SML": 1504
+        }
+      }
+    },
+    {
+      "code": "PB106",
+      "name": "Punjab Institute of Medical Sciences, Jalandhar",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 939716,
+          "SML": 5445
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 939716,
+          "SML": 3682
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 195498,
+          "SML": 1187
+        }
+      }
+    },
+    {
+      "code": "PB107",
+      "name": "RIMT Medical College and Hospital, Mandi Gobindgarh",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 300834,
+          "SML": 1673
+        }
+      }
+    }
+  ]
+}

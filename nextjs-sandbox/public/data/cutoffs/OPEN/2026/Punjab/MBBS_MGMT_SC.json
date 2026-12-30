@@ -1,0 +1,133 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "MBBS_MGMT_SC",
+  "colleges": [
+    {
+      "code": "PB101",
+      "name": "Dayanand Medical College and Hospital, Ludhiana",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 19,
+          "AIR": 329556,
+          "SML": 3082
+        },
+        "Round 2": {
+          "Intake": 19,
+          "AIR": 329556,
+          "SML": 2151
+        },
+        "Round 3": {
+          "Intake": 16,
+          "AIR": 329556,
+          "SML": 1778
+        }
+      }
+    },
+    {
+      "code": "PB104",
+      "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+      "establishment": null,
+      "fees": "1207000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 19,
+          "AIR": 633074,
+          "SML": 4500
+        },
+        "Round 2": {
+          "Intake": 19,
+          "AIR": 913546,
+          "SML": 3625
+        },
+        "Round 3": {
+          "Intake": 15,
+          "AIR": 913546,
+          "SML": 3068
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 914749,
+          "SML": 649
+        }
+      }
+    },
+    {
+      "code": "PB105",
+      "name": "Gian Sagar Medical College and Hospital, Banur",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 18,
+          "AIR": 481893,
+          "SML": 3860
+        },
+        "Round 2": {
+          "Intake": 18,
+          "AIR": 481893,
+          "SML": 2619
+        },
+        "Round 3": {
+          "Intake": 18,
+          "AIR": 481893,
+          "SML": 2172
+        }
+      }
+    },
+    {
+      "code": "PB106",
+      "name": "Punjab Institute of Medical Sciences, Jalandhar",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 19,
+          "AIR": 409779,
+          "SML": 3527
+        },
+        "Round 2": {
+          "Intake": 19,
+          "AIR": 409779,
+          "SML": 2404
+        },
+        "Round 3": {
+          "Intake": 17,
+          "AIR": 409779,
+          "SML": 1978
+        }
+      }
+    },
+    {
+      "code": "PB107",
+      "name": "RIMT Medical College and Hospital, Mandi Gobindgarh",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 6,
+          "AIR": 504597,
+          "SML": 3964
+        },
+        "Round 2": {
+          "Intake": 13,
+          "AIR": 568492,
+          "SML": 2873
+        },
+        "Round 3": {
+          "Intake": 12,
+          "AIR": 568492,
+          "SML": 2386
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "BDS_GOVT_TERRORIST",
+  "colleges": [
+    {
+      "code": "200248",
+      "name": "Government Dental College, Amritsar",
+      "establishment": 1952,
+      "fees": "80000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 513786,
+          "SML": 4009
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 513786,
+          "SML": 2713
+        }
+      }
+    },
+    {
+      "code": "PB207",
+      "name": "National Dental College, Dera Bassi",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 730742,
+          "SML": 4857
+        }
+      }
+    },
+    {
+      "code": "PB210",
+      "name": "Desh Bhagat Dental College and Hospital, Mandi Gobindgarh",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 709018,
+          "SML": 4782
+        }
+      }
+    }
+  ]
+}

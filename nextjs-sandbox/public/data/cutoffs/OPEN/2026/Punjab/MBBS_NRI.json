@@ -1,0 +1,121 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "MBBS_NRI",
+  "colleges": [
+    {
+      "code": "200244",
+      "name": "Government Medical College, Patiala",
+      "establishment": 1953,
+      "fees": "USD 110000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 12,
+          "AIR": 886564,
+          "SML": 5308
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 660156,
+          "SML": 2581
+        }
+      }
+    },
+    {
+      "code": "200246",
+      "name": "Government Medical College, Amritsar",
+      "establishment": 1943,
+      "fees": "USD 110000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 9,
+          "AIR": 821471,
+          "SML": 0
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 666971,
+          "SML": 2595
+        }
+      }
+    },
+    {
+      "code": "200247",
+      "name": "Guru Gobind Singh Medical College, Faridkot",
+      "establishment": 1973,
+      "fees": "USD 110000",
+      "type": "Govt",
+      "rounds": {
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 202675,
+          "SML": 1227
+        }
+      }
+    },
+    {
+      "code": "200572",
+      "name": "Dr. B.R. Ambedkar State Institute of Medical Sciences, Mohali",
+      "establishment": 2021,
+      "fees": "USD 110000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 7,
+          "AIR": 944296,
+          "SML": 0
+        }
+      }
+    },
+    {
+      "code": "PB101",
+      "name": "Dayanand Medical College and Hospital, Ludhiana",
+      "establishment": null,
+      "fees": "USD 110000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 21,
+          "AIR": 882998,
+          "SML": 0
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 606012,
+          "SML": 2478
+        }
+      }
+    },
+    {
+      "code": "PB102",
+      "name": "Christian Medical College, Ludhiana",
+      "establishment": null,
+      "fees": "USD 110000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 8,
+          "AIR": 927927,
+          "SML": 5417
+        }
+      }
+    },
+    {
+      "code": "PB106",
+      "name": "Punjab Institute of Medical Sciences, Jalandhar",
+      "establishment": null,
+      "fees": "USD 110000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 974118,
+          "SML": 0
+        }
+      }
+    }
+  ]
+}

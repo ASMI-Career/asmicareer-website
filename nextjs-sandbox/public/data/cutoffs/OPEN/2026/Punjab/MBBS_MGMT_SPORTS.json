@@ -1,0 +1,103 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "MBBS_MGMT_SPORTS",
+  "colleges": [
+    {
+      "code": "PB101",
+      "name": "Dayanand Medical College and Hospital, Ludhiana",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 80632,
+          "SML": 732
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 80632,
+          "SML": 581
+        }
+      }
+    },
+    {
+      "code": "PB104",
+      "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+      "establishment": null,
+      "fees": "1207000",
+      "type": "Private",
+      "rounds": {
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 860736,
+          "SML": 3535
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 796248,
+          "SML": 2873
+        }
+      }
+    },
+    {
+      "code": "PB105",
+      "name": "Gian Sagar Medical College and Hospital, Banur",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 206800,
+          "SML": 1536
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 219628,
+          "SML": 1318
+        }
+      }
+    },
+    {
+      "code": "PB106",
+      "name": "Punjab Institute of Medical Sciences, Jalandhar",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 158505,
+          "SML": 1264
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 206800,
+          "SML": 1249
+        }
+      }
+    },
+    {
+      "code": "PB107",
+      "name": "RIMT Medical College and Hospital, Mandi Gobindgarh",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 504508,
+          "SML": 2688
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 504508,
+          "SML": 2228
+        }
+      }
+    }
+  ]
+}

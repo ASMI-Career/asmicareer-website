@@ -1,0 +1,64 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "MBBS_GOVT_FF",
+  "colleges": [
+    {
+      "code": "200244",
+      "name": "Government Medical College, Patiala",
+      "establishment": 1953,
+      "fees": "202000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 848880,
+          "SML": 5203
+        }
+      }
+    },
+    {
+      "code": "200246",
+      "name": "Government Medical College, Amritsar",
+      "establishment": 1943,
+      "fees": "202000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 494747,
+          "SML": 3926
+        }
+      }
+    },
+    {
+      "code": "200247",
+      "name": "Guru Gobind Singh Medical College, Faridkot",
+      "establishment": 1973,
+      "fees": "202000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 946658,
+          "SML": 5464
+        }
+      }
+    },
+    {
+      "code": "200572",
+      "name": "Dr. B.R. Ambedkar State Institute of Medical Sciences, Mohali",
+      "establishment": 2021,
+      "fees": "202000",
+      "type": "Govt",
+      "rounds": {
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 637402,
+          "SML": 3049
+        }
+      }
+    }
+  ]
+}

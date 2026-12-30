@@ -1,0 +1,146 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "MBBS_GOVT_DEFENCE",
+  "colleges": [
+    {
+      "code": "200244",
+      "name": "Government Medical College, Patiala",
+      "establishment": 1953,
+      "fees": "202000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 984430,
+          "SML": 5542
+        }
+      }
+    },
+    {
+      "code": "200246",
+      "name": "Government Medical College, Amritsar",
+      "establishment": 1943,
+      "fees": "202000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 517005,
+          "SML": 4017
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 517005,
+          "SML": 2719
+        }
+      }
+    },
+    {
+      "code": "200247",
+      "name": "Guru Gobind Singh Medical College, Faridkot",
+      "establishment": 1973,
+      "fees": "202000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 737591,
+          "SML": 4878
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 714249,
+          "SML": 3236
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 714249,
+          "SML": 2703
+        }
+      }
+    },
+    {
+      "code": "200572",
+      "name": "Dr. B.R. Ambedkar State Institute of Medical Sciences, Mohali",
+      "establishment": 2021,
+      "fees": "202000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 434728,
+          "SML": 3645
+        }
+      }
+    },
+    {
+      "code": "PB104",
+      "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+      "establishment": null,
+      "fees": "470000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 144112,
+          "SML": 1702
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 300834,
+          "SML": 2037
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 307123,
+          "SML": 1699
+        }
+      }
+    },
+    {
+      "code": "PB105",
+      "name": "Gian Sagar Medical College and Hospital, Banur",
+      "establishment": null,
+      "fees": "469000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 105701,
+          "SML": 1338
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 49635,
+          "SML": 424
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 65468,
+          "SML": 455
+        }
+      }
+    },
+    {
+      "code": "PB106",
+      "name": "Punjab Institute of Medical Sciences, Jalandhar",
+      "establishment": null,
+      "fees": "469000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 938230,
+          "SML": 5441
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 43837,
+          "SML": 349
+        }
+      }
+    }
+  ]
+}

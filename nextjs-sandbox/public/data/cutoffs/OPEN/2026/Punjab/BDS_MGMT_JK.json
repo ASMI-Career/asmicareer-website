@@ -1,0 +1,55 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "BDS_MGMT_JK",
+  "colleges": [
+    {
+      "code": "PB205",
+      "name": "Adesh Institute of Dental Sciences and Research, Bathinda",
+      "establishment": null,
+      "fees": "220000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 572897,
+          "SML": 4260
+        }
+      }
+    },
+    {
+      "code": "PB206",
+      "name": "Genesis Institute of Dental Sciences and Research, Ferozepur",
+      "establishment": null,
+      "fees": "220000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 887654,
+          "SML": 5312
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 519890,
+          "SML": 2264
+        }
+      }
+    },
+    {
+      "code": "PB210",
+      "name": "Desh Bhagat Dental College and Hospital, Mandi Gobindgarh",
+      "establishment": null,
+      "fees": "220000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 705586,
+          "SML": 4767
+        }
+      }
+    }
+  ]
+}

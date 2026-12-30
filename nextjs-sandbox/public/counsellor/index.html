@@ -581,7 +581,7 @@
     const COUNSELLING_CARDS = {
       MCC:   { title: 'MCC AIQ', subtitle: 'All India Quota · Govt colleges' },
       MH:    { title: 'MH State', subtitle: 'Maharashtra CAP · Govt & Private' },
-      OPEN:  { title: 'Open States', subtitle: '22 states · MQ & NRI quota' },
+      OPEN:  { title: 'Open States', subtitle: '23 states · MQ & NRI quota' },
       AACCC: { title: 'AACCC', subtitle: 'Central AYUSH counselling · Rounds 1-3 · 2026' },
       DEEMED_BPTH: { title: 'Deemed BPTH', subtitle: 'Deemed universities · BPTH' },
       VCI:   { title: 'VCI', subtitle: 'Veterinary Council · 15% AIQ' },
@@ -714,6 +714,7 @@
     // State Quota (domicile required): picked from the dropdown on the State Quota card.
     // Data files stay under cutoffs/OPEN/; only the grouping differs. Open States = no domicile needed.
     const STATE_QUOTA_CATS = {
+      'Punjab': ['MBBS_GOVT_OPEN', 'MBBS_GOVT_EWS', 'MBBS_GOVT_SC', 'MBBS_GOVT_BC', 'MBBS_GOVT_BACKWARD_AREA', 'MBBS_GOVT_BORDER_AREA', 'MBBS_GOVT_DEFENCE', 'MBBS_GOVT_FF', 'MBBS_GOVT_TERRORIST', 'MBBS_GOVT_RIOTS', 'MBBS_GOVT_JK', 'MBBS_GOVT_PWD', 'MBBS_GOVT_SPORTS', 'MBBS_GOVT_PP', 'MBBS_MGMT_SC', 'MBBS_MGMT_BC', 'MBBS_MGMT_BACKWARD_AREA', 'MBBS_MGMT_BORDER_AREA', 'MBBS_MGMT_DEFENCE', 'MBBS_MGMT_TERRORIST', 'MBBS_MGMT_RIOTS', 'MBBS_MGMT_JK', 'MBBS_MGMT_SPORTS', 'MBBS_OPENQ_SC', 'MBBS_OPENQ_BC', 'MBBS_OPENQ_BACKWARD_AREA', 'MBBS_OPENQ_BORDER_AREA', 'MBBS_OPENQ_DEFENCE', 'MBBS_OPENQ_TERRORIST', 'MBBS_OPENQ_JK', 'MBBS_OPENQ_PWD', 'MBBS_OPENQ_SPORTS', 'BDS_GOVT_OPEN', 'BDS_GOVT_EWS', 'BDS_GOVT_SC', 'BDS_GOVT_BC', 'BDS_GOVT_BACKWARD_AREA', 'BDS_GOVT_BORDER_AREA', 'BDS_GOVT_DEFENCE', 'BDS_GOVT_TERRORIST', 'BDS_GOVT_RIOTS', 'BDS_GOVT_JK', 'BDS_GOVT_SPORTS', 'BDS_MGMT_SC', 'BDS_MGMT_BC', 'BDS_MGMT_BACKWARD_AREA', 'BDS_MGMT_BORDER_AREA', 'BDS_MGMT_DEFENCE', 'BDS_MGMT_TERRORIST', 'BDS_MGMT_RIOTS', 'BDS_MGMT_JK', 'BDS_MGMT_SPORTS', 'BDS_OPENQ_SC', 'BDS_OPENQ_BC'],
       'Pondicherry': ['MBBS_PY_GEN', 'MBBS_PY_EWS', 'MBBS_PY_OBC', 'MBBS_PY_MBC', 'MBBS_PY_EBC', 'MBBS_PY_BCM', 'MBBS_PY_SC', 'MBBS_PY_BT', 'MBBS_KKL_GEN', 'MBBS_KKL_OBC', 'MBBS_KKL_MBC', 'MBBS_KKL_EBC', 'MBBS_KKL_SC', 'MBBS_MAHE_GEN', 'MBBS_MAHE_OBC', 'MBBS_YANAM_GEN', 'MBBS_YANAM_MBC', 'MBBS_YANAM_SC', 'MBBS_GSS', 'MBBS_MSP', 'MBBS_FF', 'MBBS_ESM', 'BDS_PY_GEN', 'BDS_PY_EWS', 'BDS_PY_OBC', 'BDS_PY_MBC', 'BDS_PY_EBC', 'BDS_PY_BCM', 'BDS_PY_SC', 'BDS_KKL_GEN', 'BDS_KKL_OBC', 'BDS_KKL_MBC', 'BDS_KKL_SC', 'BDS_MAHE_GEN', 'BDS_MAHE_BCM', 'BDS_YANAM_GEN', 'BDS_GSS', 'BDS_MSP', 'BDS_FF', 'BDS_ESM'],
       'Odisha': ['MBBS_UR', 'MBBS_EWS', 'MBBS_SEBC', 'MBBS_SC', 'MBBS_ST', 'MBBS_SGS_UR', 'MBBS_SGS_EWS', 'MBBS_SGS_SEBC', 'MBBS_SGS_SC', 'MBBS_SGS_ST', 'MBBS_PWD', 'MBBS_GC', 'MBBS_ESM', 'BDS_UR', 'BDS_EWS', 'BDS_SEBC', 'BDS_SC', 'BDS_ST', 'BDS_SGS_UR', 'BDS_SGS_EWS', 'BDS_SGS_SEBC', 'BDS_SGS_SC', 'BDS_SGS_ST', 'BDS_PWD', 'BDS_GC', 'BDS_ESM'],
       'NEIGRIHMS': ['NE_OPEN'],
@@ -749,6 +750,7 @@
       'Meghalaya': ['MQ', 'NRI'],
       'Odisha': ['MBBS_NRI', 'BDS_NRI'],
       'Pondicherry': ['MQ', 'NRI', 'BDS_MQ', 'BDS_NRI', 'TELUGU_MINORITY'],
+      'Punjab': ['MBBS_MGMT_OPEN', 'MBBS_OPEN_QUOTA', 'MBBS_NRI', 'MBBS_SIKH_MINORITY', 'MBBS_CHRISTIAN_MINORITY', 'BDS_MGMT_OPEN', 'BDS_OPEN_QUOTA', 'BDS_NRI', 'BDS_SIKH_MINORITY', 'BDS_CHRISTIAN_MINORITY'],
       'Sikkim': ['General', 'Management'],
       'Tamil_Nadu': ['OPEN', 'NRI'],
       'Telangana': ['MQ', 'NRI'],
@@ -886,7 +888,7 @@
           subtitleEl.textContent = `Maharashtra State Quota · Govt & Private · ${courseLabel} seats`;
         } else if (c === 'OPEN') {
           titleEl.textContent = 'Open States — Management Quota';
-          subtitleEl.textContent = selectedGroup === 'VET' ? OPEN_VET_STATES.length + ' states · Govt & Private colleges · BVSc seats' : '22 states · MQ & NRI quota · MBBS seats';
+          subtitleEl.textContent = selectedGroup === 'VET' ? OPEN_VET_STATES.length + ' states · Govt & Private colleges · BVSc seats' : '23 states · MQ & NRI quota · MBBS seats';
         } else if (c === 'MAFSU') {
           titleEl.textContent = 'MAFSU — BVSc Round 1 2026 Allotment';
           subtitleEl.textContent = 'Closing Region Merit / State Merit / NEET marks of candidates allotted in Round 1 · Intake = seats in that category bucket';

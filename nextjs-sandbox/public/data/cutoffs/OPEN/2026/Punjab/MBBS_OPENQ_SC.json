@@ -1,0 +1,70 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "MBBS_OPENQ_SC",
+  "colleges": [
+    {
+      "code": "PB102",
+      "name": "Christian Medical College, Ludhiana",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 4,
+          "AIR": 232948,
+          "SML": 2424
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": 232948,
+          "SML": 1687
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 232948,
+          "SML": 1376
+        }
+      }
+    },
+    {
+      "code": "PB103",
+      "name": "Sri Guru Ram Das Institute of Medical Sciences and Research, Amritsar",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 19,
+          "AIR": 415714,
+          "SML": 3555
+        },
+        "Round 2": {
+          "Intake": 19,
+          "AIR": 656919,
+          "SML": 3107
+        },
+        "Round 3": {
+          "Intake": 11,
+          "AIR": 656919,
+          "SML": 2576
+        }
+      }
+    },
+    {
+      "code": "PB104",
+      "name": "Adesh Institute of Medical Sciences and Research, Bathinda",
+      "establishment": null,
+      "fees": "1207000",
+      "type": "Private",
+      "rounds": {
+        "Special Round": {
+          "Intake": 1,
+          "AIR": 1162380,
+          "SML": 28
+        }
+      }
+    }
+  ]
+}

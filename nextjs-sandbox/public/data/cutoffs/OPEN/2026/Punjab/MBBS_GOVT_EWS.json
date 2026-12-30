@@ -1,0 +1,80 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "MBBS_GOVT_EWS",
+  "colleges": [
+    {
+      "code": "200244",
+      "name": "Government Medical College, Patiala",
+      "establishment": 1953,
+      "fees": "202000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 20,
+          "AIR": 33998,
+          "SML": 465
+        },
+        "Round 2": {
+          "Intake": 7,
+          "AIR": 37881,
+          "SML": 279
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 40886,
+          "SML": 197
+        }
+      }
+    },
+    {
+      "code": "200246",
+      "name": "Government Medical College, Amritsar",
+      "establishment": 1943,
+      "fees": "202000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 20,
+          "AIR": 46250,
+          "SML": 655
+        },
+        "Round 2": {
+          "Intake": 9,
+          "AIR": 49137,
+          "SML": 420
+        },
+        "Round 3": {
+          "Intake": 7,
+          "AIR": 50707,
+          "SML": 302
+        }
+      }
+    },
+    {
+      "code": "200247",
+      "name": "Guru Gobind Singh Medical College, Faridkot",
+      "establishment": 1973,
+      "fees": "202000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 10,
+          "AIR": 51997,
+          "SML": 733
+        },
+        "Round 2": {
+          "Intake": 8,
+          "AIR": 52215,
+          "SML": 452
+        },
+        "Round 3": {
+          "Intake": 7,
+          "AIR": 56249,
+          "SML": 357
+        }
+      }
+    }
+  ]
+}

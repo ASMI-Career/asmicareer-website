@@ -1,0 +1,37 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "MBBS_OPENQ_DEFENCE",
+  "colleges": [
+    {
+      "code": "PB103",
+      "name": "Sri Guru Ram Das Institute of Medical Sciences and Research, Amritsar",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 93580,
+          "SML": 1199
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 195498,
+          "SML": 1467
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 256800,
+          "SML": 1477
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 443930,
+          "SML": 441
+        }
+      }
+    }
+  ]
+}

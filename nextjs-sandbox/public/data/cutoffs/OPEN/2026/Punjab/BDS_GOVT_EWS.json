@@ -1,0 +1,56 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "BDS_GOVT_EWS",
+  "colleges": [
+    {
+      "code": "200245",
+      "name": "Government Dental College, Patiala",
+      "establishment": 1956,
+      "fees": "80000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 4,
+          "AIR": 117508,
+          "SML": 1452
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": 117508,
+          "SML": 1012
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 117508,
+          "SML": 829
+        }
+      }
+    },
+    {
+      "code": "200248",
+      "name": "Government Dental College, Amritsar",
+      "establishment": 1952,
+      "fees": "80000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 4,
+          "AIR": 120967,
+          "SML": 1487
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": 120554,
+          "SML": 1033
+        },
+        "Round 3": {
+          "Intake": 3,
+          "AIR": 119434,
+          "SML": 838
+        }
+      }
+    }
+  ]
+}

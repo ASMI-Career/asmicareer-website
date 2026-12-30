@@ -1,0 +1,80 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "MBBS_MGMT_RIOTS",
+  "colleges": [
+    {
+      "code": "PB101",
+      "name": "Dayanand Medical College and Hospital, Ludhiana",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 591989,
+          "SML": 4348
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 591989,
+          "SML": 2940
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 591989,
+          "SML": 2447
+        }
+      }
+    },
+    {
+      "code": "PB105",
+      "name": "Gian Sagar Medical College and Hospital, Banur",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 901770,
+          "SML": 5348
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 901770,
+          "SML": 3608
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 901770,
+          "SML": 3053
+        }
+      }
+    },
+    {
+      "code": "PB106",
+      "name": "Punjab Institute of Medical Sciences, Jalandhar",
+      "establishment": null,
+      "fees": "1206000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 660916,
+          "SML": 4616
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 660916,
+          "SML": 3114
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 660916,
+          "SML": 2584
+        }
+      }
+    }
+  ]
+}

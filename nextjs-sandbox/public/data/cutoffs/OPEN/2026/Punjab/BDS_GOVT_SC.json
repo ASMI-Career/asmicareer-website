@@ -1,0 +1,397 @@
+{
+  "counselling": "OPEN",
+  "state": "Punjab",
+  "year": 2026,
+  "quota": "BDS_GOVT_SC",
+  "colleges": [
+    {
+      "code": "200245",
+      "name": "Government Dental College, Patiala",
+      "establishment": 1956,
+      "fees": "80000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 10,
+          "AIR": 268640,
+          "SML": 2682
+        },
+        "Round 2": {
+          "Intake": 10,
+          "AIR": 261595,
+          "SML": 1851
+        },
+        "Round 3": {
+          "Intake": 8,
+          "AIR": 261595,
+          "SML": 1509
+        }
+      }
+    },
+    {
+      "code": "200248",
+      "name": "Government Dental College, Amritsar",
+      "establishment": 1952,
+      "fees": "80000",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 9,
+          "AIR": 269417,
+          "SML": 2688
+        },
+        "Round 2": {
+          "Intake": 7,
+          "AIR": 258120,
+          "SML": 1832
+        },
+        "Round 3": {
+          "Intake": 6,
+          "AIR": 258120,
+          "SML": 1491
+        }
+      }
+    },
+    {
+      "code": "PB202",
+      "name": "SGRD Institute of Dental Sciences and Research, Amritsar",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 13,
+          "AIR": 415459,
+          "SML": 3553
+        },
+        "Round 2": {
+          "Intake": 9,
+          "AIR": 415459,
+          "SML": 2417
+        },
+        "Round 3": {
+          "Intake": 7,
+          "AIR": 415459,
+          "SML": 1987
+        }
+      }
+    },
+    {
+      "code": "PB203",
+      "name": "Dasmesh Institute of Research and Dental Sciences, Faridkot",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 13,
+          "AIR": 480163,
+          "SML": 3855
+        },
+        "Round 2": {
+          "Intake": 10,
+          "AIR": 480163,
+          "SML": 2615
+        },
+        "Round 3": {
+          "Intake": 7,
+          "AIR": 480163,
+          "SML": 2169
+        }
+      }
+    },
+    {
+      "code": "PB204",
+      "name": "Gian Sagar Dental College and Hospital, Banur",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 13,
+          "AIR": 653961,
+          "SML": 4589
+        },
+        "Round 2": {
+          "Intake": 12,
+          "AIR": 902754,
+          "SML": 3610
+        },
+        "Round 3": {
+          "Intake": 10,
+          "AIR": 905398,
+          "SML": 3058
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 272923,
+          "SML": 299
+        }
+      }
+    },
+    {
+      "code": "PB205",
+      "name": "Adesh Institute of Dental Sciences and Research, Bathinda",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 12,
+          "AIR": 583059,
+          "SML": 4302
+        },
+        "Round 2": {
+          "Intake": 8,
+          "AIR": 867915,
+          "SML": 3553
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 698438,
+          "SML": 2664
+        }
+      }
+    },
+    {
+      "code": "PB206",
+      "name": "Genesis Institute of Dental Sciences and Research, Ferozepur",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 12,
+          "AIR": 893372,
+          "SML": 5325
+        },
+        "Round 2": {
+          "Intake": 11,
+          "AIR": 924973,
+          "SML": 3649
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 1167476,
+          "SML": 3292
+        }
+      }
+    },
+    {
+      "code": "PB207",
+      "name": "National Dental College, Dera Bassi",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 12,
+          "AIR": 614690,
+          "SML": 4434
+        },
+        "Round 2": {
+          "Intake": 10,
+          "AIR": 796544,
+          "SML": 3414
+        },
+        "Round 3": {
+          "Intake": 10,
+          "AIR": 943629,
+          "SML": 3131
+        }
+      }
+    },
+    {
+      "code": "PB208",
+      "name": "Guru Nanak Dev Dental College, Sunam",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 12,
+          "AIR": 747810,
+          "SML": 4915
+        },
+        "Round 2": {
+          "Intake": 10,
+          "AIR": 1127051,
+          "SML": 3837
+        },
+        "Round 3": {
+          "Intake": 5,
+          "AIR": 1121327,
+          "SML": 3273
+        }
+      }
+    },
+    {
+      "code": "PB209",
+      "name": "Sri Sukhmani Dental College and Hospital, Dera Bassi",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 13,
+          "AIR": 943629,
+          "SML": 5454
+        },
+        "Round 2": {
+          "Intake": 9,
+          "AIR": 1194406,
+          "SML": 3866
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 1194406,
+          "SML": 3307
+        }
+      }
+    },
+    {
+      "code": "PB210",
+      "name": "Desh Bhagat Dental College and Hospital, Mandi Gobindgarh",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 12,
+          "AIR": 843003,
+          "SML": 5187
+        },
+        "Round 2": {
+          "Intake": 7,
+          "AIR": 1144554,
+          "SML": 3848
+        },
+        "Round 3": {
+          "Intake": 8,
+          "AIR": 1169166,
+          "SML": 3293
+        }
+      }
+    },
+    {
+      "code": "PB211",
+      "name": "RIMT Dental College, Mandi Gobindgarh",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 12,
+          "AIR": 904264,
+          "SML": 5354
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": 1124199,
+          "SML": 3834
+        },
+        "Round 3": {
+          "Intake": 5,
+          "AIR": 1162528,
+          "SML": 3291
+        }
+      }
+    },
+    {
+      "code": "PB212",
+      "name": "Rayat Bahra Dental College and Hospital, Mohali",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 13,
+          "AIR": 725864,
+          "SML": 4839
+        },
+        "Round 2": {
+          "Intake": 10,
+          "AIR": 1055866,
+          "SML": 3795
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 1031384,
+          "SML": 3226
+        }
+      }
+    },
+    {
+      "code": "PB213",
+      "name": "Baba Jaswant Singh Dental College, Ludhiana",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 13,
+          "AIR": 427283,
+          "SML": 3612
+        },
+        "Round 2": {
+          "Intake": 10,
+          "AIR": 439292,
+          "SML": 2496
+        },
+        "Round 3": {
+          "Intake": 10,
+          "AIR": 439292,
+          "SML": 2058
+        }
+      }
+    },
+    {
+      "code": "PB214",
+      "name": "Luxmi Bai Institute of Dental Sciences and Hospital, Patiala",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 13,
+          "AIR": 662129,
+          "SML": 4620
+        },
+        "Round 2": {
+          "Intake": 11,
+          "AIR": 662129,
+          "SML": 3117
+        },
+        "Round 3": {
+          "Intake": 8,
+          "AIR": 662129,
+          "SML": 2587
+        }
+      }
+    },
+    {
+      "code": "PB215",
+      "name": "Shaheed Kartar Singh Sarabha Dental College, Sarabha, Ludhiana",
+      "establishment": null,
+      "fees": "165000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 6,
+          "AIR": 472401,
+          "SML": 3821
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": 627387,
+          "SML": 3027
+        },
+        "Round 3": {
+          "Intake": 5,
+          "AIR": 627387,
+          "SML": 2515
+        }
+      }
+    }
+  ]
+}
