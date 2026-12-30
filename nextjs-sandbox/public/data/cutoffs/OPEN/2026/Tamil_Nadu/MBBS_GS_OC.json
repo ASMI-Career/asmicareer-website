@@ -1,0 +1,56 @@
+{
+  "counselling": "OPEN",
+  "state": "Tamil Nadu",
+  "year": 2026,
+  "quota": "MBBS_GS_OC",
+  "colleges": [
+    {
+      "code": null,
+      "name": "ESI-PGIMSR, ESI Hospital, K.K. Nagar, Chennai",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 126
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Tagore Medical College and Hospital, Chennai",
+      "establishment": 2010,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 246
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 246
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 246
+        }
+      }
+    }
+  ]
+}

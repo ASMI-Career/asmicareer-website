@@ -1,0 +1,920 @@
+{
+  "counselling": "OPEN",
+  "state": "Tamil Nadu",
+  "year": 2026,
+  "quota": "MBBS_OC",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Madras Medical College, Chennai",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 8,
+          "AIR": null,
+          "SML": 70
+        },
+        "Round 2": {
+          "Intake": 7,
+          "AIR": null,
+          "SML": 143
+        },
+        "Round 3": {
+          "Intake": 6,
+          "AIR": null,
+          "SML": 143
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Christian Medical College, Vellore",
+      "establishment": 1942,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": 200
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": 200
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Stanley Medical College, Chennai",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 22,
+          "AIR": null,
+          "SML": 247
+        },
+        "Round 2": {
+          "Intake": 15,
+          "AIR": null,
+          "SML": 328
+        },
+        "Round 3": {
+          "Intake": 14,
+          "AIR": null,
+          "SML": 328
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Kilpauk Medical College, Chennai",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 13,
+          "AIR": null,
+          "SML": 381
+        },
+        "Round 2": {
+          "Intake": 9,
+          "AIR": null,
+          "SML": 508
+        },
+        "Round 3": {
+          "Intake": 7,
+          "AIR": null,
+          "SML": 582
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Government Medical College, Omandurar, Chennai",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 9,
+          "AIR": null,
+          "SML": 537
+        },
+        "Round 2": {
+          "Intake": 8,
+          "AIR": null,
+          "SML": 647
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": 604
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Madurai Medical College, Madurai",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 6,
+          "AIR": null,
+          "SML": 558
+        },
+        "Round 2": {
+          "Intake": 8,
+          "AIR": null,
+          "SML": 610
+        },
+        "Round 3": {
+          "Intake": 7,
+          "AIR": null,
+          "SML": 610
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Coimbatore Medical College, Coimbatore",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 3,
+          "AIR": null,
+          "SML": 600
+        },
+        "Round 2": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": 780
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": 780
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Tirunelveli Medical College, Tirunelveli",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 3,
+          "AIR": null,
+          "SML": 762
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": null,
+          "SML": 1355
+        },
+        "Round 3": {
+          "Intake": 3,
+          "AIR": null,
+          "SML": 1355
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Chengalpattu Medical College, Chengalpattu",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 8,
+          "AIR": null,
+          "SML": 816
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": null,
+          "SML": 816
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": null,
+          "SML": 816
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Thanjavur Medical College, Thanjavur",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 4,
+          "AIR": null,
+          "SML": 829
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": null,
+          "SML": 1037
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": 829
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Govt Mohan Kumaramangalam Medical College, Salem",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": 983
+        },
+        "Round 2": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": 1085
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": 1085
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "K.A.P. Viswanatham Government Medical College, Trichy",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 3,
+          "AIR": null,
+          "SML": 1050
+        },
+        "Round 2": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": 1050
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": 1050
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Government Medical College & ESIC Hospital, Coimbatore",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": 1085
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Government Vellore Medical College, Vellore",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 3,
+          "AIR": null,
+          "SML": 1213
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": null,
+          "SML": 1213
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": 1213
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Government Medical College and Hospital, Cuddalore",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": 1260
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 1369
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 1369
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Government Erode Medical College & Hospital, Perundurai",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 1269
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Thoothukudi Medical College, Thoothukudi",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 1282
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Government Medical College, Pudukottai",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 1329
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Govt. Tiruppur Medical College Hospital, Tiruppur",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 1329
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 1329
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Theni Government Medical College, Theni",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 1355
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Government Villupuram Medical College, Villupuram",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": 1369
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Govt. Thiruvallur Medical College Hospital",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 5,
+          "AIR": null,
+          "SML": 1467
+        },
+        "Round 3": {
+          "Intake": 5,
+          "AIR": null,
+          "SML": 1569
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "PSG Institute of Medical Sciences, Coimbatore",
+      "establishment": 1985,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 32,
+          "AIR": null,
+          "SML": 2445
+        },
+        "Round 2": {
+          "Intake": 31,
+          "AIR": null,
+          "SML": 2449
+        },
+        "Round 3": {
+          "Intake": 31,
+          "AIR": null,
+          "SML": 2502
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "KMCH Institute of Health Sciences and Research, Coimbatore",
+      "establishment": 2019,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 28,
+          "AIR": null,
+          "SML": 3299
+        },
+        "Round 2": {
+          "Intake": 28,
+          "AIR": null,
+          "SML": 3310
+        },
+        "Round 3": {
+          "Intake": 28,
+          "AIR": null,
+          "SML": 3354
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Trichy SRM Medical College Hospital & Research Centre, Trichy",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 8,
+          "AIR": null,
+          "SML": 3572
+        },
+        "Round 2": {
+          "Intake": 7,
+          "AIR": null,
+          "SML": 3572
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": null,
+          "SML": 3572
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Velammal Medical College Hospital and Research Institute, Madurai",
+      "establishment": 2013,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 5,
+          "AIR": null,
+          "SML": 3917
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": null,
+          "SML": 3917
+        },
+        "Round 3": {
+          "Intake": 3,
+          "AIR": null,
+          "SML": 3743
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Sree Mookambika Institute of Medical Sciences, Kanyakumari",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 3955
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 4794
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Karpagam Faculty of Medical Sciences & Research, Coimbatore",
+      "establishment": 2012,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 4,
+          "AIR": null,
+          "SML": 4076
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": null,
+          "SML": 4076
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": null,
+          "SML": 4174
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Panimalar Medical College Hospital & Research Institute, Chennai",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 9,
+          "AIR": null,
+          "SML": 4106
+        },
+        "Round 2": {
+          "Intake": 12,
+          "AIR": null,
+          "SML": 4106
+        },
+        "Round 3": {
+          "Intake": 11,
+          "AIR": null,
+          "SML": 4106
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Melmaruvathur Adhiparasakthi Institute of Medical Sciences and Research, Melmaruvathur",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 5,
+          "AIR": null,
+          "SML": 4174
+        },
+        "Round 2": {
+          "Intake": 5,
+          "AIR": null,
+          "SML": 4174
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": null,
+          "SML": 4031
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Tagore Medical College and Hospital, Chennai",
+      "establishment": 2010,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 11,
+          "AIR": null,
+          "SML": 4392
+        },
+        "Round 2": {
+          "Intake": 13,
+          "AIR": null,
+          "SML": 4643
+        },
+        "Round 3": {
+          "Intake": 14,
+          "AIR": null,
+          "SML": 4727
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Dhanalakshmi Srinivasan Medical College and Hospital, Perambalur",
+      "establishment": 2023,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 4437
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Sri Muthukumaran Medical College, Chennai",
+      "establishment": 2010,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 4464
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": null,
+          "SML": 4705
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": null,
+          "SML": 4705
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Swamy Vivekanandha Medical College Hospital and Research Institute, Namakkal",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 4852
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Arunai Medical College & Hospital, Tiruvannamalai",
+      "establishment": 2021,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 4894
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Sri Venkateswaraa Medical College Hospital and Research Institute, Chennai (Private University)",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 20,
+          "AIR": null,
+          "SML": 6285
+        },
+        "Round 2": {
+          "Intake": 21,
+          "AIR": null,
+          "SML": 6893
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": null,
+          "SML": 5572
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Kanyakumari Medical Mission Research Center, Kanyakumari (Private University)",
+      "establishment": 2024,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 10,
+          "AIR": null,
+          "SML": 6441
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": null,
+          "SML": 6971
+        },
+        "Round 3": {
+          "Intake": 6,
+          "AIR": null,
+          "SML": 8122
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Takshashila Medical College, Ongur, Tindivanam, Villupuram (Private University)",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 3,
+          "AIR": null,
+          "SML": 6593
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": null,
+          "SML": 7422
+        },
+        "Round 3": {
+          "Intake": 13,
+          "AIR": null,
+          "SML": 7422
+        }
+      }
+    }
+  ]
+}
