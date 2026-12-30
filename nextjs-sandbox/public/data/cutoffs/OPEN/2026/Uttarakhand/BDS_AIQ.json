@@ -1,0 +1,76 @@
+{
+  "counselling": "OPEN",
+  "state": "Uttarakhand",
+  "year": 2026,
+  "quota": "BDS_AIQ",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Seema Dental College, Rishikesh",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 50,
+          "AIR": 494422,
+          "SML": 1916
+        },
+        "Round 2": {
+          "Intake": 10,
+          "AIR": 419350,
+          "SML": 1079
+        },
+        "Round 3": {
+          "Intake": 6,
+          "AIR": 364775,
+          "SML": 835
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 97671,
+          "SML": 74
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Uttaranchal Dental and Medical Research Institute, Dehradun",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 50,
+          "AIR": 659246,
+          "SML": 2280
+        },
+        "Round 2": {
+          "Intake": 27,
+          "AIR": 742638,
+          "SML": 1619
+        },
+        "Round 3": {
+          "Intake": 8,
+          "AIR": 455791,
+          "SML": 962
+        },
+        "Stray Round": {
+          "Intake": 8,
+          "AIR": 692486,
+          "SML": 266
+        },
+        "Special Stray Round": {
+          "Intake": 2,
+          "AIR": 767991,
+          "SML": 54
+        }
+      }
+    }
+  ]
+}
