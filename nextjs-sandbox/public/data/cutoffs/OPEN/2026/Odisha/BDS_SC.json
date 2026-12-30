@@ -1,0 +1,61 @@
+{
+  "counselling": "OPEN",
+  "state": "Odisha",
+  "year": 2026,
+  "quota": "BDS_SC",
+  "colleges": [
+    {
+      "code": "200237",
+      "name": "SCB Dental College, Cuttack",
+      "establishment": 1983,
+      "fees": "26450",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 7,
+          "AIR": 196689,
+          "SML": 3451
+        },
+        "Round 2": {
+          "Intake": 7,
+          "AIR": 199836,
+          "SML": 3474
+        },
+        "Round 3": {
+          "Intake": 7,
+          "AIR": 200126,
+          "SML": 3477
+        }
+      }
+    },
+    {
+      "code": "OD104",
+      "name": "Hi-Tech Dental College, Bhubaneswar",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 11,
+          "AIR": 432104,
+          "SML": 4653
+        },
+        "Round 2": {
+          "Intake": 11,
+          "AIR": 480642,
+          "SML": 4852
+        },
+        "Round 3": {
+          "Intake": 12,
+          "AIR": 517007,
+          "SML": 4971
+        },
+        "Stray Round": {
+          "Intake": 5,
+          "AIR": 1180626,
+          "SML": 6207
+        }
+      }
+    }
+  ]
+}

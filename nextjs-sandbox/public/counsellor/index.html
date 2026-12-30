@@ -581,7 +581,7 @@
     const COUNSELLING_CARDS = {
       MCC:   { title: 'MCC AIQ', subtitle: 'All India Quota · Govt colleges' },
       MH:    { title: 'MH State', subtitle: 'Maharashtra CAP · Govt & Private' },
-      OPEN:  { title: 'Open States', subtitle: '21 states · MQ & NRI quota' },
+      OPEN:  { title: 'Open States', subtitle: '22 states · MQ & NRI quota' },
       AACCC: { title: 'AACCC', subtitle: 'Central AYUSH counselling · Rounds 1-3 · 2026' },
       DEEMED_BPTH: { title: 'Deemed BPTH', subtitle: 'Deemed universities · BPTH' },
       VCI:   { title: 'VCI', subtitle: 'Veterinary Council · 15% AIQ' },
@@ -701,7 +701,7 @@
 
     const OPEN_STATES = [
       'Andhra Pradesh', 'Bihar', 'Chhattisgarh', 'Dadra Nagar Haveli', 'Gujarat', 'Haryana', 'Himachal Pradesh',
-      'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Manipur', 'Meghalaya', 'Pondicherry',
+      'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Manipur', 'Meghalaya', 'Odisha', 'Pondicherry',
       'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'
     ];
     // Veterinary (BVSc) open-state data: separate state list + quota keys, stored under OPEN_BVSC/
@@ -714,6 +714,7 @@
     // State Quota (domicile required): picked from the dropdown on the State Quota card.
     // Data files stay under cutoffs/OPEN/; only the grouping differs. Open States = no domicile needed.
     const STATE_QUOTA_CATS = {
+      'Odisha': ['MBBS_UR', 'MBBS_EWS', 'MBBS_SEBC', 'MBBS_SC', 'MBBS_ST', 'MBBS_SGS_UR', 'MBBS_SGS_EWS', 'MBBS_SGS_SEBC', 'MBBS_SGS_SC', 'MBBS_SGS_ST', 'MBBS_PWD', 'MBBS_GC', 'MBBS_ESM', 'BDS_UR', 'BDS_EWS', 'BDS_SEBC', 'BDS_SC', 'BDS_ST', 'BDS_SGS_UR', 'BDS_SGS_EWS', 'BDS_SGS_SEBC', 'BDS_SGS_SC', 'BDS_SGS_ST', 'BDS_PWD', 'BDS_GC', 'BDS_ESM'],
       'NEIGRIHMS': ['NE_OPEN'],
       'Meghalaya': ['UR', 'KHASI_JAINTIA', 'GARO', 'SC_OST'],
       'Rajasthan': ['MBBS_URB', 'MBBS_URG', 'MBBS_EBB', 'MBBS_EBG', 'MBBS_MBB', 'MBBS_MBG', 'MBBS_OBB', 'MBBS_OBG', 'MBBS_SCB', 'MBBS_SCG', 'MBBS_STB', 'MBBS_STG', 'MBBS_SAB', 'MBBS_SAG', 'MBBS_NRI', 'BDS_URB', 'BDS_URG', 'BDS_EBB', 'BDS_EBG', 'BDS_MBB', 'BDS_MBG', 'BDS_OBB', 'BDS_OBG', 'BDS_SCB', 'BDS_SCG', 'BDS_STB', 'BDS_STG', 'BDS_SAB', 'BDS_SAG'],
@@ -745,6 +746,7 @@
       'Madhya_Pradesh': ['NRI'],
       'Manipur': ['MQ', 'NRI'],
       'Meghalaya': ['MQ', 'NRI'],
+      'Odisha': ['MBBS_NRI', 'BDS_NRI'],
       'Pondicherry': ['MQ', 'NRI'],
       'Sikkim': ['General', 'Management'],
       'Tamil_Nadu': ['OPEN', 'NRI'],
@@ -883,7 +885,7 @@
           subtitleEl.textContent = `Maharashtra State Quota · Govt & Private · ${courseLabel} seats`;
         } else if (c === 'OPEN') {
           titleEl.textContent = 'Open States — Management Quota';
-          subtitleEl.textContent = selectedGroup === 'VET' ? OPEN_VET_STATES.length + ' states · Govt & Private colleges · BVSc seats' : '21 states · MQ & NRI quota · MBBS seats';
+          subtitleEl.textContent = selectedGroup === 'VET' ? OPEN_VET_STATES.length + ' states · Govt & Private colleges · BVSc seats' : '22 states · MQ & NRI quota · MBBS seats';
         } else if (c === 'MAFSU') {
           titleEl.textContent = 'MAFSU — BVSc Round 1 2026 Allotment';
           subtitleEl.textContent = 'Closing Region Merit / State Merit / NEET marks of candidates allotted in Round 1 · Intake = seats in that category bucket';

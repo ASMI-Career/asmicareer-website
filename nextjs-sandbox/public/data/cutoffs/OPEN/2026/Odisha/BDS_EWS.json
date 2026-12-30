@@ -1,0 +1,32 @@
+{
+  "counselling": "OPEN",
+  "state": "Odisha",
+  "year": 2026,
+  "quota": "BDS_EWS",
+  "colleges": [
+    {
+      "code": "200237",
+      "name": "SCB Dental College, Cuttack",
+      "establishment": 1983,
+      "fees": "26450",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 4,
+          "AIR": 49688,
+          "SML": 1575
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": 56472,
+          "SML": 1733
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 59816,
+          "SML": 1813
+        }
+      }
+    }
+  ]
+}

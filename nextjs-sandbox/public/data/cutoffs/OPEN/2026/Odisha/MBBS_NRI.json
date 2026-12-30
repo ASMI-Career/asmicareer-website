@@ -1,0 +1,90 @@
+{
+  "counselling": "OPEN",
+  "state": "Odisha",
+  "year": 2026,
+  "quota": "MBBS_NRI",
+  "colleges": [
+    {
+      "code": "OD101",
+      "name": "Hi-Tech Medical College and Hospital, Bhubaneswar",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 22,
+          "AIR": 951734,
+          "SML": 5965
+        },
+        "Round 2": {
+          "Intake": 22,
+          "AIR": 952946,
+          "SML": 5966
+        },
+        "Round 3": {
+          "Intake": 21,
+          "AIR": 1194509,
+          "SML": 6214
+        },
+        "Stray Round": {
+          "Intake": 3,
+          "AIR": 796011,
+          "SML": 5686
+        }
+      }
+    },
+    {
+      "code": "OD102",
+      "name": "Hi-Tech Medical College and Hospital, Rourkela",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 15,
+          "AIR": 903827,
+          "SML": 5894
+        },
+        "Round 2": {
+          "Intake": 6,
+          "AIR": 982539,
+          "SML": 6016
+        },
+        "Round 3": {
+          "Intake": 10,
+          "AIR": 1180715,
+          "SML": 6207
+        }
+      }
+    },
+    {
+      "code": "OD103",
+      "name": "DRIEMS Institute of Health Sciences and Hospital, Cuttack",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 22,
+          "AIR": 1007709,
+          "SML": 6060
+        },
+        "Round 2": {
+          "Intake": 12,
+          "AIR": 1058113,
+          "SML": 6098
+        },
+        "Round 3": {
+          "Intake": 13,
+          "AIR": 1058113,
+          "SML": 6098
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 550593,
+          "SML": 5071
+        }
+      }
+    }
+  ]
+}

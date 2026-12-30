@@ -1,0 +1,80 @@
+{
+  "counselling": "OPEN",
+  "state": "Odisha",
+  "year": 2026,
+  "quota": "MBBS_SGS_EWS",
+  "colleges": [
+    {
+      "code": "200240",
+      "name": "Veer Surendra Sai Institute of Medical Sciences, Burla",
+      "establishment": 1959,
+      "fees": "38350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 3,
+          "AIR": 49666,
+          "SML": 1574
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": 49666,
+          "SML": 1574
+        },
+        "Round 3": {
+          "Intake": 3,
+          "AIR": 49666,
+          "SML": 1574
+        }
+      }
+    },
+    {
+      "code": "200236",
+      "name": "Pandit Raghunath Murmu Medical College, Baripada",
+      "establishment": 2017,
+      "fees": "26350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 61361,
+          "SML": 1850
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 61361,
+          "SML": 1850
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 61361,
+          "SML": 1850
+        }
+      }
+    },
+    {
+      "code": "200239",
+      "name": "Saheed Laxman Nayak Medical College and Hospital, Koraput",
+      "establishment": 2017,
+      "fees": "38455",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 75628,
+          "SML": 2137
+        },
+        "Round 2": {
+          "Intake": 2,
+          "AIR": 79864,
+          "SML": 2204
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 79864,
+          "SML": 2204
+        }
+      }
+    }
+  ]
+}
