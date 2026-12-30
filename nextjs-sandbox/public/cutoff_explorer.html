@@ -346,6 +346,7 @@
     // State Quota (domicile required): picked from the dropdown on the State Quota card.
     // Data files stay under cutoffs/OPEN/; only the grouping differs. Open States = no domicile needed.
     const STATE_QUOTA_CATS = {
+      'NEIGRIHMS': ['NE_OPEN'],
       'Meghalaya': ['UR', 'KHASI_JAINTIA', 'GARO', 'SC_OST'],
       'Rajasthan': ['MBBS_URB', 'MBBS_URG', 'MBBS_EBB', 'MBBS_EBG', 'MBBS_MBB', 'MBBS_MBG', 'MBBS_OBB', 'MBBS_OBG', 'MBBS_SCB', 'MBBS_SCG', 'MBBS_STB', 'MBBS_STG', 'MBBS_SAB', 'MBBS_SAG', 'MBBS_NRI', 'BDS_URB', 'BDS_URG', 'BDS_EBB', 'BDS_EBG', 'BDS_MBB', 'BDS_MBG', 'BDS_OBB', 'BDS_OBG', 'BDS_SCB', 'BDS_SCG', 'BDS_STB', 'BDS_STG', 'BDS_SAB', 'BDS_SAG'],
       'Manipur': ['MBBS_ALL', 'MBBS_GEN', 'MBBS_OBC_M', 'MBBS_OBC_MP', 'MBBS_OBC_TN', 'MBBS_SC', 'MBBS_ST', 'MBBS_PWD', 'BDS_ALL', 'BDS_GEN', 'BDS_OBC_M', 'BDS_OBC_MP', 'BDS_SC', 'BDS_ST'],
@@ -446,7 +447,7 @@
       const titleEl = document.getElementById('counselling-title');
       const subtitleEl = document.getElementById('counselling-subtitle');
       if (titleEl) titleEl.textContent = `State Quota — ${st}`;
-      if (subtitleEl) subtitleEl.textContent = `${st} domicile candidates only`;
+      if (subtitleEl) subtitleEl.textContent = st === 'NEIGRIHMS' ? 'North East Open seats · North East state domicile candidates only' : `${st} domicile candidates only`;
       const typeFilters = document.getElementById('inst-type-filters');
       if (typeFilters) typeFilters.innerHTML = '<button class="px-4 py-2 rounded-full bg-[#6A0DAD] text-white text-sm font-bold">All</button>';
       renderCounsellingCards();
