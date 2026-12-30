@@ -733,6 +733,7 @@
       'Tripura': ['MBBS_UR', 'MBBS_EWS', 'MBBS_SC', 'MBBS_ST', 'BDS_UR', 'BDS_EWS', 'BDS_SC', 'BDS_ST'],
       'Uttar_Pradesh': ['GOVT_BC', 'GOVT_SC_OP', 'GOVT_SC_GL'],
       'Uttarakhand': ['MBBS_UR', 'MBBS_UR_FEMALE', 'MBBS_EWS', 'MBBS_EWS_FEMALE', 'MBBS_OBC', 'MBBS_OBC_FEMALE', 'MBBS_SC', 'MBBS_SC_FEMALE', 'MBBS_ST', 'MBBS_ST_FEMALE', 'BDS_UR', 'BDS_UR_FEMALE', 'BDS_OBC', 'BDS_OBC_FEMALE', 'BDS_SC', 'BDS_SC_FEMALE', 'BDS_ST', 'BDS_ST_FEMALE'],
+      'West_Bengal': ['MBBS_UR', 'MBBS_EWS', 'MBBS_OBC', 'MBBS_SC', 'MBBS_ST', 'BDS_UR', 'BDS_EWS', 'BDS_OBC', 'BDS_SC', 'BDS_ST'],
     };
     const STATE_QUOTA_STATES = ['Maharashtra', ...Object.keys(STATE_QUOTA_CATS).map(f => f.replace(/_/g, ' ')).sort()];
     let stateQuota = 'Maharashtra';
@@ -761,7 +762,7 @@
       'Tripura': ['AIQ'],
       'Uttar_Pradesh': ['MQ', 'MINORITY'],
       'Uttarakhand': ['AIQ', 'BDS_AIQ', 'NRI'],
-      'West_Bengal': ['MQ', 'NRI']
+      'West_Bengal': ['MQ', 'NRI', 'BDS_MQ']
     };
 
     function getDeemedCats(inst) {
