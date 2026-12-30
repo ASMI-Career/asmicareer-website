@@ -1,0 +1,114 @@
+{
+  "counselling": "OPEN",
+  "state": "Manipur",
+  "year": 2026,
+  "quota": "MBBS_ALL",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Regional Institute of Medical Sciences (RIMS), Imphal",
+      "establishment": null,
+      "fees": null,
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 37,
+          "AIR": 126398,
+          "SML": 264
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 138740,
+          "SML": 206
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": 53048,
+          "SML": 5
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Jawaharlal Nehru Institute of Medical Sciences (JNIMS), Imphal",
+      "establishment": null,
+      "fees": null,
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 128,
+          "AIR": 197820,
+          "SML": 530
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 199889,
+          "SML": 362
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": 93459,
+          "SML": 17
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Churachandpur Medical College (CMC)",
+      "establishment": null,
+      "fees": null,
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 85,
+          "AIR": 221457,
+          "SML": 586
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 145410,
+          "SML": 228
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": 113104,
+          "SML": 52
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": 107858,
+          "SML": 1
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Shija Academy of Health Sciences (SAHS), Imphal",
+      "establishment": 2021,
+      "fees": "500000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 64,
+          "AIR": 246230,
+          "SML": 648
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 251843,
+          "SML": 458
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": 151091,
+          "SML": 141
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": 255743,
+          "SML": 143
+        }
+      }
+    }
+  ]
+}

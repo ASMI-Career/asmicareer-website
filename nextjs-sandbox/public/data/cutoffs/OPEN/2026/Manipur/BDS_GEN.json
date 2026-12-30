@@ -1,0 +1,46 @@
+{
+  "counselling": "OPEN",
+  "state": "Manipur",
+  "year": 2026,
+  "quota": "BDS_GEN",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Jawaharlal Nehru Institute of Medical Sciences (JNIMS), Imphal",
+      "establishment": null,
+      "fees": null,
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 132881,
+          "SML": 288
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 156534,
+          "SML": 269
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Regional Dental College (RDC), Guwahati",
+      "establishment": null,
+      "fees": null,
+      "type": "Govt",
+      "rounds": {
+        "Round 3": {
+          "Intake": null,
+          "AIR": 155907,
+          "SML": 154
+        },
+        "Special Stray": {
+          "Intake": null,
+          "AIR": 167255,
+          "SML": 4
+        }
+      }
+    }
+  ]
+}

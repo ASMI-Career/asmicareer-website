@@ -1,0 +1,89 @@
+{
+  "counselling": "OPEN",
+  "state": "Manipur",
+  "year": 2026,
+  "quota": "MBBS_ST",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Regional Institute of Medical Sciences (RIMS), Imphal",
+      "establishment": null,
+      "fees": null,
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 126398,
+          "SML": 264
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 138740,
+          "SML": 206
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Jawaharlal Nehru Institute of Medical Sciences (JNIMS), Imphal",
+      "establishment": null,
+      "fees": null,
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 197820,
+          "SML": 530
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 199889,
+          "SML": 362
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Churachandpur Medical College (CMC)",
+      "establishment": null,
+      "fees": null,
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 221457,
+          "SML": 586
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 145410,
+          "SML": 228
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Shija Academy of Health Sciences (SAHS), Imphal",
+      "establishment": 2021,
+      "fees": "500000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 246230,
+          "SML": 648
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 251843,
+          "SML": 458
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": 255743,
+          "SML": 143
+        }
+      }
+    }
+  ]
+}
