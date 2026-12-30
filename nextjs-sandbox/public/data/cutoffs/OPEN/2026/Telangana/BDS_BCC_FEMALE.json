@@ -1,0 +1,86 @@
+{
+  "counselling": "OPEN",
+  "state": "Telangana",
+  "year": 2026,
+  "quota": "BDS_BCC_FEMALE",
+  "colleges": [
+    {
+      "code": "MDCK",
+      "name": "Mamata Dental College, Khammam",
+      "establishment": null,
+      "fees": "45000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 344417,
+          "SML": 10413
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 364397,
+          "SML": 11020
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 365127,
+          "SML": 11061
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "SSDC",
+      "name": "Sri Sai College of Dental Surgery, Vikarabad",
+      "establishment": null,
+      "fees": "45000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 344728,
+          "SML": 10431
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 348335,
+          "SML": 10542
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 355759,
+          "SML": 10756
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 379948,
+          "SML": 11462
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}

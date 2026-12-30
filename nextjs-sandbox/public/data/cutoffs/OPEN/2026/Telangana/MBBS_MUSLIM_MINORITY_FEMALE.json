@@ -1,0 +1,124 @@
+{
+  "counselling": "OPEN",
+  "state": "Telangana",
+  "year": 2026,
+  "quota": "MBBS_MUSLIM_MINORITY_FEMALE",
+  "colleges": [
+    {
+      "code": "DCMS",
+      "name": "Deccan College of Medical Sciences, Hyderabad (Muslim Minority)",
+      "establishment": 1985,
+      "fees": "60000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 29,
+          "AIR": 92322,
+          "SML": 1193
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": 96215,
+          "SML": 1264
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 59975,
+          "SML": 661
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "SHDN",
+      "name": "Shadan Institute of Medical Sciences, Hyderabad (Muslim Minority)",
+      "establishment": 2005,
+      "fees": "60000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 46,
+          "AIR": 148959,
+          "SML": 2645
+        },
+        "Round 2": {
+          "Intake": 16,
+          "AIR": 155877,
+          "SML": 2886
+        },
+        "Round 3": {
+          "Intake": 9,
+          "AIR": 160488,
+          "SML": 3054
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "VRKW",
+      "name": "Dr. V.R.K. Women's Medical College, Aziz Nagar (Muslim Minority)",
+      "establishment": 2010,
+      "fees": "60000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 57,
+          "AIR": 185166,
+          "SML": 3946
+        },
+        "Round 2": {
+          "Intake": 47,
+          "AIR": 211111,
+          "SML": 4950
+        },
+        "Round 3": {
+          "Intake": 20,
+          "AIR": 215860,
+          "SML": 5191
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "AYAN",
+      "name": "Ayaan Institute of Medical Sciences, Moinabad (Muslim Minority)",
+      "establishment": 2018,
+      "fees": "60000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 28,
+          "AIR": 191067,
+          "SML": 4174
+        },
+        "Round 2": {
+          "Intake": 23,
+          "AIR": 213020,
+          "SML": 5018
+        },
+        "Round 3": {
+          "Intake": 15,
+          "AIR": 218173,
+          "SML": 5299
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "counselling": "OPEN",
+  "state": "Telangana",
+  "year": 2026,
+  "quota": "MBBS_MUSLIM_MINORITY",
+  "colleges": [
+    {
+      "code": "DCMS",
+      "name": "Deccan College of Medical Sciences, Hyderabad (Muslim Minority)",
+      "establishment": 1985,
+      "fees": "60000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 56,
+          "AIR": 123152,
+          "SML": 1855
+        },
+        "Round 2": {
+          "Intake": 6,
+          "AIR": 124655,
+          "SML": 1887
+        },
+        "Round 3": {
+          "Intake": 3,
+          "AIR": 126732,
+          "SML": 1959
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "SHDN",
+      "name": "Shadan Institute of Medical Sciences, Hyderabad (Muslim Minority)",
+      "establishment": 2005,
+      "fees": "60000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 94,
+          "AIR": 169004,
+          "SML": 3341
+        },
+        "Round 2": {
+          "Intake": 58,
+          "AIR": 185166,
+          "SML": 3946
+        },
+        "Round 3": {
+          "Intake": 20,
+          "AIR": 191547,
+          "SML": 4208
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "AYAN",
+      "name": "Ayaan Institute of Medical Sciences, Moinabad (Muslim Minority)",
+      "establishment": 2018,
+      "fees": "60000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 57,
+          "AIR": 194811,
+          "SML": 4307
+        },
+        "Round 2": {
+          "Intake": 52,
+          "AIR": 217379,
+          "SML": 5245
+        },
+        "Round 3": {
+          "Intake": 32,
+          "AIR": 247534,
+          "SML": 5326
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "counselling": "OPEN",
+  "state": "Telangana",
+  "year": 2026,
+  "quota": "BDS_SC1_FEMALE",
+  "colleges": [
+    {
+      "code": "MDCK",
+      "name": "Mamata Dental College, Khammam",
+      "establishment": null,
+      "fees": "45000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 689186,
+          "SML": 16409
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 1025061,
+          "SML": 18175
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "MNRD",
+      "name": "M.N.R. Dental College, Fasalwadi",
+      "establishment": null,
+      "fees": "45000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 757041,
+          "SML": 16885
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 1064503,
+          "SML": 18308
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 918224,
+          "SML": 17766
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}

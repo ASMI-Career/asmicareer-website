@@ -1,0 +1,646 @@
+{
+  "counselling": "OPEN",
+  "state": "Telangana",
+  "year": 2026,
+  "quota": "MBBS_EWS",
+  "colleges": [
+    {
+      "code": "GAND",
+      "name": "Gandhi Medical College, Secunderabad",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 17,
+          "AIR": 27626,
+          "SML": 310
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "ESIM",
+      "name": "ESI Medical College, Sanathnagar, Hyderabad",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 5,
+          "AIR": 37734,
+          "SML": 409
+        },
+        "Round 2": {
+          "Intake": 5,
+          "AIR": 41883,
+          "SML": 440
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "OMCH",
+      "name": "Osmania Medical College, Hyderabad",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 6,
+          "AIR": 37901,
+          "SML": 411
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 40171,
+          "SML": 423
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "KKTI",
+      "name": "Kakatiya Medical College, Warangal",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 17,
+          "AIR": 59213,
+          "SML": 654
+        },
+        "Round 2": {
+          "Intake": 13,
+          "AIR": 71913,
+          "SML": 826
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "APLO",
+      "name": "Apollo Institute of Medical Sciences & Research , Hyderabad",
+      "establishment": 2012,
+      "fees": "60000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": 61999,
+          "SML": 686
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 63066,
+          "SML": 704
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GVNZ",
+      "name": "Government Medical College, Nizamabad",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 7,
+          "AIR": 71252,
+          "SML": 817
+        },
+        "Round 2": {
+          "Intake": 8,
+          "AIR": 98064,
+          "SML": 1311
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 119708,
+          "SML": 1774
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GMCM",
+      "name": "Government Medical College, Mahabubnagar",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 8,
+          "AIR": 82981,
+          "SML": 1002
+        },
+        "Round 2": {
+          "Intake": 11,
+          "AIR": 98833,
+          "SML": 1322
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "SGMC",
+      "name": "Government Medical College, Siddipet",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 8,
+          "AIR": 87497,
+          "SML": 1093
+        },
+        "Round 2": {
+          "Intake": 9,
+          "AIR": 106308,
+          "SML": 1484
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 113470,
+          "SML": 1647
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "RADL",
+      "name": "Rajiv Institute of Medical Science, Adilabad",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 6,
+          "AIR": 90014,
+          "SML": 1146
+        },
+        "Round 2": {
+          "Intake": 7,
+          "AIR": 126871,
+          "SML": 1964
+        },
+        "Round 3": {
+          "Intake": 3,
+          "AIR": 134025,
+          "SML": 2158
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GSGR",
+      "name": "Government Medical College, Sangareddy",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": 93478,
+          "SML": 1211
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 99197,
+          "SML": 1328
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GMSR",
+      "name": "Government Medical College, Suryapet",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": 106500,
+          "SML": 1489
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 116040,
+          "SML": 1698
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GMNL",
+      "name": "Government Medical College, Nalgonda",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 2,
+          "AIR": 107758,
+          "SML": 1518
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GQTB",
+      "name": "Government Medical College, Quthbullapur",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 120196,
+          "SML": 1785
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 130032,
+          "SML": 2059
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GNGK",
+      "name": "Government Medical College, Nagarkurnool",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 2,
+          "AIR": 125852,
+          "SML": 1932
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 127907,
+          "SML": 1986
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "MAMS",
+      "name": "Mamata Academy of Medical Sciences, Bachupally",
+      "establishment": 2019,
+      "fees": "60000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": 126644,
+          "SML": 1956
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "SIMS",
+      "name": "Singareni Institute of Medical Sciences, Ramagundam",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 127907,
+          "SML": 1986
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 128079,
+          "SML": 1999
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GWNP",
+      "name": "Government Medical College, Wanaparthy",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 133379,
+          "SML": 2148
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GKRM",
+      "name": "Government Medical College, Karimnagar",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 134388,
+          "SML": 2186
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "GMHB",
+      "name": "Government Medical College, Mahabubabad",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 150763,
+          "SML": 2711
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 159024,
+          "SML": 2992
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "SVSM",
+      "name": "S.V.S. Medical College, Yenugonda, Mahaboobnagar",
+      "establishment": 1999,
+      "fees": "60000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": 152402,
+          "SML": 2760
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 154964,
+          "SML": 2864
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "BASK",
+      "name": "Bhaskar Medical College, Moinabad",
+      "establishment": 2003,
+      "fees": "60000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 154964,
+          "SML": 2864
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 173791,
+          "SML": 3520
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": "MMTA",
+      "name": "Mamata Medical College, Khammam",
+      "establishment": 1998,
+      "fees": "60000",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 170744,
+          "SML": 3413
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}
