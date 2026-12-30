@@ -753,7 +753,7 @@
       'Pondicherry': ['MQ', 'NRI', 'BDS_MQ', 'BDS_NRI', 'TELUGU_MINORITY'],
       'Punjab': ['MBBS_MGMT_OPEN', 'MBBS_OPEN_QUOTA', 'MBBS_NRI', 'MBBS_SIKH_MINORITY', 'MBBS_CHRISTIAN_MINORITY', 'BDS_MGMT_OPEN', 'BDS_OPEN_QUOTA', 'BDS_NRI', 'BDS_SIKH_MINORITY', 'BDS_CHRISTIAN_MINORITY'],
       'Sikkim': ['General', 'Management'],
-      'Tamil_Nadu': ['OPEN', 'NRI'],
+      'Tamil_Nadu': ['OPEN', 'NRI', 'BDS_OPEN', 'BDS_NRI'],
       'Telangana': ['MQ', 'NRI'],
       'Tripura': ['AIQ'],
       'Uttar_Pradesh': ['MQ', 'MINORITY'],
@@ -833,8 +833,8 @@
       selectedStates = [];
       const titleEl = document.getElementById('counselling-title');
       const subtitleEl = document.getElementById('counselling-subtitle');
-      if (titleEl) titleEl.textContent = `State Quota — ${st}`;
-      if (subtitleEl) subtitleEl.textContent = st === 'NEIGRIHMS' ? 'North East Open seats · North East state domicile candidates only' : `${st} domicile candidates only`;
+      if (titleEl) titleEl.textContent = `State Quota — ${st.replace(/_/g, ' ')}`;
+      if (subtitleEl) subtitleEl.textContent = st === 'NEIGRIHMS' ? 'North East Open seats · North East state domicile candidates only' : `${st.replace(/_/g, ' ')} domicile candidates only`;
       const typeFilters = document.getElementById('inst-type-filters');
       if (typeFilters) typeFilters.innerHTML = '<button class="px-4 py-2 rounded-full bg-[#6A0DAD] text-white text-sm font-bold">All</button>';
       renderCounsellingCards();
