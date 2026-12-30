@@ -1,0 +1,110 @@
+{
+  "counselling": "OPEN",
+  "state": "Tripura",
+  "year": 2026,
+  "quota": "BDS_ST",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Regional Dental College, Guwahati",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 376806,
+          "SML": 67
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 386535,
+          "SML": 73
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 478514,
+          "SML": 100
+        },
+        "Stray Round": {
+          "Intake": 2,
+          "AIR": 583889,
+          "SML": 245
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Regional Institute of Medical Sciences (RIMS), Imphal",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": 2,
+          "AIR": 401556,
+          "SML": 79
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 496307,
+          "SML": 108
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Agartala Government Dental College, Agartala",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 17,
+          "AIR": 496307,
+          "SML": 107
+        },
+        "Round 2": {
+          "Intake": 8,
+          "AIR": 510955,
+          "SML": 116
+        },
+        "Round 3": {
+          "Intake": 6,
+          "AIR": 574777,
+          "SML": 143
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "counselling": "OPEN",
+  "state": "Tripura",
+  "year": 2026,
+  "quota": "MBBS_EWS",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Regional Institute of Medical Sciences (RIMS), Imphal",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 47052,
+          "SML": 1
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 193191,
+          "SML": 20
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Agartala Government Medical College, Agartala",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 16,
+          "AIR": 245361,
+          "SML": 25
+        },
+        "Round 2": {
+          "Intake": 5,
+          "AIR": 288248,
+          "SML": 31
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 294609,
+          "SML": 35
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}
