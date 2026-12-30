@@ -1,0 +1,125 @@
+{
+  "counselling": "OPEN",
+  "state": "Jharkhand",
+  "year": 2026,
+  "quota": "BDS_BC2",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Dental Institute, RIMS, Ranchi",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 50032,
+          "SML": 640
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": 52551,
+          "SML": 716
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 52590,
+          "SML": 727
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Awadh Dental College & Hospital, Jamshedpur",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round": {
+          "Intake": 1,
+          "AIR": 513769,
+          "SML": 1411
+        },
+        "Special Stray Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Hazaribagh College of Dental Sciences & Hospital",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 5,
+          "AIR": 925594,
+          "SML": 3006
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": 932751,
+          "SML": 3297
+        },
+        "Round 3": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Stray Round": {
+          "Intake": 10,
+          "AIR": 1183377,
+          "SML": 2495
+        },
+        "Special Stray Round": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        },
+        "Special Stray Round 2": {
+          "Intake": null,
+          "AIR": null,
+          "SML": null
+        }
+      }
+    }
+  ]
+}
