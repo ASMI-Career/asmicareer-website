@@ -1,0 +1,47 @@
+{
+  "counselling": "OPEN",
+  "state": "Chhattisgarh",
+  "year": 2026,
+  "quota": "BDS_ST",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Government Dental College, Raipur",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 16,
+          "AIR": 428384,
+          "SML": 5686
+        },
+        "Round 2": {
+          "Intake": 17,
+          "AIR": 451477,
+          "SML": 4566
+        },
+        "Round 3": {
+          "Intake": 17,
+          "AIR": 479944,
+          "SML": 2494
+        },
+        "Stray Round": {
+          "Intake": 14,
+          "AIR": 518835,
+          "SML": 1140
+        },
+        "Special Stray Round 1": {
+          "Intake": 8,
+          "AIR": 567592,
+          "SML": 309
+        },
+        "Special Stray Round 2": {
+          "Intake": 3,
+          "AIR": 594603,
+          "SML": 329
+        }
+      }
+    }
+  ]
+}

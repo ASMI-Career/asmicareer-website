@@ -1,0 +1,55 @@
+{
+  "counselling": "OPEN",
+  "state": "Chhattisgarh",
+  "year": 2026,
+  "quota": "BDS_ST_FEM",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Government Dental College, Raipur",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 7,
+          "AIR": 407989,
+          "SML": 5483
+        },
+        "Round 2": {
+          "Intake": 5,
+          "AIR": 430513,
+          "SML": 4384
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Rungta College of Dental Sciences & Research, Bhilai",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 627563,
+          "SML": 7488
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Shri Balaji Institute of Dental Sciences, Raipur",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 3,
+          "AIR": 1050585,
+          "SML": 9043
+        }
+      }
+    }
+  ]
+}

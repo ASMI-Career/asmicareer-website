@@ -1,0 +1,103 @@
+{
+  "counselling": "OPEN",
+  "state": "Chhattisgarh",
+  "year": 2026,
+  "quota": "BDS_SC",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Government Dental College, Raipur",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 7,
+          "AIR": 234408,
+          "SML": 3349
+        },
+        "Round 2": {
+          "Intake": 5,
+          "AIR": 222413,
+          "SML": 2375
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 223488,
+          "SML": 1151
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 196225,
+          "SML": 433
+        },
+        "Special Stray Round 1": {
+          "Intake": 1,
+          "AIR": 287312,
+          "SML": 153
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "New Horizon Dental College and Research Institute, Bilaspur",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 873073,
+          "SML": 8619
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Maitri College Of Dentistry And Research Center, Durg",
+      "establishment": null,
+      "fees": null,
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 917238,
+          "SML": 8761
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Rungta College of Dental Sciences & Research, Bhilai",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 958088,
+          "SML": 8870
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Shri Balaji Institute of Dental Sciences, Raipur",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 3,
+          "AIR": 1190065,
+          "SML": 9193
+        },
+        "Round 2": {
+          "Intake": 2,
+          "AIR": 1089367,
+          "SML": 7096
+        }
+      }
+    }
+  ]
+}
