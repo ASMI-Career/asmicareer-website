@@ -1,0 +1,853 @@
+{
+ "counselling": "OPEN",
+ "state": "Rajasthan",
+ "year": 2026,
+ "quota": "BDS_URB",
+ "colleges": [
+  {
+   "code": null,
+   "name": "RUHS College of Dental Sciences, Jaipur (Govt Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Govt",
+   "rounds": {
+    "Round 1": {
+     "Intake": 11,
+     "AIR": 33344,
+     "SML": 4417
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 35054,
+     "SML": 4805
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 34513,
+     "SML": 4699
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Government Dental College, Jodhpur (Govt Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Govt",
+   "rounds": {
+    "Round 1": {
+     "Intake": 12,
+     "AIR": 41492,
+     "SML": 4935
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 41492,
+     "SML": 5244
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 44981,
+     "SML": 5382
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Mahatma Gandhi Dental College and Hospital, Jaipur (General Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 27,
+     "AIR": 134830,
+     "SML": 7811
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 134830,
+     "SML": 8323
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 134830,
+     "SML": 8320
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Rajasthan Dental College, Jaipur (General Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 22,
+     "AIR": 200122,
+     "SML": 8918
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 200549,
+     "SML": 9525
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 206008,
+     "SML": 9684
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 135223,
+     "SML": 194
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Rajasthan Dental College, Jaipur (Management Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 4,
+     "AIR": 203934,
+     "SML": 8958
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 236922,
+     "SML": 9984
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 257655,
+     "SML": 10345
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 562780,
+     "SML": 701
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Darshan Dental College & Hospital, Udaipur (General Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 23,
+     "AIR": 240226,
+     "SML": 9375
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 311116,
+     "SML": 10764
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 332604,
+     "SML": 11164
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 803592,
+     "SML": 1136
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "NIMS Dental College and Hospital, Jaipur (General Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 27,
+     "AIR": 319297,
+     "SML": 10122
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 420609,
+     "SML": 11655
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 420609,
+     "SML": 11922
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 121808,
+     "SML": 173
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Geetanjali Dental And Research Institute, Udaipur (General Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 23,
+     "AIR": 388519,
+     "SML": 10639
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 388519,
+     "SML": 11419
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 562647,
+     "SML": 12995
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 930333,
+     "SML": 1497
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Pacific Dental College and Hospital, Udaipur (General Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 23,
+     "AIR": 389438,
+     "SML": 10644
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 418327,
+     "SML": 11638
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 646302,
+     "SML": 13679
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 908244,
+     "SML": 1431
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Darshan Dental College & Hospital, Udaipur (Management Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 4,
+     "AIR": 401697,
+     "SML": 10723
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 390020,
+     "SML": 11430
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 488227,
+     "SML": 12451
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 854953,
+     "SML": 1263
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Vyas Dental College, Jodhpur (General Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 23,
+     "AIR": 405098,
+     "SML": 10750
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 395888,
+     "SML": 11489
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 405877,
+     "SML": 11806
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 760163,
+     "SML": 1033
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Dr. S. S. Tantia Dental College, Hospital & Research Centre Sri Ganganagar (General Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 23,
+     "AIR": 428923,
+     "SML": 10904
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 562433,
+     "SML": 12554
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 995784,
+     "SML": 17038
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 994041,
+     "SML": 1670
+    },
+    "Special Stray": {
+     "Intake": null,
+     "AIR": 204247,
+     "SML": 20
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Daswani Dental College and Research Centre, Kota (General Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 23,
+     "AIR": 451799,
+     "SML": 11033
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 632158,
+     "SML": 12971
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 632158,
+     "SML": 13549
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 917858,
+     "SML": 1460
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Daswani Dental College and Research Centre, Kota (Management Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 4,
+     "AIR": 464353,
+     "SML": 11117
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 464353,
+     "SML": 11960
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 809520,
+     "SML": 15102
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Pacific Dental College and Research Centre, Udaipur (General Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 23,
+     "AIR": 524804,
+     "SML": 11430
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 524804,
+     "SML": 12322
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 664211,
+     "SML": 13833
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 784704,
+     "SML": 1090
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Geetanjali Dental And Research Institute, Udaipur (Management Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 4,
+     "AIR": 530596,
+     "SML": 11472
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 612181,
+     "SML": 12853
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 790615,
+     "SML": 14929
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 952841,
+     "SML": 1565
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Eklavya Dental College, Kotputli (General Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 13,
+     "AIR": 543438,
+     "SML": 11543
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 537332,
+     "SML": 12413
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 635949,
+     "SML": 13578
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 794425,
+     "SML": 1115
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Vyas Dental College, Jodhpur (Management Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 4,
+     "AIR": 562480,
+     "SML": 11644
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 562480,
+     "SML": 12555
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 620283,
+     "SML": 13453
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "SURENDERA DENTAL COLLEGE & RESEARCH INSTITUTE, SRI GANGANAGAR (General Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 23,
+     "AIR": 568707,
+     "SML": 11683
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 525385,
+     "SML": 12324
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 962340,
+     "SML": 16688
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 977329,
+     "SML": 1629
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Pacific Dental College and Hospital, Udaipur (Management Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 4,
+     "AIR": 647688,
+     "SML": 12083
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 687368,
+     "SML": 13285
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 853313,
+     "SML": 15550
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 932485,
+     "SML": 1505
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "R.R. Dental College & Hospital, Udaipur (General Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 23,
+     "AIR": 652746,
+     "SML": 12114
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 667430,
+     "SML": 13179
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 741856,
+     "SML": 14496
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 890743,
+     "SML": 1380
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Maharaja Ganga Singh Dental College & Research Centre, Sri Ganganagar (General Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 23,
+     "AIR": 695873,
+     "SML": 12322
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 741714,
+     "SML": 13623
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 983641,
+     "SML": 16933
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 994118,
+     "SML": 1671
+    },
+    "Special Stray": {
+     "Intake": null,
+     "AIR": 731548,
+     "SML": 131
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Pacific Dental College and Research Centre, Udaipur (Management Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 4,
+     "AIR": 729290,
+     "SML": 12496
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 729290,
+     "SML": 13551
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 729290,
+     "SML": 14382
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 865534,
+     "SML": 1291
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "R.R. Dental College & Hospital, Udaipur (Management Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 4,
+     "AIR": 735013,
+     "SML": 12518
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 673310,
+     "SML": 13210
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 822275,
+     "SML": 15228
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 941696,
+     "SML": 1527
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "SURENDERA DENTAL COLLEGE & RESEARCH INSTITUTE, SRI GANGANAGAR (Management Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 4,
+     "AIR": 777495,
+     "SML": 12725
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 736649,
+     "SML": 13584
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 981005,
+     "SML": 16897
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 891445,
+     "SML": 1386
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Dr. S. S. Tantia Dental College, Hospital & Research Centre Sri Ganganagar (Management Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 5,
+     "AIR": 809506,
+     "SML": 12858
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 847763,
+     "SML": 14201
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 991518,
+     "SML": 16993
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 951981,
+     "SML": 1563
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Maharaja Ganga Singh Dental College & Research Centre, Sri Ganganagar (Management Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 4,
+     "AIR": 894946,
+     "SML": 13291
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 894946,
+     "SML": 14480
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 894946,
+     "SML": 15976
+    },
+    "Special Stray": {
+     "Intake": null,
+     "AIR": 918155,
+     "SML": 214
+    },
+    "Round 6": {
+     "Intake": null,
+     "AIR": 113249,
+     "SML": 1
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Jaipur Dental College, Jaipur (General Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 23,
+     "AIR": null,
+     "SML": null
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 265455,
+     "SML": 10312
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 265455,
+     "SML": 10439
+    },
+    "Special Stray": {
+     "Intake": null,
+     "AIR": 141660,
+     "SML": 11
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Jaipur Dental College, Jaipur (Govt Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 504806,
+     "SML": 635
+    }
+   }
+  },
+  {
+   "code": null,
+   "name": "Jaipur Dental College, Jaipur (Management Seat)",
+   "establishment": null,
+   "fees": null,
+   "type": "Private",
+   "rounds": {
+    "Round 1": {
+     "Intake": 4,
+     "AIR": null,
+     "SML": null
+    },
+    "Round 2": {
+     "Intake": null,
+     "AIR": 382332,
+     "SML": 11376
+    },
+    "Round 3": {
+     "Intake": null,
+     "AIR": 362246,
+     "SML": 11432
+    },
+    "Stray Round": {
+     "Intake": null,
+     "AIR": 646883,
+     "SML": 841
+    }
+   }
+  }
+ ]
+}
