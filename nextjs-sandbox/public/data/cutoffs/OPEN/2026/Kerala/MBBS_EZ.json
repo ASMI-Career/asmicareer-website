@@ -1,0 +1,823 @@
+{
+  "counselling": "OPEN",
+  "state": "Kerala",
+  "year": 2026,
+  "quota": "MBBS_EZ",
+  "colleges": [
+    {
+      "code": "KKM",
+      "name": "Govt. Medical College, Kozhikkode",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 5167,
+          "SML": 305
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 6680,
+          "SML": 400
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 6720,
+          "SML": 404
+        }
+      }
+    },
+    {
+      "code": "TVM",
+      "name": "Govt. Medical College, Thiruvananthapuram",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 7900,
+          "SML": 490
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 9081,
+          "SML": 589
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 10490,
+          "SML": 713
+        }
+      }
+    },
+    {
+      "code": "KTM",
+      "name": "Govt. Medical College, Kottayam",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 9214,
+          "SML": 600
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 10480,
+          "SML": 711
+        }
+      }
+    },
+    {
+      "code": "TCM",
+      "name": "Govt. Medical College, Thrissur",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 9890,
+          "SML": 659
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 10300,
+          "SML": 692
+        }
+      }
+    },
+    {
+      "code": "ALP",
+      "name": "T D Govt. Medical College, Alappuzha",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 10629,
+          "SML": 728
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 12293,
+          "SML": 860
+        },
+        "Round 3": {
+          "Intake": 7,
+          "AIR": 13989,
+          "SML": 960
+        }
+      }
+    },
+    {
+      "code": "CMC",
+      "name": "Govt. Medical College, Ernakulam",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 11618,
+          "SML": 810
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 14061,
+          "SML": 964
+        },
+        "Round 3": {
+          "Intake": 6,
+          "AIR": 15273,
+          "SML": 1070
+        }
+      }
+    },
+    {
+      "code": "KNM",
+      "name": "Government Medical College Kannur",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 12519,
+          "SML": 875
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 14168,
+          "SML": 976
+        },
+        "Round 3": {
+          "Intake": 5,
+          "AIR": 16544,
+          "SML": 1157
+        }
+      }
+    },
+    {
+      "code": "MLP",
+      "name": "Govt. Medical College, Manjeri",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 13090,
+          "SML": 907
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 14737,
+          "SML": 1024
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 15581,
+          "SML": 1092
+        }
+      }
+    },
+    {
+      "code": "KLM",
+      "name": "Govt. Medical College, Parippally, Kollam",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 13530,
+          "SML": 938
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 15233,
+          "SML": 1066
+        },
+        "Round 3": {
+          "Intake": 3,
+          "AIR": 17286,
+          "SML": 1206
+        }
+      }
+    },
+    {
+      "code": "PKM",
+      "name": "Government Medical College, Palakkad",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 14547,
+          "SML": 1003
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 16041,
+          "SML": 1126
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 19487,
+          "SML": 1384
+        }
+      }
+    },
+    {
+      "code": "WYM",
+      "name": "Govt. Medical College, Wayanad",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 20506,
+          "SML": 1460
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 23112,
+          "SML": 1660
+        },
+        "Round 3": {
+          "Intake": 3,
+          "AIR": 26139,
+          "SML": 1884
+        }
+      }
+    },
+    {
+      "code": "PTM",
+      "name": "Government Medical College, Konni, Pathanamthitta",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 20586,
+          "SML": 1468
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 21499,
+          "SML": 1547
+        },
+        "Round 3": {
+          "Intake": 12,
+          "AIR": 23959,
+          "SML": 1722
+        }
+      }
+    },
+    {
+      "code": "IDM",
+      "name": "Government Medical College Idukki",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 22100,
+          "SML": 1598
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 23291,
+          "SML": 1673
+        },
+        "Round 3": {
+          "Intake": 20,
+          "AIR": 27464,
+          "SML": 1963
+        }
+      }
+    },
+    {
+      "code": "KSM",
+      "name": "Govt. Medical College, Kasaragod",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 22518,
+          "SML": 1623
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 23939,
+          "SML": 1721
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 28186,
+          "SML": 2027
+        }
+      }
+    },
+    {
+      "code": "JMC",
+      "name": "Jubilee Mission Medical College, Thrissur",
+      "establishment": 2002,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 28438,
+          "SML": 2050
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 30229,
+          "SML": 2205
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 31572,
+          "SML": 2310
+        }
+      }
+    },
+    {
+      "code": "AMC",
+      "name": "Amala Institute of Medical Sciences, Thrissur",
+      "establishment": 2003,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 30229,
+          "SML": 2205
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 33091,
+          "SML": 2449
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 35645,
+          "SML": 2669
+        }
+      }
+    },
+    {
+      "code": "PMC",
+      "name": "Pushpagiri Institute of Medical Science, Thiruvallur (Christian)",
+      "establishment": 2002,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 35791,
+          "SML": 2689
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 43916,
+          "SML": 3345
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 39087,
+          "SML": 2965
+        }
+      }
+    },
+    {
+      "code": "MMC",
+      "name": "Malankara Orthodox Syrian Church Medical College, Kolenchery",
+      "establishment": 2001,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 36296,
+          "SML": 2730
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 38351,
+          "SML": 2902
+        }
+      }
+    },
+    {
+      "code": "EMC",
+      "name": "MES Medical College, Perinthalmanna, Malappuram",
+      "establishment": 2002,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 39441,
+          "SML": 3000
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 56925,
+          "SML": 4334
+        }
+      }
+    },
+    {
+      "code": "BCM",
+      "name": "Believers Church Medical College Hospital, Thiruvallur",
+      "establishment": 2016,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 39996,
+          "SML": 3039
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 45838,
+          "SML": 3494
+        }
+      }
+    },
+    {
+      "code": "GMC",
+      "name": "Sree Gokulam Medical College, Venjaramoodu",
+      "establishment": 2005,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 51504,
+          "SML": 3919
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 55848,
+          "SML": 4240
+        }
+      }
+    },
+    {
+      "code": "TRM",
+      "name": "Travancore Medical College, Umayanalloor, Kollam (Muslim)",
+      "establishment": 2009,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 61754,
+          "SML": 4725
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 71720,
+          "SML": 5517
+        }
+      }
+    },
+    {
+      "code": "MMH",
+      "name": "Malabar Medical College Hospital, Kozhikkode",
+      "establishment": 2010,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 76727,
+          "SML": 5869
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 85938,
+          "SML": 6500
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 65080,
+          "SML": 4992
+        }
+      }
+    },
+    {
+      "code": "KCM",
+      "name": "KMCT Medical College, Mukkom, Kozikkode",
+      "establishment": 2008,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 78273,
+          "SML": 5975
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 87662,
+          "SML": 6651
+        }
+      }
+    },
+    {
+      "code": "SMC",
+      "name": "Dr. Somervell Memorial CSI Medical College, Karakonam",
+      "establishment": 2001,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 78494,
+          "SML": 5994
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 97747,
+          "SML": 7351
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 81131,
+          "SML": 6160
+        }
+      }
+    },
+    {
+      "code": "SUC",
+      "name": "SUT Accademy of Medical Sciences, Thiruvananthapuram",
+      "establishment": 2006,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 92455,
+          "SML": 6983
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 113468,
+          "SML": 8378
+        }
+      }
+    },
+    {
+      "code": "AZC",
+      "name": "Azeezia Institute of Medical Science, Meyyannoor, Kollam",
+      "establishment": 2008,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 95630,
+          "SML": 7192
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 128014,
+          "SML": 9253
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 124940,
+          "SML": 9096
+        }
+      }
+    },
+    {
+      "code": "SIM",
+      "name": "Sree Narayana Institute of Medical Sciences, Ernakulam",
+      "establishment": 2009,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 98149,
+          "SML": 7375
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 112384,
+          "SML": 8314
+        }
+      }
+    },
+    {
+      "code": "MZM",
+      "name": "Mount Zion Medical College, Pathanamthitta",
+      "establishment": 2014,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 113468,
+          "SML": 8378
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 142221,
+          "SML": 10062
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 150013,
+          "SML": 10487
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 173264,
+          "SML": 11781
+        }
+      }
+    },
+    {
+      "code": "KEM",
+      "name": "Kerala Medical College, Palakkad",
+      "establishment": 2025,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 113531,
+          "SML": 8381
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 147799,
+          "SML": 10391
+        },
+        "Round 3": {
+          "Intake": 3,
+          "AIR": 169857,
+          "SML": 11595
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 174159,
+          "SML": 11812
+        }
+      }
+    },
+    {
+      "code": "KMM",
+      "name": "Karuna Medical College, Vilayodi, Palakkad",
+      "establishment": 2006,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 119047,
+          "SML": 8740
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 147074,
+          "SML": 10347
+        },
+        "Round 3": {
+          "Intake": 3,
+          "AIR": 162545,
+          "SML": 11203
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 175820,
+          "SML": 11894
+        }
+      }
+    },
+    {
+      "code": "DMM",
+      "name": "Dr. Moopen's Medical College, Meppadi, Wayanad",
+      "establishment": 2013,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 121408,
+          "SML": 8878
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 161422,
+          "SML": 11142
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 151812,
+          "SML": 10597
+        }
+      }
+    },
+    {
+      "code": "KDM",
+      "name": "P K Das Institute of Medical Sciences, Ottapalam",
+      "establishment": 2014,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 127364,
+          "SML": 9221
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 148146,
+          "SML": 10406
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 141066,
+          "SML": 10008
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 126089,
+          "SML": 9164
+        }
+      }
+    },
+    {
+      "code": "AAM",
+      "name": "Al Azhar Medical college, Thodupuzha",
+      "establishment": 2014,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 129724,
+          "SML": 9358
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 152930,
+          "SML": 10679
+        },
+        "Round 3": {
+          "Intake": 6,
+          "AIR": 168419,
+          "SML": 11520
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 165682,
+          "SML": 11370
+        }
+      }
+    },
+    {
+      "code": "PIM",
+      "name": "Palakkad Institute of Medical Science, Walayar",
+      "establishment": 2024,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 142221,
+          "SML": 10062
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 166797,
+          "SML": 11434
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 172318,
+          "SML": 11720
+        }
+      }
+    }
+  ]
+}

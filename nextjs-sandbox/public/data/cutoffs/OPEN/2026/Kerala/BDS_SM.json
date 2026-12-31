@@ -1,0 +1,738 @@
+{
+  "counselling": "OPEN",
+  "state": "Kerala",
+  "year": 2026,
+  "quota": "BDS_SM",
+  "colleges": [
+    {
+      "code": "KKD",
+      "name": "Govt. Dental College, Kozhikkode",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 31206,
+          "SML": 2277
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 31947,
+          "SML": 2344
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 29131,
+          "SML": 2110
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 28880,
+          "SML": 2088
+        }
+      }
+    },
+    {
+      "code": "TVD",
+      "name": "Govt. Dental College, Thiruvananthapuram",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 35429,
+          "SML": 2642
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 35429,
+          "SML": 2642
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 31122,
+          "SML": 2268
+        }
+      }
+    },
+    {
+      "code": "TCD",
+      "name": "Govt. Dental College, Thrissur",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 38172,
+          "SML": 2885
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 38756,
+          "SML": 2932
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 40618,
+          "SML": 3091
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 28349,
+          "SML": 2043
+        },
+        "Special Stray Round": {
+          "Intake": 1,
+          "AIR": 30657,
+          "SML": 2242
+        }
+      }
+    },
+    {
+      "code": "KTD",
+      "name": "Govt. Dental College, Kottayam",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 39044,
+          "SML": 2962
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 40622,
+          "SML": 3092
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 29668,
+          "SML": 2153
+        }
+      }
+    },
+    {
+      "code": "KND",
+      "name": "Government Dental College, Kannur",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 41959,
+          "SML": 3198
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 43768,
+          "SML": 3325
+        },
+        "Round 3": {
+          "Intake": 5,
+          "AIR": 42606,
+          "SML": 3249
+        },
+        "Stray Round": {
+          "Intake": 2,
+          "AIR": 30433,
+          "SML": 2221
+        }
+      }
+    },
+    {
+      "code": "ALD",
+      "name": "Government Dental College, Alappuzha",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 42527,
+          "SML": 3245
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 43369,
+          "SML": 3305
+        }
+      }
+    },
+    {
+      "code": "PMD",
+      "name": "Pushpagiri College of Dental Science, Thiruvalla",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 139968,
+          "SML": 9944
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 170495,
+          "SML": 11620
+        },
+        "Round 3": {
+          "Intake": 2,
+          "AIR": 126391,
+          "SML": 9175
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 306195,
+          "SML": 17702
+        }
+      }
+    },
+    {
+      "code": "MBD",
+      "name": "Mar Baselious Dental College, Kothamangalam",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 170688,
+          "SML": 11633
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 201119,
+          "SML": 13186
+        },
+        "Round 3": {
+          "Intake": 4,
+          "AIR": 196489,
+          "SML": 12947
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 220065,
+          "SML": 14097
+        }
+      }
+    },
+    {
+      "code": "KMD",
+      "name": "KMCT Dental College, Mambatta, Mukkam, Kozhikode",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 221876,
+          "SML": 14193
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 250408,
+          "SML": 15468
+        },
+        "Round 3": {
+          "Intake": 8,
+          "AIR": 252204,
+          "SML": 15553
+        },
+        "Stray Round": {
+          "Intake": 3,
+          "AIR": 202831,
+          "SML": 13260
+        }
+      }
+    },
+    {
+      "code": "PMS",
+      "name": "PMS College of Dental Sciences, Vattappara, TVPM",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 229782,
+          "SML": 14562
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 249118,
+          "SML": 15423
+        },
+        "Round 3": {
+          "Intake": 3,
+          "AIR": 229497,
+          "SML": 14554
+        }
+      }
+    },
+    {
+      "code": "TRD",
+      "name": "Travancore DentalCollege, Kollam",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 245791,
+          "SML": 15280
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 295844,
+          "SML": 17300
+        },
+        "Round 3": {
+          "Intake": 6,
+          "AIR": 319501,
+          "SML": 18164
+        },
+        "Stray Round": {
+          "Intake": 4,
+          "AIR": 743230,
+          "SML": 28273
+        }
+      }
+    },
+    {
+      "code": "AZD",
+      "name": "Azeezia College of Dental Science, Meyyannoor, Kollam",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 2": {
+          "Intake": null,
+          "AIR": 248188,
+          "SML": 15374
+        },
+        "Round 3": {
+          "Intake": 40,
+          "AIR": 533817,
+          "SML": 24254
+        },
+        "Stray Round": {
+          "Intake": 16,
+          "AIR": 770070,
+          "SML": 28750
+        },
+        "Special Stray Round": {
+          "Intake": 3,
+          "AIR": 890687,
+          "SML": 30591
+        }
+      }
+    },
+    {
+      "code": "ADC",
+      "name": "Annoor Dental College, Puthuppady, Muvattupuzha",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 276826,
+          "SML": 16529
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 362065,
+          "SML": 19627
+        },
+        "Round 3": {
+          "Intake": 7,
+          "AIR": 295784,
+          "SML": 17293
+        },
+        "Stray Round": {
+          "Intake": 2,
+          "AIR": 449417,
+          "SML": 22169
+        },
+        "Special Stray Round": {
+          "Intake": 1,
+          "AIR": 235430,
+          "SML": 14828
+        }
+      }
+    },
+    {
+      "code": "SGD",
+      "name": "St. Gregorios Dental College, Chelad, Kothamangalam",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 287555,
+          "SML": 16960
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 377332,
+          "SML": 20118
+        },
+        "Round 3": {
+          "Intake": 7,
+          "AIR": 382761,
+          "SML": 20281
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 324061,
+          "SML": 18339
+        }
+      }
+    },
+    {
+      "code": "MED",
+      "name": "MES Dental College, Perinthalmanna",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 292040,
+          "SML": 17136
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 363350,
+          "SML": 19669
+        },
+        "Round 3": {
+          "Intake": 5,
+          "AIR": 239624,
+          "SML": 15011
+        },
+        "Stray Round": {
+          "Intake": 3,
+          "AIR": 257100,
+          "SML": 15727
+        },
+        "Special Stray Round": {
+          "Intake": 1,
+          "AIR": 186648,
+          "SML": 12439
+        }
+      }
+    },
+    {
+      "code": "AAD",
+      "name": "Al Azhar Dental College, Thodupuzha",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 310529,
+          "SML": 17869
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 476611,
+          "SML": 22843
+        },
+        "Round 3": {
+          "Intake": 16,
+          "AIR": 395792,
+          "SML": 20665
+        },
+        "Stray Round": {
+          "Intake": 10,
+          "AIR": 720169,
+          "SML": 27903
+        }
+      }
+    },
+    {
+      "code": "NID",
+      "name": "Noorul Islam College of Dental Science, Neyyattinkara",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 343806,
+          "SML": 19026
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 438579,
+          "SML": 21885
+        },
+        "Round 3": {
+          "Intake": 10,
+          "AIR": 463957,
+          "SML": 22547
+        },
+        "Stray Round": {
+          "Intake": 3,
+          "AIR": 520279,
+          "SML": 23926
+        },
+        "Special Stray Round": {
+          "Intake": 1,
+          "AIR": 594740,
+          "SML": 25678
+        }
+      }
+    },
+    {
+      "code": "PSD",
+      "name": "PSM College of Dental Sciences, Thrissur",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 364479,
+          "SML": 19712
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 474158,
+          "SML": 22788
+        },
+        "Round 3": {
+          "Intake": 12,
+          "AIR": 439311,
+          "SML": 21907
+        },
+        "Stray Round": {
+          "Intake": 3,
+          "AIR": 652589,
+          "SML": 26762
+        },
+        "Round 6 Phase 2": {
+          "Intake": 1,
+          "AIR": 504622,
+          "SML": 23532
+        }
+      }
+    },
+    {
+      "code": "AID",
+      "name": "Sree Anjaneya Institue of Dental Scinces, Atholi, Kozhikode",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 382835,
+          "SML": 20284
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 489894,
+          "SML": 23162
+        },
+        "Round 3": {
+          "Intake": 15,
+          "AIR": 553888,
+          "SML": 24721
+        },
+        "Stray Round": {
+          "Intake": 6,
+          "AIR": 602374,
+          "SML": 25835
+        },
+        "Special Stray Round": {
+          "Intake": 1,
+          "AIR": 632514,
+          "SML": 26397
+        }
+      }
+    },
+    {
+      "code": "MLD",
+      "name": "Malabar Dental College, Edappal",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 393009,
+          "SML": 20589
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 492419,
+          "SML": 23230
+        },
+        "Round 3": {
+          "Intake": 7,
+          "AIR": 478682,
+          "SML": 22898
+        },
+        "Stray Round": {
+          "Intake": 3,
+          "AIR": 640048,
+          "SML": 26532
+        }
+      }
+    },
+    {
+      "code": "IGD",
+      "name": "Indira Gandhi Institute of Dental Sciences, Kothamangalam",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 402446,
+          "SML": 20879
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 496828,
+          "SML": 23340
+        },
+        "Round 3": {
+          "Intake": 19,
+          "AIR": 503655,
+          "SML": 23514
+        },
+        "Stray Round": {
+          "Intake": 7,
+          "AIR": 730577,
+          "SML": 28074
+        }
+      }
+    },
+    {
+      "code": "RDC",
+      "name": "Royal Dental College, Chalisery, Palakkad",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 407406,
+          "SML": 21011
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 475741,
+          "SML": 22819
+        },
+        "Round 3": {
+          "Intake": 7,
+          "AIR": 494217,
+          "SML": 23263
+        },
+        "Stray Round": {
+          "Intake": 2,
+          "AIR": 716659,
+          "SML": 27848
+        }
+      }
+    },
+    {
+      "code": "EID",
+      "name": "Educare Institute of Dental Sciences, Malappuram",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 407775,
+          "SML": 21027
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 526409,
+          "SML": 24067
+        },
+        "Round 3": {
+          "Intake": 9,
+          "AIR": 548096,
+          "SML": 24591
+        },
+        "Stray Round": {
+          "Intake": 7,
+          "AIR": 749619,
+          "SML": 28378
+        },
+        "Special Stray Round": {
+          "Intake": 1,
+          "AIR": 350982,
+          "SML": 19271
+        }
+      }
+    },
+    {
+      "code": "SVD",
+      "name": "Sri Sankara Dental College, Akathumuri, Varkala",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": null,
+          "AIR": 415569,
+          "SML": 21259
+        },
+        "Round 2": {
+          "Intake": null,
+          "AIR": 514132,
+          "SML": 23768
+        },
+        "Round 3": {
+          "Intake": 28,
+          "AIR": 592977,
+          "SML": 25646
+        },
+        "Stray Round": {
+          "Intake": 27,
+          "AIR": 866975,
+          "SML": 30242
+        },
+        "Special Stray Round": {
+          "Intake": 2,
+          "AIR": 830344,
+          "SML": 29698
+        },
+        "Round 6": {
+          "Intake": 1,
+          "AIR": 628649,
+          "SML": 26336
+        }
+      }
+    },
+    {
+      "code": "KAD",
+      "name": "Kannur Dental College, Anjarakandy, Kannur",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 6": {
+          "Intake": 17,
+          "AIR": 1189995,
+          "SML": 33662
+        }
+      }
+    }
+  ]
+}
