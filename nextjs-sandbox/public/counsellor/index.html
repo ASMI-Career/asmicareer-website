@@ -581,7 +581,7 @@
     const COUNSELLING_CARDS = {
       MCC:   { title: 'MCC AIQ', subtitle: 'All India Quota · Govt colleges' },
       MH:    { title: 'MH State', subtitle: 'Maharashtra CAP · Govt & Private' },
-      OPEN:  { title: 'Open States', subtitle: '23 states · MQ & NRI quota' },
+      OPEN:  { title: 'Open States', subtitle: '20 states · MQ & NRI quota' },
       AACCC: { title: 'AACCC', subtitle: 'Central AYUSH counselling · Rounds 1-3 · 2026' },
       DEEMED_BPTH: { title: 'Deemed BPTH', subtitle: 'Deemed universities · BPTH' },
       VCI:   { title: 'VCI', subtitle: 'Veterinary Council · 15% AIQ' },
@@ -700,8 +700,8 @@
     };
 
     const OPEN_STATES = [
-      'Andhra Pradesh', 'Bihar', 'Chhattisgarh', 'Dadra Nagar Haveli', 'Gujarat', 'Haryana', 'Himachal Pradesh',
-      'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Manipur', 'Meghalaya', 'Odisha', 'Pondicherry',
+      'Andhra Pradesh', 'Bihar', 'Chhattisgarh', 'Dadra Nagar Haveli', 'Haryana', 'Himachal Pradesh',
+      'Jharkhand', 'Karnataka', 'Kerala', 'Manipur', 'Meghalaya', 'Pondicherry',
       'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'
     ];
     // Veterinary (BVSc) open-state data: separate state list + quota keys, stored under OPEN_BVSC/
@@ -716,7 +716,7 @@
     const STATE_QUOTA_CATS = {
       'Punjab': ['MBBS_GOVT_OPEN', 'MBBS_GOVT_EWS', 'MBBS_GOVT_SC', 'MBBS_GOVT_BC', 'MBBS_GOVT_BACKWARD_AREA', 'MBBS_GOVT_BORDER_AREA', 'MBBS_GOVT_DEFENCE', 'MBBS_GOVT_FF', 'MBBS_GOVT_TERRORIST', 'MBBS_GOVT_RIOTS', 'MBBS_GOVT_JK', 'MBBS_GOVT_PWD', 'MBBS_GOVT_SPORTS', 'MBBS_GOVT_PP', 'MBBS_MGMT_SC', 'MBBS_MGMT_BC', 'MBBS_MGMT_BACKWARD_AREA', 'MBBS_MGMT_BORDER_AREA', 'MBBS_MGMT_DEFENCE', 'MBBS_MGMT_TERRORIST', 'MBBS_MGMT_RIOTS', 'MBBS_MGMT_JK', 'MBBS_MGMT_SPORTS', 'MBBS_OPENQ_SC', 'MBBS_OPENQ_BC', 'MBBS_OPENQ_BACKWARD_AREA', 'MBBS_OPENQ_BORDER_AREA', 'MBBS_OPENQ_DEFENCE', 'MBBS_OPENQ_TERRORIST', 'MBBS_OPENQ_JK', 'MBBS_OPENQ_PWD', 'MBBS_OPENQ_SPORTS', 'BDS_GOVT_OPEN', 'BDS_GOVT_EWS', 'BDS_GOVT_SC', 'BDS_GOVT_BC', 'BDS_GOVT_BACKWARD_AREA', 'BDS_GOVT_BORDER_AREA', 'BDS_GOVT_DEFENCE', 'BDS_GOVT_TERRORIST', 'BDS_GOVT_RIOTS', 'BDS_GOVT_JK', 'BDS_GOVT_SPORTS', 'BDS_MGMT_SC', 'BDS_MGMT_BC', 'BDS_MGMT_BACKWARD_AREA', 'BDS_MGMT_BORDER_AREA', 'BDS_MGMT_DEFENCE', 'BDS_MGMT_TERRORIST', 'BDS_MGMT_RIOTS', 'BDS_MGMT_JK', 'BDS_MGMT_SPORTS', 'BDS_OPENQ_SC', 'BDS_OPENQ_BC'],
       'Pondicherry': ['MBBS_PY_GEN', 'MBBS_PY_EWS', 'MBBS_PY_OBC', 'MBBS_PY_MBC', 'MBBS_PY_EBC', 'MBBS_PY_BCM', 'MBBS_PY_SC', 'MBBS_PY_BT', 'MBBS_KKL_GEN', 'MBBS_KKL_OBC', 'MBBS_KKL_MBC', 'MBBS_KKL_EBC', 'MBBS_KKL_SC', 'MBBS_MAHE_GEN', 'MBBS_MAHE_OBC', 'MBBS_YANAM_GEN', 'MBBS_YANAM_MBC', 'MBBS_YANAM_SC', 'MBBS_GSS', 'MBBS_MSP', 'MBBS_FF', 'MBBS_ESM', 'BDS_PY_GEN', 'BDS_PY_EWS', 'BDS_PY_OBC', 'BDS_PY_MBC', 'BDS_PY_EBC', 'BDS_PY_BCM', 'BDS_PY_SC', 'BDS_KKL_GEN', 'BDS_KKL_OBC', 'BDS_KKL_MBC', 'BDS_KKL_SC', 'BDS_MAHE_GEN', 'BDS_MAHE_BCM', 'BDS_YANAM_GEN', 'BDS_GSS', 'BDS_MSP', 'BDS_FF', 'BDS_ESM'],
-      'Odisha': ['MBBS_UR', 'MBBS_EWS', 'MBBS_SEBC', 'MBBS_SC', 'MBBS_ST', 'MBBS_SGS_UR', 'MBBS_SGS_EWS', 'MBBS_SGS_SEBC', 'MBBS_SGS_SC', 'MBBS_SGS_ST', 'MBBS_PWD', 'MBBS_GC', 'MBBS_ESM', 'BDS_UR', 'BDS_EWS', 'BDS_SEBC', 'BDS_SC', 'BDS_ST', 'BDS_SGS_UR', 'BDS_SGS_EWS', 'BDS_SGS_SEBC', 'BDS_SGS_SC', 'BDS_SGS_ST', 'BDS_PWD', 'BDS_GC', 'BDS_ESM'],
+      'Odisha': ['MBBS_UR', 'MBBS_EWS', 'MBBS_SEBC', 'MBBS_SC', 'MBBS_ST', 'MBBS_SGS_UR', 'MBBS_SGS_EWS', 'MBBS_SGS_SEBC', 'MBBS_SGS_SC', 'MBBS_SGS_ST', 'MBBS_PWD', 'MBBS_GC', 'MBBS_ESM', 'MBBS_NRI', 'BDS_UR', 'BDS_EWS', 'BDS_SEBC', 'BDS_SC', 'BDS_ST', 'BDS_SGS_UR', 'BDS_SGS_EWS', 'BDS_SGS_SEBC', 'BDS_SGS_SC', 'BDS_SGS_ST', 'BDS_PWD', 'BDS_GC', 'BDS_ESM', 'BDS_NRI'],
       'NEIGRIHMS': ['NE_OPEN'],
       'Meghalaya': ['UR', 'KHASI_JAINTIA', 'GARO', 'SC_OST'],
       'Rajasthan': ['MBBS_URB', 'MBBS_URG', 'MBBS_EBB', 'MBBS_EBG', 'MBBS_MBB', 'MBBS_MBG', 'MBBS_OBB', 'MBBS_OBG', 'MBBS_SCB', 'MBBS_SCG', 'MBBS_STB', 'MBBS_STG', 'MBBS_SAB', 'MBBS_SAG', 'MBBS_NRI', 'BDS_URB', 'BDS_URG', 'BDS_EBB', 'BDS_EBG', 'BDS_MBB', 'BDS_MBG', 'BDS_OBB', 'BDS_OBG', 'BDS_SCB', 'BDS_SCG', 'BDS_STB', 'BDS_STG', 'BDS_SAB', 'BDS_SAG'],
@@ -727,14 +727,14 @@
       'Bihar': ['UR', 'EWS', 'BC', 'EBC', 'SC', 'ST', 'RCG', 'DQ'],
       'Chhattisgarh': ['MBBS_UR', 'MBBS_UR_FEM', 'MBBS_EWS', 'MBBS_OBC', 'MBBS_OBC_FEM', 'MBBS_SC', 'MBBS_SC_FEM', 'MBBS_ST', 'MBBS_ST_FEM', 'BDS_UR', 'BDS_UR_FEM', 'BDS_OBC', 'BDS_OBC_FEM', 'BDS_SC', 'BDS_SC_FEM', 'BDS_ST', 'BDS_ST_FEM'],
       'Delhi': ['UR', 'EWS', 'OBC', 'SC', 'ST', 'PWD', 'DEF', 'ARMY'],
-      'Gujarat': ['MBBS_UR', 'MBBS_EWS', 'MBBS_SEBC', 'MBBS_SC', 'MBBS_ST', 'MBBS_MQ', 'BDS_UR', 'BDS_EWS', 'BDS_SEBC', 'BDS_SC', 'BDS_ST', 'BDS_MQ'],
+      'Gujarat': ['MBBS_UR', 'MBBS_EWS', 'MBBS_SEBC', 'MBBS_SC', 'MBBS_ST', 'MBBS_MQ', 'MBBS_NRI', 'BDS_UR', 'BDS_EWS', 'BDS_SEBC', 'BDS_SC', 'BDS_ST', 'BDS_MQ', 'BDS_NRI'],
       'Jammu_Kashmir': ['OM', 'EWS', 'OBC', 'SC', 'ST1', 'ST2', 'RBA', 'ALC', 'STK', 'STL', 'PVT_OPEN', 'PVT_MGMT', 'PVT_HM', 'PVT_PB', 'PVT_NRI'],
       'Haryana': ['MBBS_UR', 'MBBS_EWS', 'MBBS_BCA', 'MBBS_BCB', 'MBBS_OSC', 'MBBS_DSC', 'BDS_UR', 'BDS_EWS', 'BDS_BCA', 'BDS_BCB', 'BDS_OSC', 'BDS_DSC'],
       'Himachal_Pradesh': ['MBBS_GEN', 'MBBS_EWS', 'MBBS_OBC', 'MBBS_SC', 'MBBS_ST', 'MBBS_PH', 'MBBS_BACKWARD_AREA', 'MBBS_SINGLE_GIRL', 'MBBS_EXSM', 'MBBS_DEFENCE', 'MBBS_JK_MIGRANT', 'MBBS_TIBETAN', 'MBBS_FF', 'MBBS_IRDP', 'BDS_GEN', 'BDS_EWS', 'BDS_OBC', 'BDS_SC', 'BDS_ST', 'BDS_BACKWARD_AREA', 'BDS_SINGLE_GIRL', 'BDS_EXSM', 'BDS_DEFENCE', 'BDS_JK_MIGRANT'],
       'Jharkhand': ['MBBS_UR', 'MBBS_EWS', 'MBBS_BC1', 'MBBS_BC2', 'MBBS_SC', 'MBBS_ST', 'BDS_UR', 'BDS_EWS', 'BDS_BC1', 'BDS_BC2', 'BDS_SC', 'BDS_ST'],
       'Karnataka': ['MBBS_GM', 'MBBS_GMP', 'MBBS_1G', 'MBBS_2AG', 'MBBS_2BG', 'MBBS_3AG', 'MBBS_3BG', 'MBBS_S1G', 'MBBS_S2G', 'MBBS_S3G', 'MBBS_S4G', 'MBBS_STG', 'BDS_GM', 'BDS_GMP', 'BDS_1G', 'BDS_2AG', 'BDS_2BG', 'BDS_3AG', 'BDS_3BG', 'BDS_S1G', 'BDS_S2G', 'BDS_S3G', 'BDS_S4G', 'BDS_STG'],
       'Kerala': ['MBBS_SM', 'MBBS_EW', 'MBBS_EZ', 'MBBS_MU', 'MBBS_BH', 'MBBS_LA', 'MBBS_DV', 'MBBS_VK', 'MBBS_BX', 'MBBS_KN', 'MBBS_KU', 'MBBS_SC', 'MBBS_ST', 'BDS_SM', 'BDS_EW', 'BDS_EZ', 'BDS_MU', 'BDS_BH', 'BDS_LA', 'BDS_DV', 'BDS_VK', 'BDS_BX', 'BDS_KN', 'BDS_KU', 'BDS_SC', 'BDS_ST'],
-      'Madhya_Pradesh': ['UR', 'EWS', 'OBC', 'SC', 'ST'],
+      'Madhya_Pradesh': ['UR', 'EWS', 'OBC', 'SC', 'ST', 'NRI'],
       'Tamil_Nadu': ['MBBS_OC', 'MBBS_BC', 'MBBS_BCM', 'MBBS_MBC', 'MBBS_SC', 'MBBS_SCA', 'MBBS_ST', 'MBBS_GS_OC', 'MBBS_GS_BC', 'MBBS_GS_BCM', 'MBBS_GS_MBC', 'MBBS_GS_SC', 'MBBS_GS_SCA', 'MBBS_GS_ST', 'BDS_OC', 'BDS_BC', 'BDS_BCM', 'BDS_MBC', 'BDS_SC', 'BDS_SCA', 'BDS_ST', 'BDS_GS_BC', 'BDS_GS_BCM', 'BDS_GS_MBC', 'BDS_GS_SC', 'BDS_GS_SCA', 'BDS_GS_ST'],
       'Telangana': ['MBBS_OPEN', 'MBBS_OPEN_FEMALE', 'MBBS_EWS', 'MBBS_EWS_FEMALE', 'MBBS_BCA', 'MBBS_BCA_FEMALE', 'MBBS_BCB', 'MBBS_BCB_FEMALE', 'MBBS_BCC', 'MBBS_BCC_FEMALE', 'MBBS_BCD', 'MBBS_BCD_FEMALE', 'MBBS_BCE', 'MBBS_BCE_FEMALE', 'MBBS_SC1', 'MBBS_SC1_FEMALE', 'MBBS_SC2', 'MBBS_SC2_FEMALE', 'MBBS_SC3', 'MBBS_SC3_FEMALE', 'MBBS_ST', 'MBBS_ST_FEMALE', 'MBBS_MUSLIM_MINORITY', 'MBBS_MUSLIM_MINORITY_FEMALE', 'BDS_OPEN', 'BDS_OPEN_FEMALE', 'BDS_BCA', 'BDS_BCA_FEMALE', 'BDS_BCB', 'BDS_BCB_FEMALE', 'BDS_BCC', 'BDS_BCC_FEMALE', 'BDS_BCD', 'BDS_BCD_FEMALE', 'BDS_BCE', 'BDS_BCE_FEMALE', 'BDS_SC1', 'BDS_SC1_FEMALE', 'BDS_SC2', 'BDS_SC2_FEMALE', 'BDS_SC3', 'BDS_SC3_FEMALE', 'BDS_ST', 'BDS_ST_FEMALE', 'MBBS_MGMT_LOCAL', 'BDS_MGMT_LOCAL'],
       'Tripura': ['MBBS_UR', 'MBBS_EWS', 'MBBS_SC', 'MBBS_ST', 'BDS_UR', 'BDS_EWS', 'BDS_SC', 'BDS_ST'],
@@ -751,16 +751,13 @@
       'Bihar': ['UR_PVT', 'MM', 'SM', 'NRI'],
       'Chhattisgarh': ['MGMT_UR', 'MGMT_UR_FEM', 'NRI_UR', 'NRI_UR_FEM'],
       'Dadra_Nagar_Haveli': ['MQ'],
-      'Gujarat': ['MBBS_NRI', 'BDS_NRI'],
       'Haryana': ['MQ_MINORITY', 'MGT'],
       'Himachal_Pradesh': ['MANAGEMENT_QUOTA', 'NRI_QUOTA'],
       'Jharkhand': ['MQ', 'NRI'],
       'Karnataka': ['MQ', 'NRI', 'OTH', 'RC8', 'BDS_MQ', 'BDS_NRI', 'BDS_OTH'],
       'Kerala': ['MQ'],
-      'Madhya_Pradesh': ['NRI'],
       'Manipur': ['MQ', 'NRI'],
       'Meghalaya': ['MQ', 'NRI'],
-      'Odisha': ['MBBS_NRI', 'BDS_NRI'],
       'Pondicherry': ['MQ', 'NRI', 'BDS_MQ', 'BDS_NRI', 'TELUGU_MINORITY'],
       'Punjab': ['MBBS_MGMT_OPEN', 'MBBS_OPEN_QUOTA', 'MBBS_NRI', 'MBBS_SIKH_MINORITY', 'MBBS_CHRISTIAN_MINORITY', 'BDS_MGMT_OPEN', 'BDS_OPEN_QUOTA', 'BDS_NRI', 'BDS_SIKH_MINORITY', 'BDS_CHRISTIAN_MINORITY'],
       'Sikkim': ['General', 'Management'],
@@ -900,7 +897,7 @@
           subtitleEl.textContent = `Maharashtra State Quota · Govt & Private · ${courseLabel} seats`;
         } else if (c === 'OPEN') {
           titleEl.textContent = 'Open States — Management Quota';
-          subtitleEl.textContent = selectedGroup === 'VET' ? OPEN_VET_STATES.length + ' states · Govt & Private colleges · BVSc seats' : '23 states · MQ & NRI quota · MBBS seats';
+          subtitleEl.textContent = selectedGroup === 'VET' ? OPEN_VET_STATES.length + ' states · Govt & Private colleges · BVSc seats' : '20 states · MQ & NRI quota · MBBS seats';
         } else if (c === 'MAFSU') {
           titleEl.textContent = 'MAFSU — BVSc Round 1 2026 Allotment';
           subtitleEl.textContent = 'Closing Region Merit / State Merit / NEET marks of candidates allotted in Round 1 · Intake = seats in that category bucket';
