@@ -1,0 +1,93 @@
+{
+  "counselling": "OPEN",
+  "state": "Himachal Pradesh",
+  "year": 2026,
+  "quota": "MBBS_PH",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Indira Gandhi Medical College, Shimla",
+      "establishment": 1966,
+      "fees": "60,000/-",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 5,
+          "AIR": 669223,
+          "SML": 2271
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 454254,
+          "SML": 1958
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Dr. Rajendra Prasad Government Medical College, Tanda",
+      "establishment": 1996,
+      "fees": "60,000/-",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 5,
+          "AIR": 990258,
+          "SML": 2673
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 1005134,
+          "SML": 2856
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Dr. YS Parmar Government Medical College, Nahan",
+      "establishment": 2016,
+      "fees": "60,000/-",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 1005134,
+          "SML": 2684
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Shri Lal Bahadur Shastri Government Medical College, Mandi",
+      "establishment": 2017,
+      "fees": "60,000/-",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 4,
+          "AIR": 1092150,
+          "SML": 2723
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 843359,
+          "SML": 2735
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Dr. Radhakrishnan Government Medical College, Hamirpur",
+      "establishment": 2018,
+      "fees": "60,000/-",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 1150937,
+          "SML": 2736
+        }
+      }
+    }
+  ]
+}

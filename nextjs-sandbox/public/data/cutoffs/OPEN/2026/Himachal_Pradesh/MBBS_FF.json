@@ -1,0 +1,50 @@
+{
+  "counselling": "OPEN",
+  "state": "Himachal Pradesh",
+  "year": 2026,
+  "quota": "MBBS_FF",
+  "colleges": [
+    {
+      "code": null,
+      "name": "Indira Gandhi Medical College, Shimla",
+      "establishment": 1966,
+      "fees": "60,000/-",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 387906,
+          "SML": 1740
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Dr. Rajendra Prasad Government Medical College, Tanda",
+      "establishment": 1996,
+      "fees": "60,000/-",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 805116,
+          "SML": 2476
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Dr. Radhakrishnan Government Medical College, Hamirpur",
+      "establishment": 2018,
+      "fees": "60,000/-",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 953262,
+          "SML": 2647
+        }
+      }
+    }
+  ]
+}

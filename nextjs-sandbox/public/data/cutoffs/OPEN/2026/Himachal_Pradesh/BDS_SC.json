@@ -1,0 +1,99 @@
+{
+  "counselling": "OPEN",
+  "state": "Himachal Pradesh",
+  "year": 2026,
+  "quota": "BDS_SC",
+  "colleges": [
+    {
+      "code": null,
+      "name": "H.P. Government Dental College and Hospital, Shimla",
+      "establishment": null,
+      "fees": "",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 9,
+          "AIR": 172025,
+          "SML": 1013
+        },
+        "Round 2": {
+          "Intake": 7,
+          "AIR": 184846,
+          "SML": 1109
+        },
+        "Round 3": {
+          "Intake": 5,
+          "AIR": 192757,
+          "SML": 1157
+        },
+        "Stray Round": {
+          "Intake": 1,
+          "AIR": 194102,
+          "SML": 524
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Himachal Dental College, Sunder Nagar",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 5,
+          "AIR": 235552,
+          "SML": 1312
+        },
+        "Round 2": {
+          "Intake": 3,
+          "AIR": 532818,
+          "SML": 2129
+        },
+        "Round 3": {
+          "Intake": 1,
+          "AIR": 479098,
+          "SML": 2023
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Bhojia Dental College and Hospital, Nalagarh",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 5,
+          "AIR": 291498,
+          "SML": 1501
+        },
+        "Round 2": {
+          "Intake": 4,
+          "AIR": 601377,
+          "SML": 2269
+        }
+      }
+    },
+    {
+      "code": null,
+      "name": "Himachal Institute of Dental Sciences, Paonta Sahib",
+      "establishment": null,
+      "fees": "",
+      "type": "Private",
+      "rounds": {
+        "Round 1": {
+          "Intake": 7,
+          "AIR": 311437,
+          "SML": 1538
+        },
+        "Round 2": {
+          "Intake": 6,
+          "AIR": 727756,
+          "SML": 2500
+        }
+      }
+    }
+  ]
+}
