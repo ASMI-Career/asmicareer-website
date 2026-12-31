@@ -1,0 +1,33 @@
+{
+  "counselling": "COMEDK",
+  "year": 2026,
+  "exam": "COMEDK UGET 2026",
+  "note": "Cut-off ranks as published by COMEDK after each round of allotment (Engineering). A blank means no cut-off was published for that branch, seat category and round in the notices ASMI holds.",
+  "rounds": [
+    "Round 1",
+    "Round 2",
+    "Round 3",
+    "Round 4"
+  ],
+  "notified": {
+    "Round 1": "2026-07-27",
+    "Round 2": "2026-08-07",
+    "Round 3": "2026-08-18",
+    "Round 4": "2026-09-01"
+  },
+  "seatCategories": {
+    "GM": {
+      "rounds": [
+        "Round 1",
+        "Round 3",
+        "Round 4"
+      ]
+    },
+    "KKR": {
+      "rounds": [
+        "Round 1",
+        "Round 2"
+      ]
+    }
+  }
+}

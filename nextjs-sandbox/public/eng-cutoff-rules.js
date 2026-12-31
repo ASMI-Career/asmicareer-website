@@ -36,6 +36,7 @@
   };
 
   R.pickRank = function (cs, type, reserved, r, program) {
+    if (cs === 'COMEDK') return r.comedk == null ? null : r.comedk;   // COMEDK UGET rank
     if (R.isArchitecture(program) && type !== 'IIT') { var p = reserved ? r.p2Cat : r.p2Crl; return p == null ? null : p; }
     var v;
     if (cs === 'CSAB') v = r.mainCrl;

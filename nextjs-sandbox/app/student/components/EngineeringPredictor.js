@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { JOSAA, MH, CSAB, cfgFor, pickRank, quotaLabelOf, chanceFor, roundValues, fmtNum, parseRank, estimateMainRank, estimateMhMerit, isReservedJosaa, estimateCategoryRank } from '../lib/engCutoff';
 
 // Engineering Predictor: the student enters the percentile they expect (or the rank, if they know it), we estimate the rank,
@@ -12,6 +12,8 @@ export default function EngineeringPredictor(props) {
     ecVisible, ecShowMore, ecManifest, ecData, ecMhCategories, ecMhGenders,
   } = props;
   const pc = config.engineeringPredictor;
+  // The Predictor covers JoSAA, Maharashtra CAP and CSAB. If the Cutoff Explorer was left on COMEDK, move back to JoSAA (shared state).
+  useEffect(() => { if (cs === 'COMEDK') ecSwitch('JOSAA'); }, [cs, ecSwitch]);
   const isMH = cs === 'MH';
   const base = cfgFor(cs);
   const [show, setShow] = useState('all');          // all | safe | likely | borderline

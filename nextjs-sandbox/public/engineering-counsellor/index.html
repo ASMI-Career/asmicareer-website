@@ -84,6 +84,7 @@
                 <button class="counselling-btn px-3 py-2 rounded-xl text-sm font-bold whitespace-nowrap" data-c="JOSAA">JoSAA</button>
                 <button class="counselling-btn px-3 py-2 rounded-xl text-sm font-bold whitespace-nowrap" data-c="MH">Maharashtra CAP</button>
                 <button class="counselling-btn px-3 py-2 rounded-xl text-sm font-bold whitespace-nowrap" data-c="CSAB">CSAB Special</button>
+                <button class="counselling-btn px-3 py-2 rounded-xl text-sm font-bold whitespace-nowrap" data-c="COMEDK">COMEDK</button>
               </div>
               <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-2xl p-1 custom-shadow overflow-x-auto">
                 <button id="year-label" class="year-btn px-3 py-2 rounded-xl bg-[#0a1628] text-[#00C8B4] text-sm font-bold" data-year="2026">2026</button>
@@ -310,7 +311,27 @@
   ]);
   const CSAB_ITYPES = JOSAA_ITYPES.filter(t => t.key !== 'IIT');
 
+  // COMEDK UGET: private engineering colleges of Karnataka. One COMEDK UGET rank per branch, seat category (GM / KKR) and round; no quotas, PwD or opening ranks.
+  // COMEDK did not publish every seat category in every round: GM has Rounds 1, 3 and 4, KKR has Rounds 1 and 2 (see data/cutoffs/COMEDK/2026/manifest.json).
+  const COMEDK_QUOTAS = [{ key: 'karnataka', label: 'Karnataka private engineering seats' }];
+  const COMEDK_CATEGORIES = [{ key: 'GM', label: 'GM (General Merit)' }, { key: 'KKR', label: 'KKR (Kalyana Karnataka Region)' }];
+  const COMEDK_GENDERS = [{ key: 'all', label: 'All' }];
+  const COMEDK_ITYPES = [{ key: 'ALL', label: 'All' }, { key: 'Private', label: 'Private' }];
+
   const COUNSELLINGS = {
+    COMEDK: {
+      year: 2026,
+      base: '/data/cutoffs/COMEDK/2026',
+      title: 'COMEDK UGET — Karnataka private engineering colleges',
+      sub: 'Cut-off rank after each round of allotment · GM and KKR seats · a dash = COMEDK did not publish that round for that seat category',
+      header: 'COMEDK UGET 2026 · round-wise cut-off ranks and chances — build a ranked preference list for the student.',
+      rankLabel: 'COMEDK UGET RANK',
+      rankPlaceholder: 'Enter COMEDK UGET rank',
+      rankHint: 'Compare the COMEDK UGET rank with the cut-off rank. Chances are based on the selected round.',
+      rounds: ['Round 1','Round 2','Round 3','Round 4'],
+      defaultRound: 'Round 4',
+      defaults: { quota: 'karnataka', category: 'GM' },
+    },
     JOSAA: {
       year: 2026,
       base: '/data/cutoffs/JOSAA/2026',
@@ -369,7 +390,7 @@
     compare: false,
     includeArch: false,
   };
-  let R = { mainCrl: null, mainCat: null, advCrl: null, advCat: null, p2Crl: null, p2Cat: null };   // JEE ranks (JoSAA / CSAB)
+  let R = { mainCrl: null, mainCat: null, advCrl: null, advCat: null, p2Crl: null, p2Cat: null, comedk: null };   // JEE ranks (JoSAA / CSAB)
   let MHM = null;                 // MHT-CET merit number (Maharashtra CAP)
   let HOME_STATE = '';
   let TOKEN_RANK_SYNCED = false;
@@ -386,30 +407,35 @@
   let loadSeq = 0;
 
   const isMH = () => state.counselling === 'MH';
+  const isComedk = () => state.counselling === 'COMEDK';
   const cfg = () => COUNSELLINGS[state.counselling];
   const num = v => { const n = parseInt(String(v == null ? '' : v).replace(/[^0-9]/g, ''), 10); return n > 0 ? n : null; };
   const isReserved = () => state.counselling === 'JOSAA' && state.category !== 'OPEN';
-  const stateOf = c => isMH() ? 'Maharashtra' : (STATE_IDX[E.normName(c.name)] || '');
+  const stateOf = c => isMH() ? 'Maharashtra' : isComedk() ? 'Karnataka' : (STATE_IDX[E.normName(c.name)] || '');
   const shortRound = r => String(r).replace(/^Round\s*/i, 'R');
 
   function quotaList() {
+    if (isComedk()) return COMEDK_QUOTAS;
     if (isMH()) return MH_MANIFEST.quotas.map(q => ({ key: q.key, label: q.label }));
     const all = state.counselling === 'CSAB' ? CSAB_QUOTAS : JOSAA_QUOTAS;
     const ok = E.quotasForType(state.counselling, state.itype);   // IIT => only All India, and so on
     return ok ? all.filter(q => ok.indexOf(q.key) >= 0) : all;
   }
   function categoryList() {
+    if (isComedk()) return COMEDK_CATEGORIES;
     if (!isMH()) return JOSAA_CATEGORIES;
     const q = MH_MANIFEST.quotas.find(q => q.key === state.quota);
     return q ? q.categories : [];
   }
   function genderList() {
+    if (isComedk()) return COMEDK_GENDERS;
     if (!isMH()) return JOSAA_GENDERS;
     const c = categoryList().find(c => c.key === state.category);
     const avail = c ? c.genders : ['all'];
     return [{ key: 'all', label: 'General (G)' }, { key: 'female-only', label: 'Ladies (L)' }].filter(g => avail.includes(g.key));
   }
   function itypeList() {
+    if (isComedk()) return COMEDK_ITYPES;
     if (isMH()) return [{ key: 'ALL', label: 'All' }].concat(MH_MANIFEST.instituteTypes.map(t => ({ key: t, label: t })));
     const all = state.counselling === 'CSAB' ? CSAB_ITYPES : JOSAA_ITYPES;
     const ok = E.typesForQuota(state.counselling, state.quota);
@@ -459,17 +485,21 @@
     renderChips('quota-chips', quotaList(), state.quota, onQuotaPick);
     renderChips('category-chips', categoryList(), state.category, k => { state.category = k; ensureValidSelection(); loadData(); renderAllChips(); });
     const genders = genderList();
-    document.getElementById('gender-block').classList.toggle('hidden', isMH() && genders.length < 2);
+    document.getElementById('gender-block').classList.toggle('hidden', (isMH() || isComedk()) && genders.length < 2);
     renderChips('gender-chips', genders, state.gender, k => { state.gender = k; loadData(); renderAllChips(); });
     renderChips('itype-chips', itypeList(), state.itype, onItypePick);
-    document.getElementById('pwd-block').classList.toggle('hidden', isMH());
+    document.getElementById('pwd-block').classList.toggle('hidden', isMH() || isComedk());
     renderChips('pwd-chips', [{key:'no',label:'No'},{key:'yes',label:'Yes'}], state.pwd ? 'yes' : 'no', k => { state.pwd = (k === 'yes'); renderTable(); renderAllChips(); });
-    document.getElementById('home-state-block').classList.toggle('hidden', isMH());
-    document.getElementById('open-label').classList.toggle('hidden', isMH());
+    document.getElementById('home-state-block').classList.toggle('hidden', isMH() || isComedk());
+    document.getElementById('open-label').classList.toggle('hidden', isMH() || isComedk());
+    document.getElementById('quota-chips').parentElement.classList.toggle('hidden', isComedk());
+    document.getElementById('itype-chips').parentElement.classList.toggle('hidden', isComedk());
+    document.getElementById('stateFilter').parentElement.classList.toggle('hidden', isComedk());
+    document.getElementById('category-chips').previousElementSibling.textContent = isComedk() ? 'Seat category' : 'Category';
     document.getElementById('compare-label').classList.toggle('hidden', state.counselling !== 'JOSAA');
-    document.getElementById('ranks-section').classList.toggle('hidden', isMH());
+    document.getElementById('ranks-section').classList.toggle('hidden', isMH() || isComedk());
     document.querySelectorAll('.jo-only').forEach(el => el.classList.toggle('hidden', state.counselling === 'CSAB'));
-    document.getElementById('home-rules').classList.toggle('hidden', isMH());
+    document.getElementById('home-rules').classList.toggle('hidden', isMH() || isComedk());
   }
 
   function populateRoundSelect() {
@@ -484,11 +514,11 @@
     });
   }
 
-  function mainRankValue() { return isMH() ? MHM : R.mainCrl; }
+  function mainRankValue() { return isMH() ? MHM : isComedk() ? R.comedk : R.mainCrl; }
   function refreshRankCard() {
     const v = mainRankValue();
     document.getElementById('rank-value').textContent = v ? `#${v.toLocaleString('en-IN')}` : '—';
-    document.getElementById('rank-sync-badge').classList.toggle('hidden', !(!isMH() && v != null && TOKEN_RANK_SYNCED));
+    document.getElementById('rank-sync-badge').classList.toggle('hidden', !(!isMH() && !isComedk() && v != null && TOKEN_RANK_SYNCED));
     document.getElementById('manualRank').value = v != null ? v : '';
   }
 
@@ -513,10 +543,11 @@
     state.counselling = key;
     const c = cfg();
     state.quota = c.defaults.quota;
-    state.category = STUDENT_CATEGORY && key !== 'MH' ? STUDENT_CATEGORY : c.defaults.category;
+    state.category = STUDENT_CATEGORY && key !== 'MH' && key !== 'COMEDK' ? STUDENT_CATEGORY : c.defaults.category;
     state.gender = 'all';
     state.itype = 'ALL';
-    state.pwd = STUDENT_PWD && key !== 'MH';
+    state.pwd = STUDENT_PWD && key !== 'MH' && key !== 'COMEDK';
+    if (key === 'COMEDK') { state.showOpen = false; state.compare = false; state.includeArch = false; ['showOpen', 'compare2025', 'includeArch'].forEach(id => { const e = document.getElementById(id); if (e) e.checked = false; }); document.getElementById('p2-boxes').classList.add('hidden'); }
     state.round = c.defaultRound;
     state.branches = [];
     state.stateFilter = 'ALL';
@@ -603,13 +634,17 @@
   // Loads the selection (and 2025's when "Compare" is ticked). Late answers from an older selection are ignored.
   async function loadData() {
     const id = ++loadSeq;
-    const parts = isMH() ? [state.quota] : E.partsFor(state.counselling, state.quota, state.counselling === 'JOSAA' && !!HOME_STATE);
+    const parts = (isMH() || isComedk()) ? [state.quota] : E.partsFor(state.counselling, state.quota, state.counselling === 'JOSAA' && !!HOME_STATE);
     let list = [], prev = [];
     try {
       list = await fetchParts(cfg().base, parts);
       if (state.compare && state.counselling === 'JOSAA') prev = await fetchParts(cfg().base.replace(/\/\d{4}$/, '/2025'), parts).catch(() => []);
     } catch (e) { console.warn('Failed to load cutoff data', e); list = []; }
     if (id !== loadSeq) return;
+    if (isComedk()) {   // start on the last round that has numbers for this seat category (GM: 1, 3, 4; KKR: 1, 2)
+      const have = cfg().rounds.filter(r => list.some(c => c.rounds && c.rounds[r] && c.rounds[r].AIR != null));
+      if (have.length && have.indexOf(state.round) < 0) { state.round = have[have.length - 1]; populateRoundSelect(); }
+    }
     currentColleges = list;
     prevMap = {}; prev.forEach(c => { prevMap[`${c._quota}|${c.name}|${c.program}`] = c.rounds || {}; });
     prevExtra = [];
@@ -627,9 +662,10 @@
   }
 
   const rankFor = c => isMH() ? MHM : E.pickRank(state.counselling, c.type, isReserved(), R, c.program);
-  const archShown = c => !E.isArchitecture(c.program) || c.type === 'IIT' || isMH() || (state.includeArch && rankFor(c) != null);
+  const archShown = c => !E.isArchitecture(c.program) || c.type === 'IIT' || isMH() || isComedk() || (state.includeArch && rankFor(c) != null);
   function basisOf(c) {
     if (isMH()) return 'MHT-CET merit number';
+    if (isComedk()) return 'COMEDK UGET rank';
     if (E.isArchitecture(c.program) && c.type !== 'IIT') return isReserved() ? 'JEE Main Paper 2 category rank' : 'JEE Main Paper 2 CRL rank';
     if (state.counselling === 'CSAB') return 'JEE Main CRL rank';
     if (c.type === 'IIT') return isReserved() ? 'JEE Advanced category rank' : 'JEE Advanced CRL rank';
@@ -640,7 +676,7 @@
     const f = quotaList().concat(isMH() ? [] : JOSAA_QUOTAS, isMH() ? [] : CSAB_QUOTAS).find(x => x.key === k);
     return f ? f.label : k;
   }
-  const seatText = c => `${quotaLabelOf(c)} · ${categoryLabelNow()} · ${genderLabel()}${!isMH() && state.pwd ? ' · PwD' : ''}`;
+  const seatText = c => isComedk() ? categoryLabelNow() : `${quotaLabelOf(c)} · ${categoryLabelNow()} · ${genderLabel()}${!isMH() && state.pwd ? ' · PwD' : ''}`;
 
   let lastRows = [];
   function renderTableHead(rounds) {
@@ -651,8 +687,8 @@
     };
     const plain = (t, align, sub) => `<th class="px-4 py-3 text-${align || 'left'} text-xs font-bold uppercase whitespace-nowrap">${t}${sub ? `<div class="text-[10px] font-normal opacity-70 normal-case">${sub}</div>` : ''}</th>`;
     const cols = [sortTh('name', 'Institute'), sortTh('type', 'Type'), sortTh('program', isMH() ? 'Program' : 'Branch'), sortTh('state', 'State'),
-                  sortTh('seat', 'Seat', 'left', isMH() ? 'quota · category · seat for' : 'quota · category · seat for, and the rank used')];
-    rounds.forEach(r => cols.push(sortTh('r:' + r, shortRound(r) + ' closing', 'right', isMH() ? 'merit (percentile)' : (state.showOpen ? 'with opening' : ''))));
+                  sortTh('seat', 'Seat', 'left', isMH() ? 'quota · category · seat for' : isComedk() ? 'seat category, and the rank used' : 'quota · category · seat for, and the rank used')];
+    rounds.forEach(r => cols.push(sortTh('r:' + r, shortRound(r) + ' closing', 'right', isMH() ? 'merit (percentile)' : (state.showOpen && !isComedk() ? 'with opening' : ''))));
     prevExtra.forEach(r => cols.push(plain('2025 ' + shortRound(r), 'right', 'closing')));
     if (isMH()) cols.push(plain('Vacant', 'right'));
     cols.push(sortTh('chance', 'Chance', 'center')); cols.push(plain('', 'center'));
@@ -667,7 +703,7 @@
   function renderTable() {
     const rounds = cfg().rounds;
     const fmt = v => v != null ? v.toLocaleString('en-IN') : '—';
-    const records = isMH() ? currentColleges : E.applyHomeState(currentColleges, HOME_STATE, stateOf);
+    const records = (isMH() || isComedk()) ? currentColleges : E.applyHomeState(currentColleges, HOME_STATE, stateOf);
 
     // state filter options (from what is on offer), keeping the current choice if still valid
     const states = [...new Set(records.map(stateOf).filter(Boolean))].sort();
@@ -716,12 +752,12 @@
     const homeN = rows.filter(r => r.home).length;
     document.getElementById('rowCount').textContent = rows.length;
     document.getElementById('hidden-arch').textContent = [
-      !isMH() && HOME_STATE && homeN ? `${homeN} Home State (${HOME_STATE}) shown first` : '',
+      !isMH() && !isComedk() && HOME_STATE && homeN ? `${homeN} Home State (${HOME_STATE}) shown first` : '',
       hiddenArch ? `${hiddenArch} architecture programs hidden: tick "Include Architecture" and enter the Paper 2 rank` : ''].filter(Boolean).join(' · ');
 
     // notes about the home-state rules for what is on screen
     const note = document.getElementById('home-note'); let t = '';
-    if (!isMH() && HOME_STATE) {
+    if (!isMH() && !isComedk() && HOME_STATE) {
       if (['home-state', 'goa', 'jk', 'ladakh'].indexOf(state.quota) >= 0) t = `${quotaLabelOf({ _quota: state.quota })} quota: only the seats a candidate from ${HOME_STATE} can use are shown (JoSAA home-state rules).`;
       else if (state.quota === 'other-state') t = 'Other State quota: institutes where this student has Home State seats are left out, because Other State seats are for candidates from every other state.';
       const sup = E.SUPERNUMERARY_UTS[E.normState(HOME_STATE)];
@@ -732,7 +768,7 @@
     const tbody = document.getElementById('tableBody');
     const ncols = document.querySelectorAll('#tableHeadRow th').length;
     if (rows.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="${ncols}" class="px-4 py-10 text-center text-gray-400 text-sm">No programs found for this combination in the ${isMH() ? 'Maharashtra CAP 2026' : state.counselling === 'CSAB' ? '2026 CSAB Special' : '2026 JoSAA'} data. Try another quota, category or branch.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="${ncols}" class="px-4 py-10 text-center text-gray-400 text-sm">No programs found for this combination in the ${isComedk() ? 'COMEDK 2026' : isMH() ? 'Maharashtra CAP 2026' : state.counselling === 'CSAB' ? '2026 CSAB Special' : '2026 JoSAA'} data. Try another quota, category or branch.</td></tr>`;
       return;
     }
 
@@ -746,7 +782,7 @@
         const v = r.per[x] || {}; const pv = r.prev && r.prev[x] ? (state.pwd ? r.prev[x].AIR_PWD : r.prev[x].AIR) : null;
         return `<td class="px-4 py-3 text-right tabular-nums ${x === state.round ? 'font-extrabold bg-[#F1FBFA]' : 'font-semibold'} text-gray-800">${fmt(v.close)}` +
           (isMH() && v.pct != null ? `<div class="text-[10.5px] font-normal text-gray-400">(${v.pct.toFixed(2)})</div>` : '') +
-          (!isMH() && state.showOpen ? `<div class="text-[10.5px] font-normal text-gray-400">Open ${fmt(v.open)}</div>` : '') +
+          (!isMH() && !isComedk() && state.showOpen ? `<div class="text-[10.5px] font-normal text-gray-400">Open ${fmt(v.open)}</div>` : '') +
           (state.compare && state.counselling === 'JOSAA' ? `<div class="text-[10.5px] font-normal text-gray-400">2025: ${fmt(pv == null ? null : pv)}</div>` : '') + '</td>';
       }).join('');
       const extra = prevExtra.map(x => { const pv = r.prev && r.prev[x] ? (state.pwd ? r.prev[x].AIR_PWD : r.prev[x].AIR) : null; return `<td class="px-4 py-3 text-right text-gray-400 tabular-nums">${fmt(pv == null ? null : pv)}</td>`; }).join('');
@@ -807,7 +843,7 @@
           program: found.c.program,
           close: found.close,
           chance: found.chance ? found.chance.label : '—',
-          counselling: isMH() ? 'Maharashtra CAP' : state.counselling === 'CSAB' ? 'CSAB Special' : 'JoSAA',
+          counselling: isMH() ? 'Maharashtra CAP' : isComedk() ? 'COMEDK' : state.counselling === 'CSAB' ? 'CSAB Special' : 'JoSAA',
           year: cfg().year,
           round: state.round,
           quota: isMH() ? quotaLabelNow() : quotaLabelOf(found.c),
@@ -941,7 +977,7 @@
 
     document.getElementById('manualRank').addEventListener('input', (e) => {
       const v = num(e.target.value);
-      if (isMH()) MHM = v; else R.mainCrl = v;
+      if (isMH()) MHM = v; else if (isComedk()) R.comedk = v; else R.mainCrl = v;
       TOKEN_RANK_SYNCED = false;
       document.getElementById('rank-value').textContent = v ? `#${v.toLocaleString('en-IN')}` : '—';
       document.getElementById('rank-sync-badge').classList.add('hidden');
@@ -968,7 +1004,7 @@
     try { if (localStorage.getItem('asmiPrefHidden') === '1') setPrefHidden(true); } catch (e) {}
     initBranchDropdown();
     const wanted = (params.get('c') || params.get('counselling') || '').toUpperCase();
-    await switchCounselling(wanted === 'MH' ? 'MH' : wanted === 'CSAB' ? 'CSAB' : 'JOSAA');
+    await switchCounselling(wanted === 'MH' ? 'MH' : wanted === 'CSAB' ? 'CSAB' : wanted === 'COMEDK' ? 'COMEDK' : 'JOSAA');
   }
 
   initUI();
