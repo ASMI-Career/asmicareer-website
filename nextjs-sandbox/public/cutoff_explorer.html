@@ -919,7 +919,7 @@
       
       const isMHNoMerit = isMH && (currentData.category ? ['AIQ', 'IQ', 'NRI'].includes(currentData.category) : ['AIQ', 'IQ', 'NRI'].includes(mhCategory));
       const isAyushAIQ = isMH && (currentData.quota_type === 'AYUSH_AIQ' || mhQuota === 'AYUSH_AIQ');
-      const showSML = isMH || (isOPEN && !isKarnataka);
+      const showSML = isMH || isOPEN;
       const showCSML = isMH && !isMHNoMerit && !isAyushAIQ && (currentData.category ? currentData.category !== 'OPEN' : mhCategory !== 'OPEN');
       const showPWD = isMCC && !isDeemed;
 
@@ -971,8 +971,7 @@
         const displayStyle = (isStray && !strayVisible) ? 'style="display:none;"' : '';
         
         let cols = 2; // Default Intake, AIR
-        if (isKarnataka) cols = 2; // Intake, AIR
-        else if (isKeralaMQ) cols = 3;  // Intake, AIR, SML
+        if (isKeralaMQ) cols = 3;  // Intake, AIR, SML
         else if (showPWD) cols = 3;     // Intake, AIR, PWD
         else if (showCSML) cols = 4;    // Intake, AIR, SML, CSML
         else if (showSML) cols = 3;     // Intake, AIR, SML

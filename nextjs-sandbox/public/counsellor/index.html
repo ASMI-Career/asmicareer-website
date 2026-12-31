@@ -1634,7 +1634,7 @@
 
       const isMHNoMerit = isMH && (currentData.category ? ['AIQ', 'IQ', 'NRI'].includes(currentData.category) : ['AIQ', 'IQ', 'NRI'].includes(mhCategory));
       const isAyushAIQ = isMH && (currentData.quota_type === 'AYUSH_AIQ' || mhQuota === 'AYUSH_AIQ');
-      const showSML = isMH || (isOPEN && !isKarnataka);
+      const showSML = isMH || isOPEN;
       const showCSML = isMH && !isMHNoMerit && !isAyushAIQ && (currentData.category ? currentData.category !== 'OPEN' : mhCategory !== 'OPEN');
       const showPWD = isMCC && !isDeemed;
 
@@ -1687,7 +1687,6 @@
 
         let cols = 2;
         if (isMAFSU) cols = 2 + ((mafsuShowRegion || mafsuShowState) ? 1 : 0);
-        else if (isKarnataka) cols = 2;
         else if (isKeralaMQ) cols = 3;
         else if (showPWD) cols = 3;
         else if (showCSML) cols = 4;
@@ -2329,7 +2328,7 @@
       const isKarnataka = (isOPEN && currentData.state === 'Karnataka');
       const isMHNoMerit = isMH && (currentData.category ? ['AIQ', 'IQ', 'NRI'].includes(currentData.category) : ['AIQ', 'IQ', 'NRI'].includes(mhCategory));
       const isAyushAIQ = isMH && (currentData.quota_type === 'AYUSH_AIQ' || mhQuota === 'AYUSH_AIQ');
-      const showSML = isMH || (isOPEN && !isKarnataka);
+      const showSML = isMH || isOPEN;
       const showCSML = isMH && !isMHNoMerit && !isAyushAIQ && (currentData.category ? currentData.category !== 'OPEN' : mhCategory !== 'OPEN');
       const showPWD = isMCC && !isDeemed;
 
@@ -2477,7 +2476,7 @@
       const isOPEN = data.counselling === 'OPEN';
       const isHP = !!(isOPEN && workingColleges[0] && workingColleges[0].categories);
       const isKarnataka = (isOPEN && data.state === 'Karnataka');
-      const showSML = isMH || (isOPEN && !isKarnataka);
+      const showSML = isMH || isOPEN;
 
       let roundKeys = [];
       if (isHP) {
