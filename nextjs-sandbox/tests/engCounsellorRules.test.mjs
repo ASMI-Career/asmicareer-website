@@ -45,6 +45,8 @@ t('D4 applyHomeState gives identical rows for all 36 states/UTs over every JoSAA
 t('D5 pickRank, chance, architecture and branch family agree', () => {
   const r = { mainCrl: 1000, mainCat: 400, advCrl: 2000, advCat: 800, p2Crl: 50, p2Cat: 20 };
   for (const cs of ['JOSAA', 'CSAB']) for (const ty of ['IIT', 'NIT', 'IIIT', 'GFTI']) for (const res of [true, false]) for (const prog of ['Architecture (5 Years)', 'Computer Science']) for (const rr of [r, { ...r, p2Crl: null, mainCrl: null }]) assert.equal(A.pickRank(cs, ty, res, rr, prog), B.pickRank(cs, ty, res, rr, prog));
+  for (const ty of ['Private']) for (const rr of [{ comedk: 25000 }, {}]) assert.equal(A.pickRank('COMEDK', ty, false, rr, 'Computer Science'), B.pickRank('COMEDK', ty, false, rr, 'Computer Science'));
+  assert.equal(B.pickRank('COMEDK', 'Private', false, { comedk: 25000, mainCrl: 5 }), 25000);
   for (const [rank, close] of [[100, 1000], [900, 1000], [1000, 1000], [1100, 1000], [2000, 1000], [null, 1000], [5, null]]) { const a = A.chanceFor(rank, close), b = B.chanceFor(rank, close); assert.equal(a && a.label.toLowerCase().replace(/ /g, ''), b && b.label.toLowerCase().replace(/ /g, '')); }
   const progs = new Set(['all-india', 'other-state', 'home-state'].flatMap(q => load('JOSAA', 2026, q, 'OPEN')).map(c => c.program));
   progs.forEach(p => assert.equal(A.branchFamilyOf(p, families), B.branchFamilyOf(p, families), p)); assert.deepEqual(A.SUPERNUMERARY_UTS, B.SUPERNUMERARY_UTS); return progs.size + ' programmes';

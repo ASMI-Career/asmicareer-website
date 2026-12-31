@@ -43,7 +43,22 @@ export const MH = {
   defaultQuota: 'state-level',
 };
 
-export const cfgFor = (counselling) => (counselling === 'MH' ? MH : counselling === 'CSAB' ? CSAB : JOSAA);
+// COMEDK UGET: private engineering colleges of Karnataka. Cut-off ranks as published by COMEDK after each round (one rank per branch,
+// seat category and round; no opening rank, no quotas, no PwD). Seat categories are GM (general merit) and KKR (Kalyana Karnataka Region).
+// COMEDK did not publish every category in every round: see public/data/cutoffs/COMEDK/2026/manifest.json.
+export const COMEDK = {
+  id: 'COMEDK', track: 'COMEDK', label: 'COMEDK', year: 2026,
+  base: '/data/cutoffs/COMEDK/2026',
+  rounds: ['Round 1', 'Round 2', 'Round 3', 'Round 4'],
+  defaultRound: 'Round 4',
+  defaultQuota: 'karnataka',
+  quotas: [{ key: 'karnataka', label: 'Karnataka private engineering seats' }],
+  categories: [{ key: 'GM', label: 'GM (General Merit)' }, { key: 'KKR', label: 'KKR (Kalyana Karnataka Region)' }],
+  genders: [{ key: 'all', label: 'All' }],
+  itypes: ['Private'],
+};
+
+export const cfgFor = (counselling) => (counselling === 'MH' ? MH : counselling === 'CSAB' ? CSAB : counselling === 'COMEDK' ? COMEDK : JOSAA);
 
 // The files for one selection, fetched and tagged with the quota they came from. Used by the Cutoff Explorer and the Preference List.
 // JoSAA "combined" loads All India + Other State together (and Home State too when opts.withHome is set, so the student's own
@@ -61,6 +76,7 @@ export const fetchMhManifest = () => fetch(MH.manifest).then(r => r.json());
 // The student's category (from the sheet, mapped by the config rules) -> the file category for each counselling.
 export function defaultCategory(counselling, studentCategory, availableKeys) {
   const has = (k) => !availableKeys || availableKeys.includes(k);
+  if (counselling === 'COMEDK') return has('GM') ? 'GM' : (availableKeys && availableKeys[0]) || 'GM';   // GM / KKR are seat categories, not the student's own category
   const map = counselling === 'MH'
     ? { General: 'OPEN', OBC: 'OBC', SEBC: 'SEBC', SC: 'SC', ST: 'ST', EWS: 'EWS', 'VJ/NT/SBC': 'VJ' }
     : { General: 'OPEN', OBC: 'OBC-NCL', SC: 'SC', ST: 'ST', EWS: 'EWS' };   // SEBC / VJ-NT are Maharashtra categories: JoSAA treats them as Open
@@ -126,6 +142,7 @@ export const isReservedJosaa = (counselling, categoryKey) => counselling === 'JO
 // JEE Main rank; a reserved category uses the CATEGORY rank, Open uses the CRL. CSAB: JEE Main CRL for everyone.
 // r = { mainCrl, mainCat, advCrl, advCat } (numbers or null). Returns null if the needed rank is missing: never falls back to a wrong one.
 export function pickRank(counselling, type, reserved, r, program) {
+  if (counselling === 'COMEDK') return r.comedk ?? null;   // COMEDK UGET rank
   if (isArchitecture(program) && type !== 'IIT') return (reserved ? r.p2Cat : r.p2Crl) ?? null;   // B.Arch outside the IITs: JEE Main Paper 2 rank
   if (counselling === 'CSAB') return r.mainCrl ?? null;
   if (type === 'IIT') return (reserved ? r.advCat : r.advCrl) ?? null;
