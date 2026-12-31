@@ -1336,7 +1336,7 @@
       "type": "PRIVATE UNAIDED",
       "rounds": {
         "Round 1": {
-          "Intake": 8,
+          "Intake": 9,
           "AIR": 115852,
           "SML": 6539
         },
@@ -1383,6 +1383,9 @@
       "fees": "64350",
       "type": "Govt",
       "rounds": {
+        "Round 1": {
+          "Intake": 8
+        },
         "Round 2": {
           "Intake": 8,
           "AIR": 89006,
