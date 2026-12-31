@@ -1,0 +1,606 @@
+{
+  "counselling": "OPEN",
+  "state": "Karnataka",
+  "year": 2026,
+  "quota": "MBBS_S4G",
+  "colleges": [
+    {
+      "code": "M001",
+      "name": "Bangalore Medical College and Research Institute, Bangalore",
+      "establishment": "",
+      "fees": "64350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 53026,
+          "SML": 2752
+        }
+      }
+    },
+    {
+      "code": "M002",
+      "name": "Dr BR Ambedkar Medical College, Bangalore",
+      "establishment": 1980,
+      "fees": "153571",
+      "type": "PRIVATE UNAIDED",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 327690,
+          "SML": 19853
+        }
+      }
+    },
+    {
+      "code": "M003",
+      "name": "Kempegowda Institute of Medical Sciences, Bangalore",
+      "establishment": 1985,
+      "fees": "153571",
+      "type": "PRIVATE UNAIDED",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 239676,
+          "SML": 14362
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 239676,
+          "SML": 14362
+        }
+      }
+    },
+    {
+      "code": "M005",
+      "name": "Khaja Bandanawaz University - Faculty of Medical Sciences, Gulbarga",
+      "establishment": 2000,
+      "fees": "156621",
+      "type": "DEEMED/PR IVATE UNIVERSITY / AFFILIATED",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 425920,
+          "SML": 25685
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 440753,
+          "SML": 26524
+        }
+      }
+    },
+    {
+      "code": "M010",
+      "name": "A J Institute of Medical Sciences & Research Centre, Mangalore",
+      "establishment": 2002,
+      "fees": "153571",
+      "type": "MINORITY (L,R)",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 318901,
+          "SML": 19319
+        }
+      }
+    },
+    {
+      "code": "M020",
+      "name": "Basaveswara Medical College and Hospital, Chitradurga",
+      "establishment": 1999,
+      "fees": "156621",
+      "type": "DEEMED/PR IVATE UNIVERSITY / AFFILIATED",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 402080,
+          "SML": 24202
+        }
+      }
+    },
+    {
+      "code": "M021",
+      "name": "Mysore Medical College and Research Institute, Mysore",
+      "establishment": 1924,
+      "fees": "64350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 98827,
+          "SML": 5500
+        }
+      }
+    },
+    {
+      "code": "M023",
+      "name": "Adichunchanagiri Institute of Medical Sciences, Mandya",
+      "establishment": 1985,
+      "fees": "156621",
+      "type": "DEEMED/PR IVATE UNIVERSITY / AFFILIATED",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 324731,
+          "SML": 19658
+        }
+      }
+    },
+    {
+      "code": "M024",
+      "name": "Mandya Institute of Medical Sciences, Mandya",
+      "establishment": 2006,
+      "fees": "64350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 177258,
+          "SML": 10489
+        }
+      }
+    },
+    {
+      "code": "M025",
+      "name": "Hassan Institute of Medical Sciences, Hassan",
+      "establishment": 2006,
+      "fees": "64350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 160683,
+          "SML": 9437
+        }
+      }
+    },
+    {
+      "code": "M031",
+      "name": "Karnataka Medical College and Research Institute, Hubballi",
+      "establishment": 1965,
+      "fees": "64350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 101084,
+          "SML": 5635
+        }
+      }
+    },
+    {
+      "code": "M035",
+      "name": "S. Nijalingappa Medical College & Research Centre, Bagalkot",
+      "establishment": 2002,
+      "fees": "153571",
+      "type": "PRIVATE UNAIDED",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 262365,
+          "SML": 15773
+        }
+      }
+    },
+    {
+      "code": "M037",
+      "name": "Belagavi Institute of Medical Sciences, Belagavi",
+      "establishment": 2006,
+      "fees": "64350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 129694,
+          "SML": 7440
+        }
+      }
+    },
+    {
+      "code": "M041",
+      "name": "Vijaynagar Institute of Medical Sciences, Bellary",
+      "establishment": 1961,
+      "fees": "64350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 145871,
+          "SML": 8480
+        }
+      }
+    },
+    {
+      "code": "M043",
+      "name": "Navodaya Medical College, Raichur",
+      "establishment": 2002,
+      "fees": "153571",
+      "type": "MINORITY (L,R)",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 392022,
+          "SML": 23628
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 392022,
+          "SML": 23628
+        }
+      }
+    },
+    {
+      "code": "M052",
+      "name": "Yenepoya Medical College, Mangalore",
+      "establishment": "",
+      "fees": "156621",
+      "type": "",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 337618,
+          "SML": 20443
+        }
+      }
+    },
+    {
+      "code": "M061",
+      "name": "JJM Medical College, Davangere",
+      "establishment": 1965,
+      "fees": "153571",
+      "type": "PRIVATE UNAIDED",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 208456,
+          "SML": 12398
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 208456,
+          "SML": 12398
+        }
+      }
+    },
+    {
+      "code": "M062",
+      "name": "S S Institute of Medical Sciences& Research Centre, Davangere",
+      "establishment": 2006,
+      "fees": "153571",
+      "type": "PRIVATE UNAIDED",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 269460,
+          "SML": 16214
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 269460,
+          "SML": 16214
+        }
+      }
+    },
+    {
+      "code": "M064",
+      "name": "Sapthagiri Institute of Medical Sciences & Research Centre, Bangalore",
+      "establishment": 2011,
+      "fees": "182371",
+      "type": "DEEMED/PR IVATE UNIVERSITY / AFFILIATED",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 319778,
+          "SML": 19378
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 319778,
+          "SML": 19378
+        }
+      }
+    },
+    {
+      "code": "M065",
+      "name": "Srinivas Institute of Medical Research Centre, Mangalore",
+      "establishment": 2011,
+      "fees": "166621",
+      "type": "DEEMED/PR IVATE UNIVERSITY / AFFILIATED",
+      "rounds": {
+        "Round 1": {
+          "Intake": 2,
+          "AIR": 418264,
+          "SML": 25222
+        },
+        "Round 2": {
+          "Intake": 2,
+          "AIR": 418264,
+          "SML": 25222
+        }
+      }
+    },
+    {
+      "code": "M066",
+      "name": "ESI Medical College, Rajajinagar, Bangalore",
+      "establishment": "",
+      "fees": "109350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 172013,
+          "SML": 10143
+        }
+      }
+    },
+    {
+      "code": "M067",
+      "name": "Subbaiah Institute of Medical Sciences, Shimoga",
+      "establishment": 2012,
+      "fees": "153571",
+      "type": "MINORITY (L,R)",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 229026,
+          "SML": 13686
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 229026,
+          "SML": 13686
+        }
+      }
+    },
+    {
+      "code": "M068",
+      "name": "BGS Global Institute of Medical Sciences, Bangalore",
+      "establishment": 2013,
+      "fees": "153571",
+      "type": "PRIVATE UNAIDED",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 256548,
+          "SML": 15397
+        }
+      }
+    },
+    {
+      "code": "M069",
+      "name": "Shridevi Institute of Medical Sciences & Research Hospital, Tumkur",
+      "establishment": 2013,
+      "fees": "153571",
+      "type": "PRIVATE UNAIDED",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 261765,
+          "SML": 15752
+        }
+      }
+    },
+    {
+      "code": "M071",
+      "name": "The Oxford Medical College, Hospital & Research Centre, Bangalore",
+      "establishment": 2014,
+      "fees": "153571",
+      "type": "MINORITY (L,R)",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 327756,
+          "SML": 19854
+        }
+      }
+    },
+    {
+      "code": "M072",
+      "name": "Gulbarga Institute of Medical Sciences, Gulbarga",
+      "establishment": 2016,
+      "fees": "64350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 202975,
+          "SML": 12068
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 202975,
+          "SML": 12068
+        }
+      }
+    },
+    {
+      "code": "M074",
+      "name": "K.H. Patil Institute of Medical Sciences, Gadag",
+      "establishment": 2015,
+      "fees": "64350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 136148,
+          "SML": 7878
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 136148,
+          "SML": 7878
+        }
+      }
+    },
+    {
+      "code": "M075",
+      "name": "Chamarajanagar Institute of Medical Sciences, Chamarajanagar",
+      "establishment": "",
+      "fees": "64350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 206933,
+          "SML": 12299
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 206933,
+          "SML": 12299
+        }
+      }
+    },
+    {
+      "code": "M076",
+      "name": "Karwar Institute of Medical Sciences, Karwar",
+      "establishment": 2016,
+      "fees": "64350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 214225,
+          "SML": 12745
+        }
+      }
+    },
+    {
+      "code": "M077",
+      "name": "Kodagu Institute of Medical Sciences, Madikeri",
+      "establishment": "",
+      "fees": "64350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 195131,
+          "SML": 11585
+        }
+      }
+    },
+    {
+      "code": "M083",
+      "name": "Dr. Chandramma Dayananda Sagar Instt. of Medical Education & Research, Harohalli",
+      "establishment": 2020,
+      "fees": "156621",
+      "type": "DEEMED/PR IVATE UNIVERSITY / AFFILIATED",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 332318,
+          "SML": 20124
+        }
+      }
+    },
+    {
+      "code": "M084",
+      "name": "Nandi Medical College and Research Institute Chikkaballapura",
+      "establishment": 2021,
+      "fees": "64350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 224345,
+          "SML": 13411
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 224345,
+          "SML": 13411
+        }
+      }
+    },
+    {
+      "code": "M086",
+      "name": "Haveri Institute of Medical Sciences, Haveri",
+      "establishment": "",
+      "fees": "64350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 230469,
+          "SML": 13778
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 230469,
+          "SML": 13778
+        }
+      }
+    },
+    {
+      "code": "M090",
+      "name": "Siddaganga Medical College and Research Institute, Tumkur",
+      "establishment": 2022,
+      "fees": "153571",
+      "type": "PRIVATE UNAIDED",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 306959,
+          "SML": 18614
+        }
+      }
+    },
+    {
+      "code": "M092",
+      "name": "Chitradurga Medical College and Research Institute, Chitradurga",
+      "establishment": "",
+      "fees": "64350",
+      "type": "Govt",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 244160,
+          "SML": 14658
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 244160,
+          "SML": 14658
+        }
+      }
+    },
+    {
+      "code": "M097",
+      "name": "Farookh Academy of Medical Education Hospital and Research Institute,Mysore",
+      "establishment": 2025,
+      "fees": "153571",
+      "type": "PRIVATE UNAIDED",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 418843,
+          "SML": 25262
+        },
+        "Round 2": {
+          "Intake": 2,
+          "AIR": 425920,
+          "SML": 25685
+        }
+      }
+    },
+    {
+      "code": "M098",
+      "name": "Alva's Institute of Medical Sciences and Research Centre, Mangalore",
+      "establishment": 2026,
+      "fees": "153571",
+      "type": "MINORITY (L,R)",
+      "rounds": {
+        "Round 1": {
+          "Intake": 1,
+          "AIR": 346053,
+          "SML": 20958
+        },
+        "Round 2": {
+          "Intake": 1,
+          "AIR": 346053,
+          "SML": 20958
+        }
+      }
+    }
+  ]
+}
